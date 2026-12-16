@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Wound App - Doctor Review Sheet</title>
+<style>
+ body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #111; }
+ h1 { margin-bottom: 4px; }
+ .note { color: #444; margin-bottom: 18px; max-width: 980px; }
+ .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+ .card { border: 1px solid #bbb; border-radius: 8px; padding: 10px; background: #fff; page-break-inside: avoid; }
+ .card.conflict { border: 2px solid #c62828; background: #fff5f5; }
+ .rid { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+ .card img { width: 100%; height: 220px; object-fit: contain; background: #f5f5f5; }
+ .tier { margin-top: 8px; font-size: 13px; }
+ .q { font-size: 12px; color: #444; margin-top: 4px; }
+</style></head><body>
+<h1>Wound App — provisional label mapping review</h1>
+<div class="note">Please review each image against the proposed triage tier and note any correction in
+<code>review_items.csv</code> (columns <code>tier_confirmed</code>, <code>doctor_verdict</code>, <code>comments</code>).
+This is triage urgency, not diagnosis. Tiers: T0 healthy / T1 healing uncomplicated / T2 warning (clinic soon) / T3 urgent (hospital now).</div>
+<div class="grid">
+    <div class="card">
+      <div class="rid">R01 · kaggle_dfu / normal</div>
+      <img src="images/R01.jpg" alt="R01">
+      <div class="tier">Proposed: <b>Tier 0 - Healthy</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R02 · kaggle_dfu / normal</div>
+      <img src="images/R02.jpg" alt="R02">
+      <div class="tier">Proposed: <b>Tier 0 - Healthy</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R03 · kaggle_dfu / normal</div>
+      <img src="images/R03.jpg" alt="R03">
+      <div class="tier">Proposed: <b>Tier 0 - Healthy</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R04 · kaggle_dfu / normal</div>
+      <img src="images/R04.jpg" alt="R04">
+      <div class="tier">Proposed: <b>Tier 0 - Healthy</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R05 · kaggle_dfu / abnormal</div>
+      <img src="images/R05.jpg" alt="R05">
+      <div class="tier">Proposed: <b>Tier 1 - Healing</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R06 · kaggle_dfu / abnormal</div>
+      <img src="images/R06.jpg" alt="R06">
+      <div class="tier">Proposed: <b>Tier 1 - Healing</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R07 · kaggle_dfu / abnormal</div>
+      <img src="images/R07.jpg" alt="R07">
+      <div class="tier">Proposed: <b>Tier 1 - Healing</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R08 · kaggle_dfu / abnormal</div>
+      <img src="images/R08.jpg" alt="R08">
+      <div class="tier">Proposed: <b>Tier 1 - Healing</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R09 · kaggle_pu_stages / Stage_I</div>
+      <img src="images/R09.jpg" alt="R09">
+      <div class="tier">Proposed: <b>Tier 2 - Warning (clinic soon)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R10 · kaggle_pu_stages / Stage_I</div>
+      <img src="images/R10.jpg" alt="R10">
+      <div class="tier">Proposed: <b>Tier 2 - Warning (clinic soon)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R11 · kaggle_pu_stages / Stage_II</div>
+      <img src="images/R11.jpg" alt="R11">
+      <div class="tier">Proposed: <b>Tier 2 - Warning (clinic soon)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R12 · kaggle_pu_stages / Stage_II</div>
+      <img src="images/R12.jpg" alt="R12">
+      <div class="tier">Proposed: <b>Tier 2 - Warning (clinic soon)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R13 · kaggle_pu_stages / Stage_III</div>
+      <img src="images/R13.jpg" alt="R13">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R14 · kaggle_pu_stages / Stage_III</div>
+      <img src="images/R14.jpg" alt="R14">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R15 · kaggle_pu_stages / Stage_IV</div>
+      <img src="images/R15.jpg" alt="R15">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R16 · kaggle_pu_stages / Stage_IV</div>
+      <img src="images/R16.jpg" alt="R16">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R17 · kaggle_pu_stages / Unstageable</div>
+      <img src="images/R17.jpg" alt="R17">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R18 · kaggle_pu_stages / Unstageable</div>
+      <img src="images/R18.jpg" alt="R18">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R19 · kaggle_pu_stages / SDTI</div>
+      <img src="images/R19.jpg" alt="R19">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card">
+      <div class="rid">R20 · kaggle_pu_stages / SDTI</div>
+      <img src="images/R20.jpg" alt="R20">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">provisional tier mapping - is this tier correct for this image?</div>
+    </div>
+    <div class="card conflict">
+      <div class="rid">R21 · kaggle_pu_detection / Stage_III / Stage_IV</div>
+      <img src="images/R21.jpg" alt="R21">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">CONFLICT: same image appears as Stage_III and Stage_IV in kaggle_pu_detection - which is correct?</div>
+    </div>
+    <div class="card conflict">
+      <div class="rid">R22 · kaggle_pu_detection / Stage_III / Stage_IV</div>
+      <img src="images/R22.jpg" alt="R22">
+      <div class="tier">Proposed: <b>Tier 3 - Urgent (hospital now)</b></div>
+      <div class="q">CONFLICT: same image appears as Stage_III and Stage_IV in kaggle_pu_detection - which is correct?</div>
+    </div></div></body></html>

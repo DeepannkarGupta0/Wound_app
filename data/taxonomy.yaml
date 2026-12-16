@@ -1,0 +1,90 @@
+# taxonomy.yaml — extensible wound classification scheme
+# VERSION: 0.1-draft   UPDATED: 2026-12-15
+#
+# Two orthogonal axes so new wound types can be added WITHOUT redefining tiers:
+#   1) wound_type  — WHAT it is (hierarchical; new types get added here + in label_map.yaml)
+#   2) tier        — HOW URGENT (0-3 triage tiers, from PROJECT.md; unchanged across wound types)
+# Plus optional `clinical_flags` — visual/pathology attributes (infection, ischaemia, ...)
+# that future tasks (e.g. multi-label flags) can use without touching the tier system.
+#
+# RULE: manifest.wound_type must be a LEAF id from `wound_types` below.
+#       Adding e.g. burns later = add a child under acute_wound + a label_map block. Nothing else changes.
+
+version: "0.1-draft"
+status: "draft-needs-doctor-signoff"
+
+tiers:
+  0: {name: healthy, meaning: "Healthy / healed skin", action: "Routine care; re-check if it changes"}
+  1: {name: healing, meaning: "Healing / uncomplicated", action: "Keep clean, monitor, follow up if not improving"}
+  2: {name: warning, meaning: "Warning / slow-healing", action: "Visit a clinic / ASHA / nurse soon"}
+  3: {name: urgent, meaning: "Urgent", action: "Go to hospital now"}
+
+wound_types:
+  healthy:
+    label: "Healthy / intact skin"
+    in_v1_scope: true
+  ulcer:
+    label: "Ulcer"
+    in_v1_scope: true
+    children:
+      dfu:
+        label: "Diabetic foot ulcer"
+        in_v1_scope: true
+      pressure_ulcer:
+        label: "Pressure ulcer / pressure injury"
+        in_v1_scope: true
+      venous_ulcer:
+        label: "Venous leg ulcer"
+        in_v1_scope: false
+      arterial_ulcer:
+        label: "Arterial / ischaemic ulcer"
+        in_v1_scope: false
+      other_ulcer:
+        label: "Other / unspecified ulcer"
+        in_v1_scope: false
+  acute_wound:
+    label: "Acute wound"
+    in_v1_scope: false
+    children:
+      burn:
+        label: "Burn"
+        in_v1_scope: false
+      cut_laceration:
+        label: "Cut / laceration"
+        in_v1_scope: false
+      abrasion:
+        label: "Abrasion / graze"
+        in_v1_scope: false
+      surgical_wound:
+        label: "Surgical wound"
+        in_v1_scope: false
+      puncture:
+        label: "Puncture wound"
+        in_v1_scope: false
+  other:
+    label: "Other condition (e.g. other foot/skin condition)"
+    in_v1_scope: false
+  unknown:
+    label: "Unknown"
+    in_v1_scope: false
+
+# Controlled vocabulary for manifest.clinical_flags (semicolon-separated, any order).
+# Only use what the source actually states — never guess a flag from the tier.
+clinical_flags_vocab:
+  - infection
+  - ischaemia
+  - infection_and_ischaemia
+  - necrosis
+  - slough
+  - eschar
+  - deep_tissue_injury
+  - unstageable
+  - healthy_skin
+  - other_condition
+
+# Task roles for manifest.task:
+#   detect           – full image with bbox/mask, no tier label (Stage 1)
+#   classify         – pre-cropped wound/healthy patch with tier label (Stage 2)
+#   detect+classify  – full image with BOTH bbox/mask and tier label
+#   segment          – pixel mask annotation (future; same as detect for boxes if derived)
+task_roles: [detect, classify, detect+classify, segment]

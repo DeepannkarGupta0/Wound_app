@@ -1,0 +1,16 @@
+{
+  "preprocess_version": "preprocess-v1-5e58b4d768b7",
+  "preprocess_hash": "5e58b4d768b786ac264fe5570160e6cf734beff449d209dcfdd01ee44fe344f3",
+  "seed": 42,
+  "n_requested": 100,
+  "n_actual": 100,
+  "by_stratum": {
+    "kaggle_dfu|tier0": 11,
+    "kaggle_dfu|tier1": 17,
+    "kaggle_pu_detection|tier2": 21,
+    "kaggle_pu_detection|tier3": 37,
+    "kaggle_pu_stages|tier2": 6,
+    "kaggle_pu_stages|tier3": 8
+  },
+  "note": "Stratified by source+tier from train split only. Skin-tone stratification pending annotation/estimates."
+}

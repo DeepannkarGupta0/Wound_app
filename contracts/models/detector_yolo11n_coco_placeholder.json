@@ -1,0 +1,30 @@
+{
+  "kind": "stage1_detector_PLACEHOLDER",
+  "onnx_file": "detector_yolo11n_coco_placeholder.onnx",
+  "arch": "YOLO11n (Ultralytics, COCO-pretrained, NOT trained on wound data)",
+  "status": "PLACEHOLDER ONLY - for 2-stage pipeline integration + INT8 benchmark dry-runs. Do NOT use for clinical output.",
+  "input": {
+    "name": "images",
+    "shape": [1, 3, 416, 416],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "color": "RGB",
+    "value_range": "0..1 (divide uint8 by 255)",
+    "note": "letterbox resize keeping aspect ratio; pad with 114/255 gray"
+  },
+  "output": {
+    "name": "output0",
+    "shape": [1, 84, 3549],
+    "layout": "[batch, 4_bbox_cxcywh + 80_coco_classes, anchors]",
+    "note": "final wound detector will likely be 1-class (ulcer); postprocess + NMS in-app is TBD in final detector contract"
+  },
+  "planned_final_contract": {
+    "arch": "YOLO11n / YOLOv8n trained on DFUC 2020 boxes",
+    "input_size": 416,
+    "conf_fallback_threshold": 0.35,
+    "crop_pipeline": "box expanded 15% padding -> square -> resize 224x224 -> wound.preprocess.preprocess_rgb -> Stage-2 classifier",
+    "nms_owner": "TBD (recommend in-app or model-side after quantization benchmark)"
+  },
+  "size_bytes": 10639239,
+  "exported_at": "2026-12-16"
+}

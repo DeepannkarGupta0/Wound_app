@@ -1,0 +1,236 @@
+{
+  "version": "preprocess-v1-5e58b4d768b7",
+  "version_hash": "5e58b4d768b786ac264fe5570160e6cf734beff449d209dcfdd01ee44fe344f3",
+  "params": {
+    "output_size": 224,
+    "resample": "bilinear",
+    "color_constancy": "shades_of_gray",
+    "cc_power": 6,
+    "cc_eps": 1e-06,
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid": [
+      8,
+      8
+    ],
+    "input_dtype": "uint8_rgb",
+    "output_dtype": "uint8_rgb"
+  },
+  "vectors": [
+    {
+      "image_id": "kaggle_dfu_normal_0001",
+      "source": "kaggle_dfu",
+      "tier": "0",
+      "source_label": "normal",
+      "input_file": "kaggle_dfu_normal_0001_input.png",
+      "expected_file": "kaggle_dfu_normal_0001_expected.npy",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_dfu_normal_0002",
+      "source": "kaggle_dfu",
+      "tier": "0",
+      "source_label": "normal",
+      "input_file": "kaggle_dfu_normal_0002_input.png",
+      "expected_file": "kaggle_dfu_normal_0002_expected.npy",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_dfu_abnormal_0001",
+      "source": "kaggle_dfu",
+      "tier": "1",
+      "source_label": "abnormal",
+      "input_file": "kaggle_dfu_abnormal_0001_input.png",
+      "expected_file": "kaggle_dfu_abnormal_0001_expected.npy",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_dfu_abnormal_0002",
+      "source": "kaggle_dfu",
+      "tier": "1",
+      "source_label": "abnormal",
+      "input_file": "kaggle_dfu_abnormal_0002_input.png",
+      "expected_file": "kaggle_dfu_abnormal_0002_expected.npy",
+      "input_shape": [
+        224,
+        224,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_detection_stage_i_0001",
+      "source": "kaggle_pu_detection",
+      "tier": "2",
+      "source_label": "Stage_I",
+      "input_file": "kaggle_pu_detection_stage_i_0001_input.png",
+      "expected_file": "kaggle_pu_detection_stage_i_0001_expected.npy",
+      "input_shape": [
+        115,
+        154,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_detection_stage_i_0002",
+      "source": "kaggle_pu_detection",
+      "tier": "2",
+      "source_label": "Stage_I",
+      "input_file": "kaggle_pu_detection_stage_i_0002_input.png",
+      "expected_file": "kaggle_pu_detection_stage_i_0002_expected.npy",
+      "input_shape": [
+        107,
+        154,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_detection_sdti_0001",
+      "source": "kaggle_pu_detection",
+      "tier": "3",
+      "source_label": "SDTI",
+      "input_file": "kaggle_pu_detection_sdti_0001_input.png",
+      "expected_file": "kaggle_pu_detection_sdti_0001_expected.npy",
+      "input_shape": [
+        356,
+        540,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_detection_sdti_0002",
+      "source": "kaggle_pu_detection",
+      "tier": "3",
+      "source_label": "SDTI",
+      "input_file": "kaggle_pu_detection_sdti_0002_input.png",
+      "expected_file": "kaggle_pu_detection_sdti_0002_expected.npy",
+      "input_shape": [
+        822,
+        1000,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_stages_stage_i_0001",
+      "source": "kaggle_pu_stages",
+      "tier": "2",
+      "source_label": "Stage_I",
+      "input_file": "kaggle_pu_stages_stage_i_0001_input.png",
+      "expected_file": "kaggle_pu_stages_stage_i_0001_expected.npy",
+      "input_shape": [
+        225,
+        289,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_stages_stage_i_0002",
+      "source": "kaggle_pu_stages",
+      "tier": "2",
+      "source_label": "Stage_I",
+      "input_file": "kaggle_pu_stages_stage_i_0002_input.png",
+      "expected_file": "kaggle_pu_stages_stage_i_0002_expected.npy",
+      "input_shape": [
+        221,
+        298,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_stages_sdti_0001",
+      "source": "kaggle_pu_stages",
+      "tier": "3",
+      "source_label": "SDTI",
+      "input_file": "kaggle_pu_stages_sdti_0001_input.png",
+      "expected_file": "kaggle_pu_stages_sdti_0001_expected.npy",
+      "input_shape": [
+        440,
+        559,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    },
+    {
+      "image_id": "kaggle_pu_stages_sdti_0002",
+      "source": "kaggle_pu_stages",
+      "tier": "3",
+      "source_label": "SDTI",
+      "input_file": "kaggle_pu_stages_sdti_0002_input.png",
+      "expected_file": "kaggle_pu_stages_sdti_0002_expected.npy",
+      "input_shape": [
+        457,
+        515,
+        3
+      ],
+      "output_shape": [
+        224,
+        224,
+        3
+      ]
+    }
+  ]
+}
