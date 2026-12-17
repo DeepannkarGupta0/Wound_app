@@ -2,6 +2,7 @@
 data/raw/
 data/unified/
 data/cache/
+data/yolo/
 reports/
 *.zip
 *.tar.gz

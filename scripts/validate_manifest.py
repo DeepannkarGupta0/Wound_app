@@ -23,7 +23,7 @@ COLUMNS = [
 ]
 TIERS = {"", "0", "1", "2", "3"}
 SPLITS = {"", "train", "val", "test"}
-SOURCE_SPLITS = {"train", "val", "test", "unlabeled", "all"}
+SOURCE_SPLITS = {"train", "val", "test", "unlabeled", "all", "supplemental_unassigned"}
 
 
 def load_taxonomy(path: str = "data/taxonomy.yaml") -> tuple[set[str], set[str], set[str]]:

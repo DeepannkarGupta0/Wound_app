@@ -39,13 +39,14 @@ flowchart LR
 
 ---
 
-## Project status (16 Dec 2026)
+## Project status (17 Dec 2026)
 
 | Area | State |
 |---|---|
-| Immediately available datasets | ✅ 3 Kaggle datasets downloaded, audited, deduplicated, normalized |
-| Unified dataset system | ✅ 2,683 unique images in one manifest · patient-grouped splits (1,878 train / 403 val / 402 test) · 0 validation errors |
-| Future-proof taxonomy | ✅ 2 axes: `wound_type` hierarchy (extends to burns, cuts, …) × `tier` 0–3 + `clinical_flags` |
+| Immediately available datasets | ✅ 4 sources: 3 Kaggle tier/classification sets + **WoundAI_Refined** (LUTSeg tissue masks + derived wound boxes; WoundTissue supplemental) |
+| Unified dataset system | ✅ 2,837 rows in one manifest · splits: 1,989 train / 433 val / 402 test + 13 supplemental unassigned · 0 validation errors |
+| Future-proof taxonomy | ✅ 2 axes: `wound_type` hierarchy (now includes `leprosy_ulcer`; extends to burns, cuts, …) × `tier` 0–3 + `clinical_flags` (incl. tissue classes) |
+| Medical tissue classification | 🆕 Harmonized 9-class tissue mask schema (`epithelial`, `slough`, `granulation`, `necrotic`, `other`, `maceration`, `tendon`, `bone`) — 141 LUTSeg masks (111 train / 30 val) + 13 WoundTissue supplemental; **no tier/infection/exudate labels** yet |
 | Preprocessing contract | ✅ Frozen `preprocess-v1-5e58b4d768b7` + 12 golden test vectors |
 | Baseline classifier | ✅ MobileNetV3-Small trained on RTX 4060 · exported to ONNX (6.1 MB) · parity verified |
 | Training speed | ✅ Preprocessed cache + persistent workers: ~65 s → ~4.2 s/epoch |
@@ -53,10 +54,10 @@ flowchart LR
 | Handoff for optimization teammate | ✅ Interface contract, 100-image INT8 calibration set, golden ONNX outputs |
 | Doctor sign-off pack | ✅ 22 sample cards + 7 questions — awaiting Dr. Gajanan's review |
 | DFUC 2020 / 2021 / 2022 | ⏳ Request emails being sent · ingestion adapters + runbook ready |
-| Stage-1 detector | 🟡 Placeholder YOLO11n ONNX for integration/benchmarks; real training waits for DFUC 2020 boxes |
+| Stage-1 detector | 🟡 Placeholder YOLO11n ONNX for integration/benchmarks · **real wound boxes now available from WoundAI LUTSeg** (mask-derived, 111 train / 30 val, leprosy chronic ulcers) exported to `data/yolo/woundai_v1/` · DFU boxes still wait for DFUC 2020 |
 
 > ### ⚠️ About the current baseline numbers
-> The first baseline was trained only on the 3 Kaggle sets. Labels are **provisional** and the
+> The first baseline was trained only on the 3 Kaggle classification sets. Labels are **provisional** and the
 > data is **source-confounded** (Tier 0/1 = DFU patches; Tier 2/3 = pressure-ulcer photos), so the
 > model can learn source shortcuts. Its test metrics — accuracy **0.935**, macro recall **0.942**,
 > Tier-3 recall **0.939** (95% CI 0.896–0.965) — are a **pipeline smoke test, not a clinical
@@ -132,7 +133,8 @@ flowchart LR
 | `kaggle_dfu` — `laithjj/diabetic-foot-ulcer-dfu` | Unknown on Kaggle; Alzubaidi et al. — cite 3 papers, research-only | 1,055 patches | **713** (342 exact dups removed) | T0 240 · T1 473 |
 | `kaggle_pu_stages` — `sinemgokoz/pressure-ulcers-stages` | Apache 2.0 | 211 usable (+47 Invalid excluded) | **211** | T2 81 · T3 130 |
 | `kaggle_pu_detection` — `divyanshmahajan2311/pressure-ulcers-detection` | CC BY-NC-SA 4.0 | 1,999 usable (+301 Invalid excluded) | **1,759** (240 exact dups removed) | T2 580 · T3 1,179 |
-| **Total** | | | **2,683** | T0 240 · T1 473 · T2 661 · T3 1,309 |
+| `woundai_refined` — `WoundAI_Refined_Dataset.zip` (LUTSeg + WoundTissue) | LUTSeg CC BY 4.0 · WoundTissue CC BY-NC-SA 4.0 | 141 JPG + 167 mask PNG + YOLO labels | **154** (141 LUTSeg + 13 WoundTissue) | no tier labels — tissue masks + derived boxes |
+| **Total** | | | **2,837** | T0 240 · T1 473 · T2 661 · T3 1,309 + 154 unlabelled-tier |
 
 - **582 exact duplicates** removed and logged in `data/manifests/dedup_report.csv`.
 - All 211 `kaggle_pu_stages` images are exact duplicates of images in `kaggle_pu_detection`
@@ -140,6 +142,29 @@ flowchart LR
 - 523 augmented/derived copies in `kaggle_pu_detection` are grouped by `patient_group` so they
   cannot leak across splits.
 - **2 exact-duplicate images have conflicting labels (Stage III vs Stage IV)** → flagged to doctors.
+
+### New — `WoundAI_Refined_Dataset.zip` (added 17 Dec 2026)
+
+Supplied archive extracted to `data/raw/woundai_refined/WoundAI_Refined_Dataset/`:
+- **LUTSeg** — 141 longitudinal ulcer images from 39 pseudonymised patients (official patient-level split
+  **111 train / 30 val**, no test), each with a single-channel indexed **tissue mask**
+  (`0 background, 1 epithelial, 2 slough, 3 granulation, 4 necrotic, 5 other`) and a one-class
+  **`wound` YOLO box derived from the binary wound mask** (tight enclosing rectangle). **Leprosy-related
+  chronic ulcers** — not DFU/pressure. **CC BY 4.0** (attribution; cite LUTSeg + CO2Wounds).
+- **WoundTissue** — only **13** image/mask pairs in this archive (source README describes 147); harmonized
+  classes add `6 maceration, 7 tendon, 8 bone`. No reliable patient split → kept in
+  **`supplemental_unassigned`** (13 rows, `split` blank), NOT in default train/val/test.
+  **CC BY-NC-SA 4.0** non-commercial only.
+- **Mask rules:** uint8 IDs preserved; ignore `255`; nearest-neighbour resize only; never train on RGB
+  visualisations; a class absent from a source means "not annotated", not negative; source-aware training/eval.
+- **No triage tier, infection, exudate, healing or wound-edge labels** exist here — do not fabricate them.
+  `clinical_flags` in the manifest are derived strictly from tissue IDs actually present in each mask
+  (e.g. `epithelial_tissue;slough`). Archive also includes a **blank clinical longitudinal follow-up
+  template** (`metadata/clinical_longitudinal_followup_template.csv`: wound dimensions, tissue %,
+  exudate level/type, pain, erythema, oedema, warmth, malodour, fever, spreading redness, clinical change, consent ref).
+- Manifest entries: 141 × `task=detect+segment`, `wound_type=leprosy_ulcer`, `tier` blank, LUTSeg original
+  split preserved; 13 × `task=segment`, `wound_type=unknown`, unassigned. YOLO export ready at
+  `data/yolo/woundai_v1/` (111 train / 30 val boxes, `names: [ulcer]`).
 
 ### Pending — requests being sent (see `DATASETS.md` & `DFUC_INGESTION.md`)
 
@@ -156,9 +181,10 @@ label tables) and a step-by-step runbook are ready. Tested with `scripts/test_df
 
 Defined in [`data/taxonomy.yaml`](data/taxonomy.yaml) as two independent axes:
 
-- **`wound_type`** (hierarchical): `healthy`, `ulcer/{dfu, pressure_ulcer, venous_ulcer, arterial_ulcer, other_ulcer}`, `acute_wound/{burn, cut_laceration, abrasion, surgical_wound, puncture}`, `other`, `unknown`. Manifest stores the leaf id.
-- **`tier`** (0–3): urgency — same tiers apply to any future wound type.
-- **`clinical_flags`**: controlled extras (`infection`, `ischaemia`, `necrosis`, `slough`, `eschar`, `deep_tissue_injury`, `unstageable`, …).
+- **`wound_type`** (hierarchical): `healthy`, `ulcer/{dfu, pressure_ulcer, venous_ulcer, arterial_ulcer, other_ulcer, leprosy_ulcer}`, `acute_wound/{burn, cut_laceration, abrasion, surgical_wound, puncture}`, `other`, `unknown`. Manifest stores the leaf id.
+- **`tier`** (0–3): urgency — same tiers apply to any future wound type (blank where source provides none, e.g. WoundAI).
+- **`clinical_flags`**: controlled extras (`infection`, `ischaemia`, `necrosis`, `slough`, `eschar`, `deep_tissue_injury`, `unstageable`, `epithelial_tissue`, `granulation_tissue`, `necrotic_tissue`, `other_tissue`, `maceration`, `tendon`, `bone`, …).
+- **Tissue mask schema** (`taxonomy.yaml` → `tissue_classes`): 9 foreground classes + ignore 255, per-source coverage noted; `task` roles now include `segment` and `detect+segment`.
 
 Adding burns/cuts later = add a taxonomy child + a `label_map.yaml` block + a small adapter. No schema
 change. Provisional source→tier mappings live in [`data/label_map.yaml`](data/label_map.yaml)
@@ -167,10 +193,9 @@ change. Provisional source→tier mappings live in [`data/label_map.yaml`](data/
 ### Manifest rules (`data/README.md`)
 
 - One row per image × task record: `image_id, source, source_split, rel_path, sha256, width, height, task, wound_type, source_label, tier, clinical_flags, patient_group, bbox_*, mask_path, split, skin_tone, lighting, license, notes`
-- **Split by patient/case, never by image.** Exact duplicates and augmented copies stay together.
+- **Split by patient/case, never by image.** Exact duplicates and augmented copies stay together. Sources with official splits (`woundai_refined`) preserve them; `supplemental_unassigned` rows are never auto-assigned.
 - **Blank `tier`** = no tier label → not used for supervised Stage-2 training/eval.
-- Our split (`train` 1,878 / `val` 403 / `test` 402, seed 42) is stored in `manifest.csv`; original
-  `source_split` preserved for provenance.
+- Our split (`train` 1,989 / `val` 433 / `test` 402, plus 13 unassigned supplemental; seed 42) is stored in `manifest.csv`; original `source_split` preserved for provenance. Existing Kaggle splits unchanged by the 17 Dec addition.
 
 ---
 
@@ -189,6 +214,8 @@ py -m venv .venv
 .\.venv\Scripts\python.exe scripts\split_manifest.py
 .\.venv\Scripts\python.exe scripts\validate_manifest.py data\manifests\manifest.csv --check-files
 .\.venv\Scripts\python.exe scripts\build_preprocessed_cache.py
+# optional: export available wound boxes (WoundAI LUTSeg) as a YOLO dataset
+.\.venv\Scripts\python.exe scripts\export_yolo_dataset.py --out data\yolo\woundai_v1
 ```
 
 ### Frozen preprocessing (train = serve)
@@ -256,6 +283,9 @@ See [`contracts/HANDOFF.md`](contracts/HANDOFF.md) for the full shared interface
 - **Doctor review pack:** `contracts/doctor_review/review.html` + `review_items.csv` + 7 questions.
 - **Stage-1 plan:** YOLO11n/YOLOv8n, 416×416, padded 15% square crop, fallback `conf < 0.35`,
   conflict threshold/NMS ownership to be frozen with the optimization teammate.
+- **Tissue segmentation:** harmonized mask schema in `data/taxonomy.yaml` (`tissue_classes`);
+  LUTSeg masks are train/val research data (CC BY 4.0), WoundTissue 13 pairs are
+  `supplemental_unassigned` non-commercial (CC BY-NC-SA 4.0) until licence/use is confirmed.
 
 ---
 
@@ -282,6 +312,7 @@ See [`contracts/HANDOFF.md`](contracts/HANDOFF.md) for the full shared interface
 
 ## Roadmap / next steps
 
+- [ ] **WoundAI (new 17 Dec):** train a Stage-1 YOLO11n baseline on LUTSeg's 141 mask-derived boxes (research; **leprosy chronic ulcers, not DFU/pressure**) and a tissue-segmentation baseline (9-class schema, source-aware, ignore 255); use predicted tissue percentages as medical attributes, never as diagnosis/infection/healing labels. Get doctor feedback on `clinical_longitudinal_followup_template.csv` fields for future real-photo collection.
 - [ ] Send DFUC 2020/2021 access requests (with faculty/institutional endorsement) and ingest with `DFUC_INGESTION.md`.
 - [ ] Clinician sign-off on `data/label_map.yaml` (pressure stage→tier, ischaemia→Tier 3, `abnormal`→T1, conflicting Stage III/IV duplicates, Tier-2 data source, symptom-rule wording for diabetes/numbness).
 - [ ] Retrain Stage-2 on DFUC 2021 + doctor-confirmed labels; export ONNX + new calibration set + golden outputs; re-run INT8 guardrail.

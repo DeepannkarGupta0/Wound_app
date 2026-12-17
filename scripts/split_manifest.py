@@ -26,8 +26,11 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "manifests" / "manifest.csv"
+LABEL_MAP = ROOT / "data" / "label_map.yaml"
 
 
 def stable_key(seed: int, group: str) -> str:
@@ -63,10 +66,17 @@ def main() -> int:
         print("ERROR: manifest has no rows")
         return 1
 
+    # sources with official patient-level train/val splits that must be preserved
+    lm = yaml.safe_load(LABEL_MAP.open(encoding="utf-8")) or {}
+    preserve_sources = {s for s, cfg in (lm.get("sources") or {}).items()
+                        if (cfg or {}).get("split_policy") == "preserve_source_split"}
+
     # group rows by patient_group; a group must belong to a single stratum
+    # (preserved-split rows are not re-allocated)
     groups: dict[str, list[dict]] = defaultdict(list)
     for r in rows:
-        groups[r["patient_group"]].append(r)
+        if r["source"] not in preserve_sources:
+            groups[r["patient_group"]].append(r)
 
     group_stratum: dict[str, str] = {}
     group_size: dict[str, int] = {}
@@ -102,12 +112,19 @@ def main() -> int:
             counts[pick] += group_size[g]
 
     for r in rows:
-        r["split"] = group_split[r["patient_group"]]
+        if r["source"] in preserve_sources:
+            ss = (r.get("source_split") or "").strip()
+            # preserve official split; supplemental_unassigned (or anything else) stays unassigned
+            r["split"] = ss if ss in ("train", "val", "test") else ""
+        else:
+            r["split"] = group_split[r["patient_group"]]
 
-    # sanity: no group spans splits; no sha across splits
+    # sanity: no group spans splits; no sha across splits (ignore rows left unassigned)
     grp_splits: dict[str, set[str]] = defaultdict(set)
     hash_splits: dict[str, set[str]] = defaultdict(set)
     for r in rows:
+        if not r["split"]:
+            continue
         grp_splits[r["patient_group"]].add(r["split"])
         hash_splits[r["sha256"]].add(r["split"])
     leaks = [g for g, s in grp_splits.items() if len(s) > 1]
@@ -116,7 +133,9 @@ def main() -> int:
         print(f"ERROR: leakage detected groups={len(leaks)} hashes={len(hash_leaks)}")
         return 1
 
-    print(f"rows: {len(rows)}   groups: {len(groups)}   seed: {args.seed}   ratios: {ratios}")
+    n_preserved = sum(1 for r in rows if r["source"] in preserve_sources)
+    print(f"rows: {len(rows)}   allocated groups: {len(groups)}   preserved-source rows: {n_preserved} "
+          f"({', '.join(sorted(preserve_sources)) or 'none'})   seed: {args.seed}   ratios: {ratios}")
     print("\nsplit distribution:")
     c = Counter((r["split"], r["wound_type"], r["tier"] or "-") for r in rows)
     for split in ("train", "val", "test"):
@@ -126,7 +145,8 @@ def main() -> int:
     print("\nper source:")
     cs = Counter((r["split"], r["source"]) for r in rows)
     for src in sorted({r["source"] for r in rows}):
-        print(f"  {src:20s} " + "  ".join(f"{s}={cs[(s, src)]}" for s in ("train", "val", "test")))
+        print(f"  {src:20s} " + "  ".join(f"{s}={cs[(s, src)]}" for s in ("train", "val", "test"))
+              + f"  unassigned={cs[('', src)]}")
 
     if args.dry_run:
         print("\n(dry run — manifest not modified)")

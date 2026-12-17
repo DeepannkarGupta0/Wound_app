@@ -1,5 +1,5 @@
 # taxonomy.yaml — extensible wound classification scheme
-# VERSION: 0.1-draft   UPDATED: 2026-12-15
+# VERSION: 0.2-draft   UPDATED: 2026-12-17
 #
 # Two orthogonal axes so new wound types can be added WITHOUT redefining tiers:
 #   1) wound_type  — WHAT it is (hierarchical; new types get added here + in label_map.yaml)
@@ -10,7 +10,7 @@
 # RULE: manifest.wound_type must be a LEAF id from `wound_types` below.
 #       Adding e.g. burns later = add a child under acute_wound + a label_map block. Nothing else changes.
 
-version: "0.1-draft"
+version: "0.2-draft"
 status: "draft-needs-doctor-signoff"
 
 tiers:
@@ -41,6 +41,9 @@ wound_types:
         in_v1_scope: false
       other_ulcer:
         label: "Other / unspecified ulcer"
+        in_v1_scope: false
+      leprosy_ulcer:
+        label: "Leprosy-related chronic ulcer (LUTSeg research tissue dataset)"
         in_v1_scope: false
   acute_wound:
     label: "Acute wound"
@@ -81,10 +84,43 @@ clinical_flags_vocab:
   - unstageable
   - healthy_skin
   - other_condition
+  # tissue classes actually observed in an indexed segmentation mask (derived, not guessed)
+  - epithelial_tissue
+  - granulation_tissue
+  - necrotic_tissue
+  - other_tissue
+  - maceration
+  - tendon
+  - bone
 
 # Task roles for manifest.task:
-#   detect           – full image with bbox/mask, no tier label (Stage 1)
-#   classify         – pre-cropped wound/healthy patch with tier label (Stage 2)
-#   detect+classify  – full image with BOTH bbox/mask and tier label
-#   segment          – pixel mask annotation (future; same as detect for boxes if derived)
-task_roles: [detect, classify, detect+classify, segment]
+#   detect            – full image with bbox/mask, no tier label (Stage 1)
+#   classify          – pre-cropped wound/healthy patch with tier label (Stage 2)
+#   detect+classify   – full image with BOTH bbox/mask and tier label
+#   segment           – pixel mask annotation only (e.g. supplemental segmentation pair)
+#   detect+segment    – full image with BOTH a (derived) detection box and tissue mask
+task_roles: [detect, classify, detect+classify, segment, detect+segment]
+
+# ---------------------------------------------------------------------------
+# Tissue segmentation mask schema (harmonized from WoundAI_Refined_Dataset)
+# Single-channel uint8 PNG; preserve integer IDs; resize masks with
+# INTER_NEAREST only; ignore 255 in loss/metrics; never train on RGB visualisations.
+# A class absent for a source means "not annotated by that source", not negative.
+# These are research tissue labels, NOT clinical diagnosis/infection/triage labels.
+# ---------------------------------------------------------------------------
+tissue_classes:
+  mask_format: "single-channel uint8 PNG (indexed ids)"
+  ignore_index: 255
+  resize: "nearest-neighbour"
+  classes:
+    0: {name: background, sources: [LUTSeg, WoundTissue]}
+    1: {name: epithelial_tissue, sources: [LUTSeg]}
+    2: {name: slough, sources: [LUTSeg, WoundTissue]}
+    3: {name: granulation_tissue, sources: [LUTSeg, WoundTissue]}
+    4: {name: necrotic_tissue, sources: [LUTSeg, WoundTissue]}
+    5: {name: other_tissue, sources: [LUTSeg]}
+    6: {name: maceration, sources: [WoundTissue]}
+    7: {name: tendon, sources: [WoundTissue]}
+    8: {name: bone, sources: [WoundTissue]}
+    255: {name: ignore_unlabelled_or_void, sources: [LUTSeg, WoundTissue]}
+  note: "Source-aware training/eval only; WoundTissue in supplied archive has just 13 pairs (CC BY-NC-SA 4.0, supplemental_unassigned)."

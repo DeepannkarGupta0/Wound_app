@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
 import yaml
 from PIL import Image
 
@@ -536,6 +537,129 @@ def adapt_dfuc2020(cfg: dict, rows: list[dict]) -> None:
     print(f"  dfuc2020: kept {with_boxes} with boxes, {without_boxes} without boxes, skipped_bad={skipped_bad}")
 
 
+TISSUE_ID_TO_FLAG = {
+    1: "epithelial_tissue", 2: "slough", 3: "granulation_tissue", 4: "necrotic_tissue",
+    5: "other_tissue", 6: "maceration", 7: "tendon", 8: "bone",
+}
+
+
+def adapt_woundai_refined(cfg: dict, rows: list[dict]) -> None:
+    """WoundAI_Refined_Dataset: LUTSeg tissue masks (141, patient-level train/val) + YOLO
+    boxes derived from binary wound masks; plus 13 WoundTissue supplemental mask pairs.
+
+    - task = detect+segment (LUTSeg) / segment (WoundTissue)
+    - tier kept blank: this source has NO triage/urgency labels
+    - clinical_flags derived from classes actually present in the mask
+    - mask_path stored relative to data/raw/woundai_refined
+    - LUTSeg split preserved from source; WoundTissue stays supplemental_unassigned
+    """
+    base = RAW / "woundai_refined"
+    if not base.exists():
+        return
+    found = sorted(base.rglob("dataset_manifest.csv"))
+    if not found:
+        print(f"  WARNING woundai_refined: dataset_manifest.csv not found under {base}")
+        return
+    meta_path = found[0]
+    root = meta_path.parent.parent
+    table = list(csv.DictReader(meta_path.open(newline="", encoding="utf-8-sig")))
+    labels_cfg = cfg.get("labels", {})
+    counts = Counter()
+    warn_missing_img = 0
+    for rec in table:
+        subset = str(rec.get("source", "")).strip()
+        if subset not in labels_cfg:
+            print(f"  WARNING woundai_refined: unknown source subset '{subset}' (add to label_map)")
+            continue
+        img_rel = str(rec.get("image", "")).strip()
+        mask_rel = str(rec.get("mask", "")).strip()
+        img_path = root / img_rel
+        mask_path = root / mask_rel
+        if not img_rel or not img_path.exists():
+            warn_missing_img += 1
+            continue
+        entry = dict(labels_cfg[subset])
+        task = entry.get("task", cfg["task"])
+        # clinical_flags from classes actually present in the indexed tissue mask
+        if mask_rel and mask_path.exists():
+            try:
+                arr = np.asarray(Image.open(mask_path))
+                if arr.ndim == 3:
+                    arr = arr[..., 0]
+                vals = sorted({int(v) for v in np.unique(arr)})
+                entry["clinical_flags"] = ";".join(TISSUE_ID_TO_FLAG[v] for v in vals if v in TISSUE_ID_TO_FLAG)
+            except Exception as e:  # noqa: BLE001
+                print(f"  WARNING woundai_refined: mask read failed {mask_rel}: {e}")
+        # bbox from YOLO label (normalized cx cy w h -> pixels, clipped) or mask tight box fallback
+        w, h = image_size(img_path)
+        bbox = None
+        yl_rel = str(rec.get("yolo_label", "") or "").strip()
+        if yl_rel and (root / yl_rel).exists():
+            for line in (root / yl_rel).read_text(encoding="utf-8").splitlines():
+                parts = line.split()
+                if len(parts) == 5:
+                    try:
+                        cx, cy, bw, bh = map(float, parts[1:])
+                    except ValueError:
+                        continue
+                    x0, y0 = (cx - bw / 2) * w, (cy - bh / 2) * h
+                    x1, y1 = (cx + bw / 2) * w, (cy + bh / 2) * h
+                    bbox = (int(round(max(0, min(w, x0)))), int(round(max(0, min(h, y0)))),
+                            int(round(max(0, min(w, x1)))), int(round(max(0, min(h, y1)))))
+                    break
+        if bbox is None and task == "detect+segment" and mask_path.exists():
+            try:
+                arr = np.asarray(Image.open(mask_path))
+                if arr.ndim == 3:
+                    arr = arr[..., 0]
+                ys, xs = np.nonzero(arr > 0)
+                if len(xs):
+                    bbox = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+            except Exception:
+                pass
+
+        sample_id = str(rec.get("sample_id") or Path(img_rel).stem)
+        image_id = f"woundai_{slug(subset)}_{slug(sample_id)}"
+        s_split = str(rec.get("split", "") or "").strip()
+        if s_split in ("train", "val", "valid", "validation", "test"):
+            source_split = "val" if s_split.startswith("valid") else s_split
+        elif "supplemental" in s_split or "unassigned" in s_split:
+            source_split = "supplemental_unassigned"
+        else:
+            source_split = "all"
+        pg_raw = str(rec.get("patient_group", "") or "").strip()
+        if pg_raw.lower() in ("", "unknown", "nan", "none"):
+            patient_group = f"woundai_refined:image:{image_id}"
+        else:
+            patient_group = f"woundai_refined:{subset}:{pg_raw}"
+
+        notes = []
+        if subset == "LUTSeg":
+            notes.append("tissue mask 0=bg,1=epithelial,2=slough,3=granulation,4=necrotic,5=other; "
+                         "YOLO box derived from binary wound mask (not expert detector label); "
+                         "LUTSeg CC BY 4.0 (cite LUTSeg + CO2Wounds); leprosy chronic ulcers")
+        else:
+            notes.append("supplemental_unassigned ONLY (13 pairs supplied; README describes 147); "
+                         "CC BY-NC-SA 4.0 non-commercial; do not add to default train/val/test without confirmation")
+        notes.append("tier NOT provided by source (blank)")
+        if bbox is not None:
+            notes.append("primary box stored in manifest")
+        rel = img_path.relative_to(base).as_posix()
+        if mask_rel and mask_path.exists():
+            mask_rel_path = mask_path.relative_to(base).as_posix()
+        else:
+            mask_rel_path = ""
+            notes.append("mask missing")
+        row = make_row(cfg, "woundai_refined", image_id, rel, img_path, source_split, task,
+                       subset, entry, patient_group, "; ".join(notes), bbox=bbox)
+        row["mask_path"] = mask_rel_path
+        rows.append(row)
+        counts[subset] += 1
+    if warn_missing_img:
+        print(f"  WARNING woundai_refined: {warn_missing_img} manifest rows with missing image file")
+    print(f"  woundai_refined: {dict(counts)} (flags derived from mask; boxes from YOLO labels; no tiers)")
+
+
 # (source_id, adapter) — future sources (dfuc2022, burns, cuts, ...) plug in here.
 ADAPTERS = [
     ("kaggle_dfu", adapt_kaggle_dfu),
@@ -543,6 +667,7 @@ ADAPTERS = [
     ("kaggle_pu_detection", adapt_kaggle_pu_detection),
     ("dfuc2020", adapt_dfuc2020),
     ("dfuc2021", adapt_dfuc2021),
+    ("woundai_refined", adapt_woundai_refined),
 ]
 
 

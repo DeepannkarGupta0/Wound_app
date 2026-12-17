@@ -1,11 +1,11 @@
 # label_map.yaml — source label -> unified triage tier
-# VERSION: 0.1-draft   UPDATED: 2026-12-15
+# VERSION: 0.2-draft   UPDATED: 2026-12-17
 # STATUS: DRAFT. Every mapping below needs a doctor's confirmation before it is used
 #         for training/eval sign-off. Confirmed entries will move to a versioned file.
 #
 # Tiers are Triage risk tiers from PROJECT.md (NOT diagnoses).
 
-version: "0.1-draft"
+version: "0.2-draft"
 status: "draft-needs-doctor-signoff"
 
 tiers:
@@ -124,6 +124,29 @@ sources:
       Stage_IV:     {tier: 3, confirmed: false}
       Unstageable:  {tier: 3, clinical_flags: "unstageable", confirmed: false}
       SDTI:         {tier: 3, clinical_flags: "deep_tissue_injury", confirmed: false}
+
+  # WoundAI_Refined_Dataset — tissue segmentation research data (LUTSeg + 13 WoundTissue).
+  # NO tier labels exist in this source (do NOT fabricate triage labels). No patient names;
+  # LUTSeg keeps original patient-level train/val split; WoundTissue stays supplemental.
+  woundai_refined:
+    wound_type: unknown
+    task: segment
+    license: "LUTSeg CC BY 4.0; WoundTissue CC BY-NC-SA 4.0 (non-commercial, 13 pairs supplemental only)"
+    split_policy: preserve_source_split
+    notes: "Research tissue masks only (background, epithelial, slough, granulation, necrotic, other, maceration, tendon, bone). Never treat absent class as negative; ignore index 255; nearest-neighbour only for masks. YOLO boxes for LUTSeg are derived from binary wound masks (not expert detection boxes)."
+    labels:
+      LUTSeg:
+        tier: null
+        wound_type: leprosy_ulcer
+        task: detect+segment
+        confirmed: false
+        note: "Leprosy-related chronic ulcers; longitudinal; 141 images, 39 pseudonymised patients, original train/val patient-level split (111/30). CC BY 4.0 (attribution)."
+      WoundTissue:
+        tier: null
+        wound_type: unknown
+        task: segment
+        confirmed: false
+        note: "Only 13 image/mask pairs in supplied archive (README describes 147); no reliable patient split -> supplemental_unassigned, NOT default train/val/test. CC BY-NC-SA 4.0 non-commercial."
 
 # Open questions to take to the doctors (from PHASE0.md + audit):
 # Q1. Is ischaemia always Tier 3?

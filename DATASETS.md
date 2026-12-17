@@ -52,21 +52,37 @@ Candidate extras (only if we need more pressure-ulcer / darker-skin / DFU data �
 - [ ] Submit DFUC 2022 licence agreement request (or defer if segmentation is ruled out in Week 1).
 - [x] Download the 3 Kaggle sets into `data/raw/<dataset_id>/` (public API, no token needed).
 - [x] Fill `data/manifests/audit.csv` for the 3 Kaggle sets (license, counts, layout, notes).
-- [x] Build unified manifest: `py scripts/build_manifest.py` → 2,683 unique rows; validate with `py scripts/validate_manifest.py data/manifests/manifest.csv --check-files` → 0 errors, 0 warnings.
+- [x] Build unified manifest: `py scripts/build_manifest.py` → 2,683 unique rows on 15 Dec, now **2,837** after adding WoundAI Refined (17 Dec); validate with `py scripts/validate_manifest.py data/manifests/manifest.csv --check-files` → 0 errors, 0 warnings.
 - [ ] Take the provisional mappings in `data/label_map.yaml` to the doctors for sign-off.
 - [ ] Resolve 2 exact-duplicate images with conflicting labels (Stage III vs Stage IV) in `kaggle_pu_detection`.
 - [x] Verify `kaggle_dfu` license origin: Kaggle license = Unknown; Alzubaidi et al. (Nasiriyah Hospital, Iraq, 754 full-foot photos → 1,055 patches), cite 3 papers, treat research-only. No explicit open license found.
 - [x] Prepare DFUC 2020 + DFUC 2021 ingestion adapters and runbook (`DFUC_INGESTION.md`); fixture-tested with `scripts/test_dfuc_adapters.py` → ALL PASSED.
 - [x] Release placeholder Stage-1 detector + end-to-end reference script (`scripts/infer_pipeline.py`) + doctor review pack (`contracts/doctor_review/`).
 
-### Downloaded & normalized snapshot (2026-12-15)
+### Downloaded & normalized snapshot (updated 2026-12-17)
+
+**Added 17 Dec 2026 — `woundai_refined` (`WoundAI_Refined_Dataset.zip`, 215 MB extracted):**
+- **LUTSeg** (141 images, 39 pseudonymised patients, 111 train / 30 val patient-level split): indexed tissue
+  masks (`epithelial`, `slough`, `granulation`, `necrotic`, `other`) + one-class **`wound` YOLO box** per image
+  **derived from the binary wound mask** (tight rectangle). CC BY 4.0. Leprosy-related chronic ulcers
+  (not DFU/pressure); longitudinal.
+- **WoundTissue** (13 image/mask pairs only; source README describes 147): harmonized classes add
+  `maceration`, `tendon`, `bone`; **supplemental_unassigned only** (no reliable patient split).
+  CC BY-NC-SA 4.0 — non-commercial only.
+- **No tier / infection / exudate / healing labels** exist in this archive — do not fabricate them.
+  Use source-aware training; masks are uint8 IDs, ignore 255, nearest-neighbour resize only.
+- Manifest rows: 154 total (`task=detect+segment` 141 leprosy-ulcer LUTSeg; `task=segment` 13 unknown
+  WoundTissue); `tier` blank; `clinical_flags` derived from tissue classes actually present; LUTSeg
+  splits preserved from source, WoundTissue split left unassigned. Total manifest now **2,837 rows**.
+- Ready-made YOLO export: `data/yolo/woundai_v1/` (111 train / 30 val boxes, `names: [ulcer]`).
 
 | source | files in raw | rows in manifest | tiers |
 |---|---|---|---|
 | `kaggle_dfu` | 1,055 patches | **713** unique (342 exact dup files skipped) | Tier 0: 240, Tier 1: 473 |
 | `kaggle_pu_stages` | 211 usable (+47 Invalid excluded) | **211** | Tier 2: 81, Tier 3: 130 |
 | `kaggle_pu_detection` | 1,999 usable (+301 Invalid excluded) | **1,759** unique (240 exact dups skipped; 523 derived copies grouped) | Tier 2: 580, Tier 3: 1,179 |
-| **total** | | **2,683** | T0 240 · T1 473 · T2 661 · T3 1,309 |
+| `woundai_refined` (LUTSeg 141 + WoundTissue 13) | 167 masks + 141 JPG + 13 PNG + labels | **154** | no tier labels (segmentation/detection research) |
+| **total** | | **2,837** | T0 240 · T1 473 · T2 661 · T3 1,309 + 154 unlabelled-tier |
 
 Notes:
 - **All 211 `kaggle_pu_stages` images are exact duplicates of images in `kaggle_pu_detection`** (labels agree) → kept from `kaggle_pu_stages`, skipped from `kaggle_pu_detection` (logged in `data/manifests/dedup_report.csv`).
@@ -87,6 +103,7 @@ data/raw/
   kaggle_dfu/        # normal/ + abnormal/
   kaggle_pu_stages/  # Stage_I ... SDTI/
   kaggle_pu_detection/  # 7 class folders
+  woundai_refined/      # extracted WoundAI_Refined_Dataset (LUTSeg + WoundTissue)
 ```
 
 Never edit anything inside `raw/`. All cleaning, cropping, renaming, and label
