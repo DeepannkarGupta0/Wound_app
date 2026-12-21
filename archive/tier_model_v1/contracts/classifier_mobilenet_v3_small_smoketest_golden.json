@@ -1,0 +1,83 @@
+{
+  "onnx_file": "classifier_mobilenet_v3_small_smoketest.onnx",
+  "preprocess_version": "preprocess-v1-5e58b4d768b7",
+  "note": "Input PNGs are already preprocessed outputs of wound.preprocess.preprocess_rgb; apply /255 + Imagenet normalize. Compare logits/probs with tolerance (e.g. 1e-3 fp32, more for INT8).",
+  "cases": [
+    {
+      "image_id": "kaggle_dfu_normal_0273",
+      "tier_true": "0",
+      "source": "kaggle_dfu",
+      "input_png": "contracts/calibration/preprocess-v1-5e58b4d768b7/images/kaggle_dfu_normal_0273.png",
+      "logits": [
+        8.49969482421875,
+        -2.0394508838653564,
+        -3.8773467540740967,
+        -4.933465003967285
+      ],
+      "probs": [
+        0.9999679327011108,
+        2.6478495783521794e-05,
+        4.214102773403283e-06,
+        1.4656791336165043e-06
+      ],
+      "argmax_tier": 0
+    },
+    {
+      "image_id": "kaggle_dfu_abnormal_0131",
+      "tier_true": "1",
+      "source": "kaggle_dfu",
+      "input_png": "contracts/calibration/preprocess-v1-5e58b4d768b7/images/kaggle_dfu_abnormal_0131.png",
+      "logits": [
+        -4.0446624755859375,
+        6.386754989624023,
+        -3.942314624786377,
+        -0.8300667405128479
+      ],
+      "probs": [
+        2.9467775675584562e-05,
+        0.9992044568061829,
+        3.264349288656376e-05,
+        0.000733547902200371
+      ],
+      "argmax_tier": 1
+    },
+    {
+      "image_id": "kaggle_pu_detection_stage_ii_0241",
+      "tier_true": "2",
+      "source": "kaggle_pu_detection",
+      "input_png": "contracts/calibration/preprocess-v1-5e58b4d768b7/images/kaggle_pu_detection_stage_ii_0241.png",
+      "logits": [
+        -8.052040100097656,
+        -2.8094561100006104,
+        5.829867362976074,
+        1.9246033430099487
+      ],
+      "probs": [
+        9.171291708298668e-07,
+        0.00017348257824778557,
+        0.9800907969474792,
+        0.019734757021069527
+      ],
+      "argmax_tier": 2
+    },
+    {
+      "image_id": "kaggle_pu_detection_sdti_0021",
+      "tier_true": "3",
+      "source": "kaggle_pu_detection",
+      "input_png": "contracts/calibration/preprocess-v1-5e58b4d768b7/images/kaggle_pu_detection_sdti_0021.png",
+      "logits": [
+        -3.644808530807495,
+        -4.16886043548584,
+        -4.759754657745361,
+        9.285515785217285
+      ],
+      "probs": [
+        2.4234236661868636e-06,
+        1.4349494676935137e-06,
+        7.947202789182484e-07,
+        0.9999953508377075
+      ],
+      "argmax_tier": 3
+    }
+  ]
+}

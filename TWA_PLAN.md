@@ -1,0 +1,57 @@
+# TWA_PLAN.md — new direction after clinical feedback (21 Dec 2026)
+
+## Confirmed decision (from Wound Care App group + Deepankar)
+- **Old T0–T3 tier model is ARCHIVED, not deleted** → `archive/tier_model_v1/`, git tag
+  `tier-model-v1-archive` (commit `68a7054`). Old raw data stays under `data/raw/` (gitignored).
+- **New medical basis:** Triangle of Wound Assessment (TWA) from the doctors:
+  - Wound bed: tissue type (% necrotic / sloughy / granulating / epithelialising), exudate
+    (level + type), infection (local / spreading-systemic)
+  - Wound edge: maceration, dehydration, undermining, rolled edges
+  - Periwound skin: maceration, excoriation, dry skin, hyperkeratosis, callus, eczema
+  - Plus size/location and progress (first visit / improving / static / deteriorating)
+- **Patient-facing output = 4 simple labels** (model works in medical terms internally):
+  1. Healed
+  2. Healing
+  3. Not healing
+  4. Go to hospital
+  (exact mapping from TWA findings → 4 labels to be confirmed with doctors; draft rule table pending)
+- **TWA sheets are for testing the app**, not training labels. Real doctor-labelled wound photos
+  will come later in small numbers, only for testing.
+- **Training data:** WoundAI_Refined_Dataset (LUTSeg 141 + WoundTissue 13) — the teammate trained
+  on this same dataset and reached ~60% with ~115 images; we train here again and beat that —
+  plus any open datasets we can find online (internet use allowed).
+- DFUC permission datasets are dropped from the plan (likely not obtainable).
+
+## Open datasets found (21 Dec 2026)
+| Dataset | Size | TWA-relevant labels | License / status |
+|---|---|---|---|
+| **WoundAI_Refined** (already integrated) | LUTSeg 141 + WoundTissue 13 | tissue masks (epithelial/slough/granulation/necrotic/other; maceration/tendon/bone), derived wound boxes, patient-level train/val | LUTSeg CC BY 4.0; WoundTissue CC BY-NC-SA 4.0 |
+| **DFUTissueSegNet** (`uwm-bigdata/DFUTissueSegNet`) | 110 labeled DFU images (94 trainval + 16 test) with pixel tissue masks (fibrin, granulation, callus) + 600 unlabeled DFU images | wound bed tissue (DFU) | downloaded; cite Dhar et al. 2024; dataset license not explicit in repo (treat research-only) |
+| **WoundTissue** (`akabircs/WoundTissue`) | GitHub has only 14 image/label pairs (full 147 not released; 13 already in WoundAI zip) | granulation, slough, maceration, necrosis, tendon, bone | CC BY-NC-SA 4.0 |
+| **WoundcareVQA** (OSF `xsj5u`) | 477 instances / ~748 images; train 279 / val 105 / test 93 | **wound type, thickness/stage, tissue colour (epithelial/granulating/slough/necrotic), drainage amount + type (exudate), infection status**, location | downloaded (check OSF license); expert-annotated, includes social-media images |
+| **SurgWound** (`Sonulee/SurgWound` HF) | 697 surgical wound images | healing status, exudate type, erythema, oedema, infection risk, urgency | available; huge JSON with embedded images (~400 MB); surgical wounds only |
+| Redscar | 394 post-surgical wound images | infection yes/no + wound masks | available (redscar.uib.es) |
+| Wound images segmentation 2760 (Kaggle `leoscode/...`) | 2760 | wound-region masks (Medetec+FUSeg+WSNET, some not clinician validated) | research-only; ~? |
+| CO2Wounds-V2 / WoundTiLS-MG | 764 / 788 | wound masks; WoundTiLS-MG has 5-class tissue masks | available |
+
+## Model plan (limited data → precision)
+1. **Tissue composition (wound bed)** — segmentation model with ImageNet-pretrained encoder
+   (e.g. DeepLabV3 / LRASPP MobileNetV3 / UNet), heavy augmentation, train on harmonized
+   LUTSeg + DFUTissueSegNet (+ WoundTissue 13) with source-aware label mapping; evaluate
+   per-class Dice/IoU on held-out LUTSeg val and DFUTissue test. Output: tissue % per image.
+2. **TWA attribute classifiers** — multi-task MobileNetV3/EfficientNet/ViT on WoundcareVQA
+   (+ SurgWound if useful) for tissue colour, exudate amount/type, infection, thickness,
+   wound type; report accuracy/macro-F1 on official val/test splits.
+3. **Wound detection** — YOLO11n on LUTSeg boxes + DFUTissue/WoundcareVQA bounding boxes derived
+   from masks/labels (if available) / public wound-seg datasets.
+4. **4 simple patient labels** — doctor-approved rule table from TWA medical outputs
+   (Healed / Healing / Not healing / Go to hospital); evaluate against doctor TWA test cases when received.
+5. **Precision with small data**: transfer learning, test-time augmentation, cross-dataset
+   harmonization, external validation, calibration; compare against teammate's ~60% baseline.
+
+## Status (21 Dec 2026)
+- [x] Archived old T0–T3 model (`archive/tier_model_v1/`, tag `tier-model-v1-archive`)
+- [x] Downloaded/inspected DFUTissueSegNet, WoundTissue GitHub, WoundcareVQA metadata + images
+- [ ] Add adapters for new datasets into manifest/training pipeline
+- [ ] Train tissue segmentation + TWA attribute models; report metrics vs baseline
+- [ ] Draft TWA → 4-label rule table for doctors; confirm wording

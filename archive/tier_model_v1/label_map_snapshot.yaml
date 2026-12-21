@@ -1,0 +1,156 @@
+# label_map.yaml — source label -> unified triage tier
+# VERSION: 0.2-draft   UPDATED: 2026-12-17
+# STATUS: DRAFT. Every mapping below needs a doctor's confirmation before it is used
+#         for training/eval sign-off. Confirmed entries will move to a versioned file.
+#
+# Tiers are Triage risk tiers from PROJECT.md (NOT diagnoses).
+
+version: "0.2-draft"
+status: "draft-needs-doctor-signoff"
+
+tiers:
+  0: {name: healthy, meaning: "Healthy / healed skin", action: "Routine care; re-check if it changes"}
+  1: {name: healing, meaning: "Healing / uncomplicated", action: "Keep clean, monitor, follow up if not improving"}
+  2: {name: warning, meaning: "Warning / slow-healing", action: "Visit a clinic / ASHA / nurse soon"}
+  3: {name: urgent, meaning: "Urgent", action: "Go to hospital now"}
+
+sources:
+
+  dfuc2020:
+    wound_type: dfu
+    task: detect
+    license: "Research-only (DFUC data-use agreement)"
+    tier_mapping: false          # no tier labels; detection boxes only
+    notes: "Full-foot photos with DFU boxes. Test set also has healthy/other-condition feet (useful hard negatives for detector)."
+
+  dfuc2022:
+    wound_type: dfu
+    task: detect
+    license: "Research-only (DFUC licence agreement)"
+    tier_mapping: false          # pixel masks only; optional for Stage 1
+    notes: "Optional. Only if segmentation is chosen for Stage 1."
+
+  dfuc2021:
+    wound_type: dfu
+    task: classify
+    license: "Research-only (DFUC data-use agreement)"
+    labels:
+      Control:
+        tier: 1
+        confirmed: false
+        note: "DFU present, no infection/ischaemia. Provisional Tier 1 (healing/uncomplicated)."
+      Infection:
+        tier: 3
+        clinical_flags: "infection"
+        confirmed: false
+        note: "Provisional Tier 3 (urgent)."
+      Ischaemia:
+        tier: 3
+        clinical_flags: "ischaemia"
+        confirmed: false
+        note: "OPEN QUESTION for doctors: always Tier 3, or can mild ischaemia be Tier 2?"
+      Both:
+        tier: 3
+        clinical_flags: "infection_and_ischaemia"
+        confirmed: false
+        note: "Infection + ischaemia. Provisional Tier 3."
+      Unlabelled:
+        tier: null
+        confirmed: false
+        note: "3,994 unlabeled patches. EXCLUDE from supervised training/eval; optional pretraining only."
+
+  kaggle_dfu:
+    wound_type: dfu
+    task: classify
+    license: "Unknown on Kaggle (licenseName = Unknown) — verify before relying on it"
+    labels:
+      normal:            # healthy skin patches
+        tier: 0
+        wound_type: healthy
+        clinical_flags: "healthy_skin"
+        confirmed: false
+        note: "Healthy skin -> Tier 0."
+      abnormal:          # ulcerated patches, no infection/ischaemia label
+        tier: 1
+        confirmed: false
+        note: "Ulcer present but no infection/ischaemia info -> provisional Tier 1. Doctor should spot-check."
+
+  kaggle_pu_stages:
+    wound_type: pressure_ulcer
+    task: classify
+    license: "Apache 2.0"
+    notes: "PROVISIONAL ONLY: pressure-ulcer stage describes tissue depth, not infection/urgency. Doctor must confirm whole mapping."
+    labels:
+      Stage_I:
+        tier: 2
+        confirmed: false
+        note: "Intact skin with non-blanchable erythema -> provisional Tier 2 (warning: needs pressure relief / clinical review)."
+      Stage_II:
+        tier: 2
+        confirmed: false
+        note: "Partial-thickness skin loss -> provisional Tier 2."
+      Stage_III:
+        tier: 3
+        confirmed: false
+        note: "Full-thickness skin loss -> provisional Tier 3 (urgent). Alternative: Tier 2 if doctor prefers."
+      Stage_IV:
+        tier: 3
+        confirmed: false
+        note: "Full-thickness tissue loss (muscle/bone/tendon visible) -> provisional Tier 3."
+      Unstageable:
+        tier: 3
+        clinical_flags: "unstageable"
+        confirmed: false
+        note: "Slough/eschar obscures depth -> provisional Tier 3 (matches 'necrosis/slough -> Tier 3')."
+      SDTI:
+        tier: 3
+        clinical_flags: "deep_tissue_injury"
+        confirmed: false
+        note: "Suspected deep tissue injury -> provisional Tier 3 (can deteriorate rapidly)."
+
+  kaggle_pu_detection:
+    wound_type: pressure_ulcer
+    task: classify
+    license: "CC BY-NC-SA 4.0"
+    notes: "PROVISIONAL (same caveats as kaggle_pu_stages). Minority classes were augmented with rotations/transforms -> augmented copies MUST stay with original in same split. EXCLUDE 'Invalid'."
+    labels:
+      Invalid:
+        tier: null
+        confirmed: false
+        note: "Exclude from training/eval."
+      Stage_I:      {tier: 2, confirmed: false}
+      Stage_II:     {tier: 2, confirmed: false}
+      Stage_III:    {tier: 3, confirmed: false}
+      Stage_IV:     {tier: 3, confirmed: false}
+      Unstageable:  {tier: 3, clinical_flags: "unstageable", confirmed: false}
+      SDTI:         {tier: 3, clinical_flags: "deep_tissue_injury", confirmed: false}
+
+  # WoundAI_Refined_Dataset — tissue segmentation research data (LUTSeg + 13 WoundTissue).
+  # NO tier labels exist in this source (do NOT fabricate triage labels). No patient names;
+  # LUTSeg keeps original patient-level train/val split; WoundTissue stays supplemental.
+  woundai_refined:
+    wound_type: unknown
+    task: segment
+    license: "LUTSeg CC BY 4.0; WoundTissue CC BY-NC-SA 4.0 (non-commercial, 13 pairs supplemental only)"
+    split_policy: preserve_source_split
+    notes: "Research tissue masks only (background, epithelial, slough, granulation, necrotic, other, maceration, tendon, bone). Never treat absent class as negative; ignore index 255; nearest-neighbour only for masks. YOLO boxes for LUTSeg are derived from binary wound masks (not expert detection boxes)."
+    labels:
+      LUTSeg:
+        tier: null
+        wound_type: leprosy_ulcer
+        task: detect+segment
+        confirmed: false
+        note: "Leprosy-related chronic ulcers; longitudinal; 141 images, 39 pseudonymised patients, original train/val patient-level split (111/30). CC BY 4.0 (attribution)."
+      WoundTissue:
+        tier: null
+        wound_type: unknown
+        task: segment
+        confirmed: false
+        note: "Only 13 image/mask pairs in supplied archive (README describes 147); no reliable patient split -> supplemental_unassigned, NOT default train/val/test. CC BY-NC-SA 4.0 non-commercial."
+
+# Open questions to take to the doctors (from PHASE0.md + audit):
+# Q1. Is ischaemia always Tier 3?
+# Q2. Which source provides clean Tier 2 (warning) examples? (Provisional pressure-ulcer/
+#     Stage I-II rows may partially cover this, but doctor must confirm.)
+# Q3. Confirm/rewrite the pressure-ulcer stage -> tier mapping above.
+# Q4. Kaggle DFU 'abnormal' -> is Tier 1 appropriate as a default?
