@@ -66,7 +66,7 @@ at least Tier 3 regardless of the image — this is a hard safety rule.
 
 | Constraint | Target |
 |---|---|
-| Total model size | < 20 MB |
+| Total model size | ~~< 20 MB~~ → **app download budget 100–200 MB (team decision 22 Dec 2026, TWA phase)** |
 | Peak RAM (app inference) | < 120 MB |
 | Inference latency | < 150 ms/photo on target class |
 | Connectivity | none required |

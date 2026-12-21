@@ -71,7 +71,9 @@
 - [x] **ONNX exported + verified** (22 Dec, `scripts/export_twa_onnx.py`):
   `contracts/models/twa_tissue_seg_v1.onnx` (44.1 MB fp32, parity diff 5.48e-06) + sidecar;
   `contracts/models/twa_attrs_v1.onnx` (6.2 MB fp32, parity diff 2.15e-06) + sidecar; handoff in `contracts/TWA_HANDOFF.md`.
-  Note: fp32 pair ~50 MB > 20 MB target → INT8 quantization / smaller tissue backbone next.
+  **Size decision (22 Dec 2026): app download budget 100–200 MB is acceptable** → fp32 pair (~50 MB) fits;
+  INT8 quantization is now optional (speed/RAM/battery win), and larger/ensemble/better backbones become possible within budget.
+  Still watch peak RAM (<120 MB) and latency (<150 ms/phone) on the real low-end device.
 - [x] **"Try everything" round (22 Dec)** — experiments run & results:
   | Experiment | Result |
   |---|---|

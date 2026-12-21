@@ -12,8 +12,8 @@ Old T0–T3 tier model is archived in `archive/tier_model_v1/` (tag `tier-model-
 | `twa_attrs_v1.onnx` + `.json` | 5.9 MB | Wound-bed attribute classifier (MobileNetV3-Small multi-head, 6 tasks) | `input` float32 NCHW `[batch,3,224,224]`, RGB, `/255` + same ImageNet mean/std; raw image bilinear resize to 224×224 | `logits` float32 `[batch, sum_classes=33]`, concatenated slices in order `wound_type(7), wound_thickness(6), tissue_color(6), drainage_amount(6), drainage_type(5), infection(3)`; softmax per slice; vocabularies in sidecar JSON |
 
 - PyTorch ↔ ONNXRuntime parity checked: tissue max abs diff **5.48e-06**, attrs **2.15e-06**.
-- Uncompressed total this pair ≈ **50 MB fp32** (above the <20 MB target) → optimization teammate should INT8-quantize
-  (expect ~12–14 MB) and/or we evaluate a smaller tissue backbone (LRASPP) later. Quantize after accuracy check.
+- Uncompressed total this pair ≈ **50 MB fp32** — **fits the agreed app download budget of 100–200 MB (team decision 22 Dec 2026)**.
+  INT8 quantization is optional (speed/RAM/battery gain, expect ~12–14 MB) and no longer required for size.
 - Old `preprocess-v1` golden vectors / calibration set belong to the **archived tier model** — not used by these TWA models.
 
 ## Checkpoints (in `runs/`, gitignored)

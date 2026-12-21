@@ -35,7 +35,8 @@ flowchart LR
 | 3 | Urgent | Go to hospital now |
 
 **Hard safety rule:** any urgent symptom answer forces Tier 3 regardless of the image.
-**Device targets:** models < 20 MB total · peak RAM < 120 MB · < 150 ms/photo · 100% offline.
+**Device targets:** app download **100–200 MB budget (team decision, 22 Dec 2026)** · peak RAM < 120 MB · < 150 ms/photo · 100% offline.
+*(Original PROJECT.md model target < 20 MB is superseded for the TWA phase — fp32 TWA ONNX pair ≈ 50 MB fits comfortably; see `TWA_PLAN.md`.)*
 
 ---
 
