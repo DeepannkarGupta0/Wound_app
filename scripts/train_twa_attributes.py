@@ -111,7 +111,9 @@ def main() -> int:
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--tag", default="balanced")
     ap.add_argument("--arch", default="mobilenet_v3_small", choices=["mobilenet_v3_small", "mobilenet_v3_large", "efficientnet_b0"])
+    ap.add_argument("--class-weighted", action="store_true", default=True)
     args = ap.parse_args()
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -146,30 +148,40 @@ def main() -> int:
     model = m.to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
-    ce = nn.CrossEntropyLoss()
+
+    # class-balanced loss per attribute (inverse sqrt frequency, capped)
+    losses_ce = []
+    for j, a in enumerate(ATTRS):
+        cnt = np.bincount([s["labels"][j] for s in by_split["train"]], minlength=len(vocabs[a])).astype(np.float64)
+        freq = cnt / max(cnt.sum(), 1)
+        w = np.power(1.0 / np.maximum(freq, 1e-8), 0.5)
+        w = np.clip(w, 0.2, 5.0)
+        w = w / w.mean()
+        losses_ce.append(nn.CrossEntropyLoss(weight=torch.tensor(w, dtype=torch.float32, device=device)))
 
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
-    run_dir = ROOT / "runs" / f"twa_attrs_{args.tag if hasattr(args, 'tag') else args.arch}_{ts}"
+    run_dir = ROOT / "runs" / f"twa_attrs_{args.tag}_{ts}"
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.json").write_text(json.dumps(vars(args) | {"attrs": ATTRS, "vocabs": vocabs}, indent=2), encoding="utf-8")
 
-    best = -1.0; history = []
+    best = -1.0; history = []  # selection metric: mean over attrs of (accuracy + macro_f1)/2
     for epoch in range(1, args.epochs + 1):
         model.train(); t0 = time.time(); loss_sum = 0.0; nseen = 0
         for x, y, _ in train_loader:
             x, y = x.to(device), y.to(device)
             opt.zero_grad(set_to_none=True)
             outs = forward_heads(model, x, splits)
-            loss = sum(ce(outs[j], y[:, j]) for j in range(len(ATTRS))) / len(ATTRS)
+            loss = sum(losses_ce[j](outs[j], y[:, j]) for j in range(len(ATTRS))) / len(ATTRS)
             loss.backward(); opt.step()
             loss_sum += loss.item() * x.size(0); nseen += x.size(0)
         sched.step()
         vm = evaluate(model, val_loader, device, splits, vocabs)
-        history.append({"epoch": epoch, "loss": loss_sum / nseen, "val_mean_acc": vm["mean_accuracy"]})
-        accs = " ".join(f"{a[:6]}={vm[a]['accuracy']:.3f}" for a in ATTRS)
-        print(f"epoch {epoch:2d}/{args.epochs} loss={loss_sum / nseen:.3f} val_mean_acc={vm['mean_accuracy']:.3f} {accs} ({time.time() - t0:.1f}s)")
-        if vm["mean_accuracy"] > best:
-            best = vm["mean_accuracy"]
+        val_score = float(np.mean([(vm[a]["accuracy"] + vm[a]["macro_f1"]) / 2 for a in ATTRS]))
+        history.append({"epoch": epoch, "loss": loss_sum / nseen, "val_mean_acc": vm["mean_accuracy"], "val_score": val_score})
+        accs = " ".join(f"{a[:6]}={vm[a]['accuracy']:.3f}/{vm[a]['macro_f1']:.2f}" for a in ATTRS)
+        print(f"epoch {epoch:2d}/{args.epochs} loss={loss_sum / nseen:.3f} val_score={val_score:.3f} {accs} ({time.time() - t0:.1f}s)", flush=True)
+        if val_score > best:
+            best = val_score
             torch.save({"model": model.state_dict(), "arch": args.arch, "splits": splits, "vocabs": vocabs,
                         "epoch": epoch, "history": history}, run_dir / "best.pt")
         gc.collect()

@@ -28,6 +28,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset
+import torchvision.transforms.functional as TF
 from torchvision import transforms
 from torchvision.models.segmentation import DeepLabV3_MobileNet_V3_Large_Weights, deeplabv3_mobilenet_v3_large
 
@@ -126,9 +127,14 @@ class SegDataset(Dataset):
             if random.random() < 0.5:
                 alpha = random.uniform(0.9, 1.1); beta = random.uniform(-0.05, 0.05)
                 img_arr = np.clip(img_arr * alpha + beta, 0, 1)
-        img_arr = (img_arr - np.array(MEAN, dtype=np.float32)) / np.array(STD, dtype=np.float32)
         x = torch.from_numpy(img_arr.transpose(2, 0, 1)).float()
         y = torch.from_numpy(m_arr).long()
+        if self.train and random.random() < 0.5:
+            angle = random.uniform(-15, 15)
+            x = TF.rotate(x, angle, interpolation=TF.InterpolationMode.BILINEAR)
+            y = TF.rotate(y.unsqueeze(0).float(), angle, interpolation=TF.InterpolationMode.NEAREST,
+                          fill=float(IGNORE)).squeeze(0).round().long()
+        x = TF.normalize(x, MEAN, STD)
         return x, y
 
 
@@ -178,14 +184,33 @@ def evaluate(model, loader, device):
     return metrics_from_cm(cm_all), dom_correct, dom_total, comp_abs_err
 
 
+def dice_loss(logits: torch.Tensor, target: torch.Tensor, num_classes: int = NUM_CLASSES) -> torch.Tensor:
+    """Soft multi-class Dice loss over foreground classes (ignore 255)."""
+    probs = F.softmax(logits, dim=1)
+    valid = (target != IGNORE).float()
+    loss = logits.new_tensor(0.0)
+    n = 0
+    for c in range(1, num_classes):
+        p = probs[:, c] * valid
+        t = (target == c).float() * valid
+        inter = (p * t).sum()
+        denom = p.sum() + t.sum()
+        loss = loss + (1.0 - (2.0 * inter + 1e-5) / (denom + 1e-5))
+        n += 1
+    return loss / max(n, 1)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=25)
     ap.add_argument("--batch", type=int, default=8)
     ap.add_argument("--lr", type=float, default=3e-4)
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tag", default="combined")
+    ap.add_argument("--resume", default="", help="path to checkpoint to fine-tune from")
+    ap.add_argument("--dice-weight", type=float, default=0.5)
+    ap.add_argument("--power", type=float, default=0.65, help="class-weight exponent on inverse pixel frequency")
     args = ap.parse_args()
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -221,8 +246,8 @@ def main() -> int:
         a = a[a != IGNORE]
         cnt += np.bincount(a, minlength=NUM_CLASSES)
     freq = cnt / max(cnt.sum(), 1)
-    w = np.power(1.0 / np.maximum(freq, 1e-8), 0.5)
-    w[0] *= 0.35  # down-weight background dominance
+    w = np.power(1.0 / np.maximum(freq, 1e-8), args.power)
+    w[0] *= 0.20  # down-weight background dominance
     w = w / w.mean()
     weights = torch.tensor(w, dtype=torch.float32, device=device)
     print("pixel counts:", cnt.astype(int).tolist(), "weights:", [round(x, 2) for x in w.tolist()])
@@ -231,6 +256,10 @@ def main() -> int:
     # torchvision's MobileNetV3 DeepLab head can use different aux channel dims; disable aux head for simplicity
     model.aux_classifier = None
     model.classifier[4] = nn.Conv2d(256, NUM_CLASSES, kernel_size=1)
+    if args.resume:
+        ck = torch.load(args.resume, map_location="cpu", weights_only=False)
+        model.load_state_dict(ck["model"])
+        print("resumed weights from", args.resume, "epoch", ck.get("epoch"))
     model = model.to(device)
     criterion = nn.CrossEntropyLoss(weight=weights, ignore_index=IGNORE)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
@@ -242,13 +271,20 @@ def main() -> int:
     (run_dir / "config.json").write_text(json.dumps(vars(args) | {"classes": CLASSES, "size": SIZE}, indent=2), encoding="utf-8")
 
     best_dice = -1.0; history = []
+    if args.resume:
+        m0, dc0, dt0, _ = evaluate(model, val_loader, device)
+        best_dice = m0["mean_foreground_dice"] or -1.0
+        torch.save({"model": model.state_dict(), "classes": CLASSES, "size": SIZE, "epoch": 0,
+                    "args": vars(args), "history": []}, run_dir / "best.pt")
+        print(f"resume baseline val_mDice={best_dice:.4f} dom={dc0}/{dt0}")
     for epoch in range(1, args.epochs + 1):
         model.train(); t0 = time.time(); loss_sum = 0.0; nseen = 0
         for x, y in train_loader:
             x, y = x.to(device), y.to(device)
             opt.zero_grad(set_to_none=True)
             out = model(x)
-            loss = criterion(out["out"], y)
+            logits = out["out"]
+            loss = criterion(logits, y) + args.dice_weight * dice_loss(logits, y)
             if "aux" in out and out["aux"] is not None:
                 aux = out["aux"]
                 if aux.shape[-2:] != y.shape[-2:]:

@@ -61,6 +61,17 @@
   - Test per attribute accuracy: wound_type 0.829, wound_thickness 0.428, tissue_color 0.513, drainage_amount 0.539, drainage_type 0.618, infection 0.750
   - Note: many rare classes → low macro-F1; needs class balancing / more data / better model
 - [x] Compared with teammate's ~60% baseline on WoundAI (~115 images): tissue-dominant DFU test **81.3%** / mean Dice 0.54; TWA attributes 61.3% (different task/dataset). Next: improve LUTSeg epithelial/slough + rare-class attributes with more augment/epochs/weights, combine external data.
+- [x] **Tissue fine-tune (22 Dec, v2 fine-tuned from v1 with Dice loss + rotation augmentation + boosted epithelial/slough/necrotic weights, 18 more epochs):**
+  - LUTSeg val improved: mDice 0.452 → **0.477**, dominant-tissue acc 46.7% → **56.7%**; epithelial 0.328→0.344, slough 0.342→0.386, necrotic 0.483→0.516, granulation 0.656→0.663
+  - Tradeoff on tiny DFU test (n=16): dominant acc 81.3% → 68.8%, mDice 0.540 → 0.497 (over-fit to LUTSeg; keep both v1 and v2 checkpoints, select after doctor test set)
+  - Checkpoints: `runs/tissue_seg_combined_20261221-233052/best.pt` (v1), `runs/tissue_seg_combined_ft_20261221-235812/best.pt` (v2)
+- [x] **Attribute class-balanced variant trained** (22 Dec, inverse-sqrt class weights, 22 epochs):
+  test mean accuracy 0.556 (vs 0.613 baseline) BUT macro-F1 improves 0.222 → 0.251 (infection 0.390, thickness 0.320, drainage_type 0.312); kept as alternative checkpoint.
+- [x] Draft TWA → 4-label rule table for doctors: `contracts/TWA_TO_4_LABELS_DRAFT.md` (needs sign-off)
+- [x] **ONNX exported + verified** (22 Dec, `scripts/export_twa_onnx.py`):
+  `contracts/models/twa_tissue_seg_v1.onnx` (44.1 MB fp32, parity diff 5.48e-06) + sidecar;
+  `contracts/models/twa_attrs_v1.onnx` (6.2 MB fp32, parity diff 2.15e-06) + sidecar; handoff in `contracts/TWA_HANDOFF.md`.
+  Note: fp32 pair ~50 MB > 20 MB target → INT8 quantization / smaller tissue backbone next.
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
-- [ ] Draft TWA → 4-label rule table for doctors; confirm wording
-- [ ] Export best models (ONNX) + handoff to optimization teammate once improved
+- [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / more unlabeled data / pseudo-labeling; DFU test tradeoff)
+- [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
