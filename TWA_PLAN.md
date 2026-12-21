@@ -52,6 +52,15 @@
 ## Status (21 Dec 2026)
 - [x] Archived old T0–T3 model (`archive/tier_model_v1/`, tag `tier-model-v1-archive`)
 - [x] Downloaded/inspected DFUTissueSegNet, WoundTissue GitHub, WoundcareVQA metadata + images
-- [ ] Add adapters for new datasets into manifest/training pipeline
-- [ ] Train tissue segmentation + TWA attribute models; report metrics vs baseline
+- [x] **Tissue segmentation baseline trained** (`scripts/train_tissue_seg.py`, DeepLabV3-MobileNetV3, LUTSeg 111 + DFUTissueSegNet 78 train; 18 epochs):
+  - Test DFUTissueSegNet (n=16): **dominant-tissue accuracy 81.3%** (13/16, 95% CI 57–93%), foreground mean Dice **0.540**, composition MAE 0.109
+  - Val LUTSeg (n=30): foreground mean Dice 0.452, dominant-tissue accuracy 46.7% (epithelial/slough hard: class imbalance)
+  - Per-class Dice (DFU test): granulation 0.93, slough 0.69, epithelial/necrotic absent in that test
+- [x] **TWA wound-bed attribute classifier trained** (`scripts/train_twa_attributes.py`, MobileNetV3-Small multi-head, WoundcareVQA train 449 images; 20 epochs):
+  - Val best epoch 3 mean accuracy **0.642**; Test (n=152) mean accuracy **0.613**
+  - Test per attribute accuracy: wound_type 0.829, wound_thickness 0.428, tissue_color 0.513, drainage_amount 0.539, drainage_type 0.618, infection 0.750
+  - Note: many rare classes → low macro-F1; needs class balancing / more data / better model
+- [x] Compared with teammate's ~60% baseline on WoundAI (~115 images): tissue-dominant DFU test **81.3%** / mean Dice 0.54; TWA attributes 61.3% (different task/dataset). Next: improve LUTSeg epithelial/slough + rare-class attributes with more augment/epochs/weights, combine external data.
+- [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Draft TWA → 4-label rule table for doctors; confirm wording
+- [ ] Export best models (ONNX) + handoff to optimization teammate once improved

@@ -1,0 +1,309 @@
+"""Train a tissue segmentation baseline for the TWA "wound bed" (tissue type).
+
+Data:
+  - LUTSeg (via WoundAI refined): 111 train / 30 val, masks IDs: 0 bg,1 epithelial,2 slough,3 granulation,4 necrotic,5 other(ignore)
+  - DFUTissueSegNet: 78 train / 16 val / 16 test, masks: 0 bg,1 fibrin->slough,2 granulation,3 callus->ignore
+Unified target classes: 0 background, 1 epithelial, 2 slough, 3 granulation, 4 necrotic, 255 ignore.
+Model: torchvision DeepLabV3 + MobileNetV3-Large (COCO-pretrained), 256x256 input.
+
+Usage:
+    .venv\\Scripts\\python.exe scripts\\train_tissue_seg.py --epochs 25
+Outputs: runs/tissue_seg_<ts>/best.pt, metrics.json
+"""
+from __future__ import annotations
+
+import argparse
+import gc
+import json
+import random
+import sys
+import time
+from collections import Counter, defaultdict
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from PIL import Image
+from torch.utils.data import DataLoader, Dataset
+from torchvision import transforms
+from torchvision.models.segmentation import DeepLabV3_MobileNet_V3_Large_Weights, deeplabv3_mobilenet_v3_large
+
+ROOT = Path(__file__).resolve().parents[1]
+SIZE = 256
+IGNORE = 255
+CLASSES = ["background", "epithelial", "slough", "granulation", "necrotic"]
+NUM_CLASSES = len(CLASSES)
+MEAN = [0.485, 0.456, 0.406]
+STD = [0.229, 0.224, 0.225]
+
+
+def wilson_ci(k: int, n: int, z: float = 1.96):
+    if n == 0:
+        return (0.0, 1.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * ((p * (1 - p) / n + z * z / (4 * n * n)) ** 0.5) / d
+    return (max(0.0, c - h), min(1.0, c + h))
+
+
+def load_samples() -> list[dict]:
+    samples = []
+    # --- LUTSeg from WoundAI_Refined_Dataset metadata
+    wroot = ROOT / "data" / "raw" / "woundai_refined"
+    meta = next(wroot.rglob("dataset_manifest.csv"))
+    wroot = meta.parent.parent
+    import csv
+    with meta.open(newline="", encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if r["source"] != "LUTSeg":
+                continue
+            if r["split"] not in ("train", "val"):
+                continue
+            samples.append({
+                "id": r["sample_id"], "source": "LUTSeg", "split": r["split"],
+                "image": wroot / r["image"], "mask": wroot / r["mask"],
+                "map": {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: IGNORE},
+            })
+    # --- DFUTissueSegNet
+    droot = ROOT / "data" / "raw" / "dfutissuesegnet" / "DFUTissueSegNet-main" / "DFUTissue" / "Labeled"
+    split_files = {"train": "labeled_train_names.txt", "val": "labeled_val_names.txt", "test": "test_names.txt"}
+    for split, fn in split_files.items():
+        names = [ln.strip() for ln in (droot / fn).read_text().splitlines() if ln.strip()]
+        sub = "Test" if split == "test" else "TrainVal"
+        for n in names:
+            stem = Path(n).stem
+            img = droot / "Original" / "Images" / sub / f"{stem}.png"
+            msk = droot / "Original" / "Annotations" / sub / f"{stem}.png"
+            if img.exists() and msk.exists():
+                samples.append({
+                    "id": f"dfu_{stem}", "source": "DFUTissueSegNet", "split": split,
+                    "image": img, "mask": msk, "map": {0: 0, 1: 2, 2: 3, 3: IGNORE},
+                })
+    return samples
+
+
+class SegDataset(Dataset):
+    def __init__(self, samples: list[dict], train: bool = False):
+        self.samples = samples
+        self.train = train
+
+    def __len__(self):
+        return len(self.samples)
+
+    def __getitem__(self, i):
+        s = self.samples[i]
+        im = Image.open(s["image"])
+        try:
+            if im.format == "JPEG":
+                # fast reduced decode for very large smartphone photos (prevents MemoryError)
+                im.draft("RGB", (SIZE * 2, SIZE * 2))
+            img = im.convert("RGB").resize((SIZE, SIZE), Image.BILINEAR)
+            img_arr = np.array(img, dtype=np.float32) / 255.0
+        finally:
+            im.close()
+        msk = Image.open(s["mask"])
+        try:
+            if msk.mode == "P":
+                msk = msk.convert("L")
+            msk = msk.resize((SIZE, SIZE), Image.NEAREST)
+            m_arr = np.array(msk, dtype=np.int64)
+        finally:
+            msk.close()
+        lut = np.full(256, IGNORE, dtype=np.int64)
+        for k, v in s["map"].items():
+            lut[k] = v
+        m_arr = lut[np.clip(m_arr, 0, 255)]
+        if self.train:
+            if random.random() < 0.5:
+                img_arr = img_arr[:, ::-1].copy(); m_arr = m_arr[:, ::-1].copy()
+            if random.random() < 0.5:
+                img_arr = img_arr[::-1].copy(); m_arr = m_arr[::-1].copy()
+            # mild brightness/contrast jitter
+            if random.random() < 0.5:
+                alpha = random.uniform(0.9, 1.1); beta = random.uniform(-0.05, 0.05)
+                img_arr = np.clip(img_arr * alpha + beta, 0, 1)
+        img_arr = (img_arr - np.array(MEAN, dtype=np.float32)) / np.array(STD, dtype=np.float32)
+        x = torch.from_numpy(img_arr.transpose(2, 0, 1)).float()
+        y = torch.from_numpy(m_arr).long()
+        return x, y
+
+
+def update_confusion(cm: np.ndarray, pred: np.ndarray, target: np.ndarray):
+    valid = target != IGNORE
+    p = pred[valid].astype(np.int64); t = target[valid].astype(np.int64)
+    idx = t * NUM_CLASSES + p
+    cm += np.bincount(idx, minlength=NUM_CLASSES * NUM_CLASSES).reshape(NUM_CLASSES, NUM_CLASSES)
+
+
+def metrics_from_cm(cm: np.ndarray) -> dict:
+    per = {}
+    dices = []
+    for c in range(NUM_CLASSES):
+        tp = int(cm[c, c]); fp = int(cm[:, c].sum() - tp); fn = int(cm[c].sum() - tp)
+        iou = tp / (tp + fp + fn) if (tp + fp + fn) else None
+        dice = 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else None
+        per[CLASSES[c]] = {"iou": iou, "dice": dice, "support_pixels": int(cm[c].sum())}
+        if c > 0 and dice is not None:
+            dices.append(dice)
+    return {"per_class": per, "mean_foreground_dice": float(np.mean(dices)) if dices else None,
+            "confusion_matrix": cm.tolist()}
+
+
+@torch.no_grad()
+def evaluate(model, loader, device):
+    model.eval()
+    cm_all = np.zeros((NUM_CLASSES, NUM_CLASSES), dtype=np.int64)
+    cm_by_source = defaultdict(lambda: np.zeros((NUM_CLASSES, NUM_CLASSES), dtype=np.int64))
+    dom_correct = 0; dom_total = 0; dom_by_source = defaultdict(lambda: [0, 0])
+    comp_abs_err = []
+    for x, y in loader:
+        x = x.to(device, non_blocking=True)
+        logits = model(x)["out"]
+        pred = logits.argmax(1).cpu().numpy()
+        tgt = y.numpy()
+        for i in range(len(tgt)):
+            update_confusion(cm_all, pred[i], tgt[i])
+            # per-sample dominant tissue accuracy + composition MAE (uses sample source stored separately? loader order tracked outside)
+            t = tgt[i]; p = pred[i]
+            tc = np.array([(t == c).sum() for c in range(1, NUM_CLASSES)], dtype=np.float64)
+            pc = np.array([(p == c).sum() for c in range(1, NUM_CLASSES)], dtype=np.float64)
+            if tc.sum() > 0:
+                dom_total += 1
+                dom_correct += int(tc.argmax() == pc.argmax())
+                comp_abs_err.append(float(np.abs(tc / tc.sum() - pc / max(pc.sum(), 1)).mean()))
+    return metrics_from_cm(cm_all), dom_correct, dom_total, comp_abs_err
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--epochs", type=int, default=25)
+    ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--tag", default="combined")
+    args = ap.parse_args()
+    random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print("device:", device, "| preprocess version: TWA-v1")
+
+    all_samples = load_samples()
+    by_split = defaultdict(list)
+    for s in all_samples:
+        by_split[s["split"]].append(s)
+    print("samples:", {k: len(v) for k, v in by_split.items()},
+          "by source:", Counter((s["source"], s["split"]) for s in all_samples))
+
+    train_ds = SegDataset(by_split["train"], train=True)
+    val_ds = SegDataset(by_split["val"], train=False)
+    test_ds = SegDataset(by_split["test"], train=False)
+    dl_kw = dict(batch_size=args.batch, num_workers=args.workers, pin_memory=False,
+                 persistent_workers=args.workers > 0)
+    train_loader = DataLoader(train_ds, shuffle=True, drop_last=len(train_ds) > args.batch, **dl_kw)
+    val_loader = DataLoader(val_ds, shuffle=False, **dl_kw)
+    test_loader = DataLoader(test_ds, shuffle=False, **dl_kw)
+
+    # class weights from train pixel frequency (ignore 255)
+    cnt = np.zeros(NUM_CLASSES, dtype=np.float64)
+    for s in by_split["train"]:
+        m = Image.open(s["mask"])
+        if m.mode == "P":
+            m = m.convert("L")
+        arr = np.asarray(m.resize((128, 128), Image.NEAREST)).astype(np.int64)
+        lut = np.full(256, IGNORE, dtype=np.int64)
+        for k, v in s["map"].items():
+            lut[k] = v
+        a = lut[np.clip(arr, 0, 255)]
+        a = a[a != IGNORE]
+        cnt += np.bincount(a, minlength=NUM_CLASSES)
+    freq = cnt / max(cnt.sum(), 1)
+    w = np.power(1.0 / np.maximum(freq, 1e-8), 0.5)
+    w[0] *= 0.35  # down-weight background dominance
+    w = w / w.mean()
+    weights = torch.tensor(w, dtype=torch.float32, device=device)
+    print("pixel counts:", cnt.astype(int).tolist(), "weights:", [round(x, 2) for x in w.tolist()])
+
+    model = deeplabv3_mobilenet_v3_large(weights=DeepLabV3_MobileNet_V3_Large_Weights.DEFAULT, aux_loss=True)
+    # torchvision's MobileNetV3 DeepLab head can use different aux channel dims; disable aux head for simplicity
+    model.aux_classifier = None
+    model.classifier[4] = nn.Conv2d(256, NUM_CLASSES, kernel_size=1)
+    model = model.to(device)
+    criterion = nn.CrossEntropyLoss(weight=weights, ignore_index=IGNORE)
+    opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
+
+    ts = datetime.now().strftime("%Y%m%d-%H%M%S")
+    run_dir = ROOT / "runs" / f"tissue_seg_{args.tag}_{ts}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "config.json").write_text(json.dumps(vars(args) | {"classes": CLASSES, "size": SIZE}, indent=2), encoding="utf-8")
+
+    best_dice = -1.0; history = []
+    for epoch in range(1, args.epochs + 1):
+        model.train(); t0 = time.time(); loss_sum = 0.0; nseen = 0
+        for x, y in train_loader:
+            x, y = x.to(device), y.to(device)
+            opt.zero_grad(set_to_none=True)
+            out = model(x)
+            loss = criterion(out["out"], y)
+            if "aux" in out and out["aux"] is not None:
+                aux = out["aux"]
+                if aux.shape[-2:] != y.shape[-2:]:
+                    aux = F.interpolate(aux, size=y.shape[-2:], mode="bilinear", align_corners=False)
+                loss = loss + 0.4 * criterion(aux, y)
+            loss.backward(); opt.step()
+            loss_sum += loss.item() * x.size(0); nseen += x.size(0)
+        sched.step()
+        val_m, dc, dt, errs = evaluate(model, val_loader, device)
+        md = val_m["mean_foreground_dice"]
+        history.append({"epoch": epoch, "loss": loss_sum / nseen, "val_mdice": md})
+        print(f"epoch {epoch:2d}/{args.epochs} loss={loss_sum / nseen:.4f} val_mDice={md:.4f} "
+              f"epi={val_m['per_class']['epithelial']['dice']} slough={val_m['per_class']['slough']['dice']} "
+              f"gran={val_m['per_class']['granulation']['dice']} necr={val_m['per_class']['necrotic']['dice']} "
+              f"dom_acc={dc}/{dt} ({time.time() - t0:.1f}s)", flush=True)
+        if md is not None and md > best_dice:
+            best_dice = md
+            torch.save({"model": model.state_dict(), "classes": CLASSES, "size": SIZE, "epoch": epoch,
+                        "args": vars(args), "history": history}, run_dir / "best.pt")
+        del val_m, errs
+        gc.collect()
+        torch.cuda.empty_cache()
+    torch.save({"model": model.state_dict(), "classes": CLASSES, "size": SIZE, "epoch": args.epochs, "args": vars(args)}, run_dir / "last.pt")
+
+    # final test
+    ckpt = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
+    model.load_state_dict(ckpt["model"])
+    test_m, dc, dt, errs = evaluate(model, test_loader, device)
+    # per-source val/test eval quickly
+    def eval_subset(samples):
+        if not samples: return None
+        ds = SegDataset(samples, train=False)
+        dl = DataLoader(ds, batch_size=args.batch, num_workers=0)
+        m, c_, t_, e_ = evaluate(model, dl, device)
+        return {"mdice": m["mean_foreground_dice"], "per_class_dice": {k: v["dice"] for k, v in m["per_class"].items()},
+                "dominant_tissue_acc": c_ / t_ if t_ else None, "n": len(samples)}
+    subset = {}
+    for split in ("val", "test"):
+        for src in ("LUTSeg", "DFUTissueSegNet"):
+            rs = [s for s in by_split[split] if s["source"] == src]
+            subset[f"{split}_{src}"] = eval_subset(rs)
+    result = {"run_dir": str(run_dir), "best_epoch": ckpt["epoch"], "history": history,
+              "val": next(h["val_mdice"] for h in history if h["epoch"] == ckpt["epoch"]),
+              "test": test_m, "subset": subset,
+              "test_dominant_tissue_acc": dc / dt if dt else None, "test_dominant_n": dt,
+              "test_composition_mae": float(np.mean(errs)) if errs else None}
+    (run_dir / "metrics.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    print("\nBEST epoch", ckpt["epoch"], "val_mDice", best_dice)
+    for k, v in subset.items():
+        if v:
+            print(f"  {k}: mDice={v['mdice']:.4f} dom_acc={v['dominant_tissue_acc']} n={v['n']} per_class={ {kk: (round(vv,3) if vv is not None else None) for kk,vv in v['per_class_dice'].items()} }")
+    print(f"TEST(DFU n={dt}): dominant = {dc}/{dt} = {dc/dt:.3f} CI={tuple(round(x,3) for x in wilson_ci(dc,dt))}  mDice={test_m['mean_foreground_dice']:.4f}  comp_MAE={result['test_composition_mae']:.3f}")
+    print("outputs ->", run_dir)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
