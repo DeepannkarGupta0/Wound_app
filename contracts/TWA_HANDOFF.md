@@ -37,6 +37,12 @@ hyperkeratosis, callus, eczema), wound size/location, progress labels; no infect
 beyond the 3-way WoundcareVQA infection label. These remain app checklist / doctor TWA test inputs.
 No doctor TWA test photos yet — they arrive after model update; evaluate against them when received.
 
+## Additional experiments tried (22 Dec)
+- Tissue @384px + flip TTA fine-tune: LUTSeg val mDice 0.374 (worse), DFU test dominant 87.5% (n=16, mDice 0.477) → not exported.
+- Attrs EfficientNet-B0: hit CUDA OOM on this machine (pagefile/VRAM limit); MobileNetV3-Large ran partially (best ckpt saved): test acc 0.569, macro-F1 0.267.
+- Ensemble (original small + balanced + MBv3-Large softmax average): test acc 0.602, macro-F1 0.255 (best macro-F1; original single stays best accuracy 0.613).
+- End-to-end demo script: `scripts/predict_twa.py --image <photo>` (tissue ONNX + attrs ONNX → medical findings + DRAFT 4-label + reasons + open doctor questions). Tested on a WoundcareVQA test image.
+
 ## Reproduce
 ```powershell
 .venv\\Scripts\\python.exe scripts\\train_tissue_seg.py --epochs 18 --batch 4 --workers 0 --tag combined

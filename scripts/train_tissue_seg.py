@@ -160,7 +160,7 @@ def metrics_from_cm(cm: np.ndarray) -> dict:
 
 
 @torch.no_grad()
-def evaluate(model, loader, device):
+def evaluate(model, loader, device, tta: bool = False):
     model.eval()
     cm_all = np.zeros((NUM_CLASSES, NUM_CLASSES), dtype=np.int64)
     cm_by_source = defaultdict(lambda: np.zeros((NUM_CLASSES, NUM_CLASSES), dtype=np.int64))
@@ -168,8 +168,14 @@ def evaluate(model, loader, device):
     comp_abs_err = []
     for x, y in loader:
         x = x.to(device, non_blocking=True)
-        logits = model(x)["out"]
-        pred = logits.argmax(1).cpu().numpy()
+        if tta:
+            probs = F.softmax(model(x)["out"], dim=1)
+            for dims in ((2,), (3,), (2, 3)):
+                probs = probs + F.softmax(model(torch.flip(x, dims))["out"], dim=1)
+            pred = (probs / 4.0).argmax(1).cpu().numpy()
+        else:
+            logits = model(x)["out"]
+            pred = logits.argmax(1).cpu().numpy()
         tgt = y.numpy()
         for i in range(len(tgt)):
             update_confusion(cm_all, pred[i], tgt[i])
@@ -211,7 +217,11 @@ def main() -> int:
     ap.add_argument("--resume", default="", help="path to checkpoint to fine-tune from")
     ap.add_argument("--dice-weight", type=float, default=0.5)
     ap.add_argument("--power", type=float, default=0.65, help="class-weight exponent on inverse pixel frequency")
+    ap.add_argument("--size", type=int, default=256, help="input image size")
+    ap.add_argument("--tta", action="store_true", help="test-time flip augmentation for val/test")
     args = ap.parse_args()
+    global SIZE
+    SIZE = args.size
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("device:", device, "| preprocess version: TWA-v1")
@@ -272,7 +282,7 @@ def main() -> int:
 
     best_dice = -1.0; history = []
     if args.resume:
-        m0, dc0, dt0, _ = evaluate(model, val_loader, device)
+        m0, dc0, dt0, _ = evaluate(model, val_loader, device, tta=args.tta)
         best_dice = m0["mean_foreground_dice"] or -1.0
         torch.save({"model": model.state_dict(), "classes": CLASSES, "size": SIZE, "epoch": 0,
                     "args": vars(args), "history": []}, run_dir / "best.pt")
@@ -293,7 +303,7 @@ def main() -> int:
             loss.backward(); opt.step()
             loss_sum += loss.item() * x.size(0); nseen += x.size(0)
         sched.step()
-        val_m, dc, dt, errs = evaluate(model, val_loader, device)
+        val_m, dc, dt, errs = evaluate(model, val_loader, device, tta=args.tta)
         md = val_m["mean_foreground_dice"]
         history.append({"epoch": epoch, "loss": loss_sum / nseen, "val_mdice": md})
         print(f"epoch {epoch:2d}/{args.epochs} loss={loss_sum / nseen:.4f} val_mDice={md:.4f} "
@@ -312,13 +322,13 @@ def main() -> int:
     # final test
     ckpt = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(ckpt["model"])
-    test_m, dc, dt, errs = evaluate(model, test_loader, device)
+    test_m, dc, dt, errs = evaluate(model, test_loader, device, tta=args.tta)
     # per-source val/test eval quickly
     def eval_subset(samples):
         if not samples: return None
         ds = SegDataset(samples, train=False)
         dl = DataLoader(ds, batch_size=args.batch, num_workers=0)
-        m, c_, t_, e_ = evaluate(model, dl, device)
+        m, c_, t_, e_ = evaluate(model, dl, device, tta=args.tta)
         return {"mdice": m["mean_foreground_dice"], "per_class_dice": {k: v["dice"] for k, v in m["per_class"].items()},
                 "dominant_tissue_acc": c_ / t_ if t_ else None, "n": len(samples)}
     subset = {}
@@ -326,8 +336,8 @@ def main() -> int:
         for src in ("LUTSeg", "DFUTissueSegNet"):
             rs = [s for s in by_split[split] if s["source"] == src]
             subset[f"{split}_{src}"] = eval_subset(rs)
-    result = {"run_dir": str(run_dir), "best_epoch": ckpt["epoch"], "history": history,
-              "val": next(h["val_mdice"] for h in history if h["epoch"] == ckpt["epoch"]),
+    result = {"run_dir": str(run_dir), "best_epoch": ckpt["epoch"], "history": history, "size": SIZE, "tta": args.tta,
+              "val": next((h["val_mdice"] for h in history if h["epoch"] == ckpt["epoch"]), None),
               "test": test_m, "subset": subset,
               "test_dominant_tissue_acc": dc / dt if dt else None, "test_dominant_n": dt,
               "test_composition_mae": float(np.mean(errs)) if errs else None}

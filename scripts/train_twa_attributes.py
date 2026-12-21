@@ -111,9 +111,9 @@ def main() -> int:
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--tag", default="balanced")
+    ap.add_argument("--tag", default="exp")
     ap.add_argument("--arch", default="mobilenet_v3_small", choices=["mobilenet_v3_small", "mobilenet_v3_large", "efficientnet_b0"])
-    ap.add_argument("--class-weighted", action="store_true", default=True)
+    ap.add_argument("--weighted", action="store_true", help="use class-balanced CE loss")
     args = ap.parse_args()
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -149,15 +149,18 @@ def main() -> int:
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
 
-    # class-balanced loss per attribute (inverse sqrt frequency, capped)
+    # optional class-balanced loss per attribute (inverse sqrt frequency, capped)
     losses_ce = []
     for j, a in enumerate(ATTRS):
-        cnt = np.bincount([s["labels"][j] for s in by_split["train"]], minlength=len(vocabs[a])).astype(np.float64)
-        freq = cnt / max(cnt.sum(), 1)
-        w = np.power(1.0 / np.maximum(freq, 1e-8), 0.5)
-        w = np.clip(w, 0.2, 5.0)
-        w = w / w.mean()
-        losses_ce.append(nn.CrossEntropyLoss(weight=torch.tensor(w, dtype=torch.float32, device=device)))
+        if args.weighted:
+            cnt = np.bincount([s["labels"][j] for s in by_split["train"]], minlength=len(vocabs[a])).astype(np.float64)
+            freq = cnt / max(cnt.sum(), 1)
+            w = np.power(1.0 / np.maximum(freq, 1e-8), 0.5)
+            w = np.clip(w, 0.2, 5.0)
+            w = w / w.mean()
+            losses_ce.append(nn.CrossEntropyLoss(weight=torch.tensor(w, dtype=torch.float32, device=device)))
+        else:
+            losses_ce.append(nn.CrossEntropyLoss())
 
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = ROOT / "runs" / f"twa_attrs_{args.tag}_{ts}"

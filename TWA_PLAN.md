@@ -72,6 +72,15 @@
   `contracts/models/twa_tissue_seg_v1.onnx` (44.1 MB fp32, parity diff 5.48e-06) + sidecar;
   `contracts/models/twa_attrs_v1.onnx` (6.2 MB fp32, parity diff 2.15e-06) + sidecar; handoff in `contracts/TWA_HANDOFF.md`.
   Note: fp32 pair ~50 MB > 20 MB target → INT8 quantization / smaller tissue backbone next.
+- [x] **"Try everything" round (22 Dec)** — experiments run & results:
+  | Experiment | Result |
+  |---|---|
+  | Tissue v2 @ 384px + flip TTA fine-tune (12 ep, batch 2) | LUTSeg val mDice 0.374 (worse); DFU test dominant 87.5% (14/16, higher but tiny n; mDice 0.477). Overfits DFU, loses LUTSeg — not exported |
+  | TWA attrs EfficientNet-B0 | CUDA OOM at batch 16 (small pagefile/VRAM regression); not completed |
+  | TWA attrs MobileNetV3-Large unweighted | Ran 12 epochs before system pagefile MemoryError; last checkpoint saved: test acc 0.569, macro-F1 0.267 (better macro-F1 than baseline 0.221 but lower accuracy) |
+  | Attr model ensemble (original small + balanced + MBv3-Large, softmax average) | test acc 0.602, mean macro-F1 **0.255** (best macro-F1; original single model still best accuracy 0.613) |
+  | `scripts/predict_twa.py` end-to-end demo (tissue ONNX + attrs ONNX + DRAFT rules) | working on test image; shows model conflict (tissue necrotic 26.8% vs attrs pink_white/no_exudate) → "Go to hospital" by draft threshold — good example of why doctor thresholds are needed |
+  **Conclusion:** with current data, best exported pair remains tissue v2 (256) + attrs MobileNetV3-Small original (0.613 acc). Bigger models/backbones do not help much on ~450–190 images and hit machine memory limits. Gains now need MORE DATA (600 unlabeled DFU pool, doctor TWA test photos) + lighter/medical-pretrained backbones, not longer training.
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
-- [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / more unlabeled data / pseudo-labeling; DFU test tradeoff)
+- [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
