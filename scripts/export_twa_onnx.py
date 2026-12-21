@@ -36,7 +36,7 @@ def verify(sess, x, torch_out, in_name, out_name):
     return float(np.max(np.abs(torch_out - ort_out)))
 
 
-def export_tissue(ckpt_path: Path, out_dir: Path) -> dict:
+def export_tissue(ckpt_path: Path, out_dir: Path, name: str = "twa_tissue_seg_v1") -> dict:
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     classes = ck.get("classes", ["background", "epithelial", "slough", "granulation", "necrotic"])
     size = int(ck.get("size", 256))
@@ -45,7 +45,7 @@ def export_tissue(ckpt_path: Path, out_dir: Path) -> dict:
     m.classifier[4] = nn.Conv2d(256, len(classes), kernel_size=1)
     m.load_state_dict(ck["model"])
     m.eval()
-    out = out_dir / "twa_tissue_seg_v1.onnx"
+    out = out_dir / f"{name}.onnx"
     dummy = torch.randn(1, 3, size, size)
     torch.onnx.export(m, dummy, str(out), input_names=["input"], output_names=["logits"],
                       dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}},
@@ -79,7 +79,7 @@ def export_tissue(ckpt_path: Path, out_dir: Path) -> dict:
         "torch_vs_ort_max_abs_diff": diff,
         "metrics_note": "baseline trained 21 Dec 2026 on small data; research/decision-support only, not diagnosis.",
     }
-    (out_dir / "twa_tissue_seg_v1.json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
+    (out_dir / f"{name}.json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
     print(f"exported tissue seg: {out} ({out.stat().st_size / 1e6:.2f} MB) diff={diff:.2e}")
     return sidecar
 
@@ -150,10 +150,13 @@ def main() -> int:
     ap.add_argument("--tissue-ckpt", required=True)
     ap.add_argument("--attrs-ckpt", required=True)
     ap.add_argument("--out-dir", default=str(ROOT / "contracts" / "models"))
+    ap.add_argument("--tissue-name", default="twa_tissue_seg_v1")
+    ap.add_argument("--skip-attrs", action="store_true")
     args = ap.parse_args()
     out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
-    export_tissue(Path(args.tissue_ckpt), out_dir)
-    export_attrs(Path(args.attrs_ckpt), out_dir)
+    export_tissue(Path(args.tissue_ckpt), out_dir, args.tissue_name)
+    if not args.skip_attrs:
+        export_attrs(Path(args.attrs_ckpt), out_dir)
     return 0
 
 

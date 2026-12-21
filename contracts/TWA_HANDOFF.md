@@ -8,10 +8,17 @@ Old T0–T3 tier model is archived in `archive/tier_model_v1/` (tag `tier-model-
 
 | File | Size | Purpose | Input | Output |
 |---|---|---|---|---|
-| `twa_tissue_seg_v1.onnx` + `.json` | 42.0 MB (ONNX 44.1 MB file) | Tissue segmentation of wound bed (DeepLabV3-MobileNetV3-Large) | `input` float32 NCHW `[batch,3,256,256]`, RGB, `(uint8/255 - mean)/std`, mean `[0.485,0.456,0.406]`, std `[0.229,0.224,0.225]`; bilinear resize raw RGB photo to 256×256 (**no CLAHE**) | `logits` float32 `[batch,5,256,256]`; softmax over dim=1; classes `0 background, 1 epithelial, 2 slough, 3 granulation, 4 necrotic`; compute % from foreground classes 1–4 |
+| `twa_tissue_seg_v1.onnx` + `.json` | 42.0 MB (ONNX 44.1 MB file) | Tissue segmentation of wound bed (DeepLabV3-MobileNetV3-Large, 256px, fine-tuned v2) | `input` float32 NCHW `[batch,3,256,256]`, RGB, `(uint8/255 - mean)/std`, mean `[0.485,0.456,0.406]`, std `[0.229,0.224,0.225]`; bilinear resize raw RGB photo to 256×256 (**no CLAHE**) | `logits` float32 `[batch,5,256,256]`; softmax over dim=1; classes `0 background, 1 epithelial, 2 slough, 3 granulation, 4 necrotic`; compute % from foreground classes 1–4 |
+| `twa_tissue_seg_v1_384.onnx` + `.json` | 42.0 MB (ONNX 44.1 MB file) | Optional second tissue model (384px) for 2-model ensemble | same normalization; bilinear resize raw RGB to **384×384** | `logits` `[batch,5,384,384]`; ensemble = average softmax probs (resized to same grid) |
 | `twa_attrs_v1.onnx` + `.json` | 5.9 MB | Wound-bed attribute classifier (MobileNetV3-Small multi-head, 6 tasks) | `input` float32 NCHW `[batch,3,224,224]`, RGB, `/255` + same ImageNet mean/std; raw image bilinear resize to 224×224 | `logits` float32 `[batch, sum_classes=33]`, concatenated slices in order `wound_type(7), wound_thickness(6), tissue_color(6), drainage_amount(6), drainage_type(5), infection(3)`; softmax per slice; vocabularies in sidecar JSON |
 
-- PyTorch ↔ ONNXRuntime parity checked: tissue max abs diff **5.48e-06**, attrs **2.15e-06**.
+- PyTorch ↔ ONNXRuntime parity checked: tissue 256px max abs diff **5.48e-06**, tissue 384px **1.19e-05**, attrs **2.15e-06**.
+- **Flip TTA fix (22 Dec):** un-flip model output before averaging. With correct flip TTA:
+  - `twa_tissue_seg_v1` (v2 256): LUTSeg val mDice **0.500**, dominant-tissue acc **63.3%**; DFU test mDice 0.519, dom 81.2%; combined val/test dom 70.0%
+  - `twa_tissue_seg_v1_384`: LUTSeg val mDice 0.500, dom 53.3%; DFU test mDice 0.543, dom 81.2%
+  - **2-model ensemble (256+384) with TTA:** LUTSeg val mDice **0.509** (epithelial 0.367, slough 0.373, granulation 0.717, necrotic 0.580); DFU test mDice 0.544; combined dom 66.7%
+  - **3-model ensemble (v1+v2+384) with TTA:** LUTSeg val mDice 0.508, DFU test 0.548, combined dominant acc **71.7%** (best overall; needs v1 checkpoint too, ~132 MB models)
+  - Single model with TTA ~4× slower per image → on-device latency must be benchmarked; optional.
 - Uncompressed total this pair ≈ **50 MB fp32** — **fits the agreed app download budget of 100–200 MB (team decision 22 Dec 2026)**.
   INT8 quantization is optional (speed/RAM/battery gain, expect ~12–14 MB) and no longer required for size.
 - Old `preprocess-v1` golden vectors / calibration set belong to the **archived tier model** — not used by these TWA models.

@@ -47,10 +47,12 @@ def run_tissue(path: Path, sidecar: dict) -> dict:
     size = sidecar["input"]["shape"][2]
     x = prep(path, size)
     in_name = sidecar["input"]["name"]; out_name = sidecar["output"]["name"]
-    # flip TTA
+    # flip TTA (un-flip model output before averaging)
     probs = softmax(sess.run([out_name], {in_name: x})[0], axis=1)
     for axes in ((2,), (3,), (2, 3)):
-        probs = probs + softmax(sess.run([out_name], {in_name: np.flip(x, axis=axes).copy()})[0], axis=1)
+        out = sess.run([out_name], {in_name: np.flip(x, axis=axes).copy()})[0]
+        out = np.flip(out, axis=axes)
+        probs = probs + softmax(out, axis=1)
     probs = probs / 4.0
     # aggregate probabilities over spatial dims (batch=1)
     class_prob_mass = probs[0].sum(axis=(1, 2))  # [C]

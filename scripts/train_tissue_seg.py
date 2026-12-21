@@ -171,7 +171,9 @@ def evaluate(model, loader, device, tta: bool = False):
         if tta:
             probs = F.softmax(model(x)["out"], dim=1)
             for dims in ((2,), (3,), (2, 3)):
-                probs = probs + F.softmax(model(torch.flip(x, dims))["out"], dim=1)
+                out = model(torch.flip(x, dims))["out"]
+                out = torch.flip(out, dims)  # un-flip output before averaging
+                probs = probs + F.softmax(out, dim=1)
             pred = (probs / 4.0).argmax(1).cpu().numpy()
         else:
             logits = model(x)["out"]

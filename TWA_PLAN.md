@@ -83,6 +83,11 @@
   | Attr model ensemble (original small + balanced + MBv3-Large, softmax average) | test acc 0.602, mean macro-F1 **0.255** (best macro-F1; original single model still best accuracy 0.613) |
   | `scripts/predict_twa.py` end-to-end demo (tissue ONNX + attrs ONNX + DRAFT rules) | working on test image; shows model conflict (tissue necrotic 26.8% vs attrs pink_white/no_exudate) → "Go to hospital" by draft threshold — good example of why doctor thresholds are needed |
   **Conclusion:** with current data, best exported pair remains tissue v2 (256) + attrs MobileNetV3-Small original (0.613 acc). Bigger models/backbones do not help much on ~450–190 images and hit machine memory limits. Gains now need MORE DATA (600 unlabeled DFU pool, doctor TWA test photos) + lighter/medical-pretrained backbones, not longer training.
+- [x] **Flip-TTA bug fixed + ensemble re-evaluated (22 Dec):**
+  - Corrected flip TTA (un-flip output before averaging) improves tissue v2 256: LUTSeg val mDice **0.500** (was 0.477), dom acc **63.3%** (was 56.7%); DFU test mDice 0.519/dom 81.2%.
+  - Exported second tissue model: `contracts/models/twa_tissue_seg_v1_384.onnx` (+ sidecar) for 2-model ensemble.
+  - 2-model ensemble (256+384 TTA): LUTSeg val mDice **0.509**; DFU test mDice 0.544; combined dom 66.7%.
+  - 3-model ensemble (v1+v2+384 TTA): LUTSeg val mDice 0.508; DFU test mDice 0.548; combined dominant acc **71.7%** (best; ~132 MB models, fits 200 MB budget or use 2-model ~88 MB).
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
