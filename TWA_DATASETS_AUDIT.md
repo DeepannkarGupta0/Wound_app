@@ -1,0 +1,75 @@
+# TWA_DATASETS_AUDIT.md — top 4 new open datasets downloaded & audited (22 Dec 2026)
+
+All downloaded under `data/raw/` (gitignored, not redistributed). Status: **audited, not yet integrated into training**.
+
+## Summary
+
+| # | Dataset | Local path | Size | License | Verdict |
+|---|---|---|---|---|---|
+| 1 | **WoundTiLS-MG** (public sample, GitHub) | `data/raw/woundtils_mg_github` | 17.7 MB | **CC BY-NC 4.0** (non-commercial, attribution) | ⭐ Best new tissue data — 101 images with 5-class tissue masks (incl. epithelial + necrotic + granulation + slough) |
+| 2 | **Lower Limb & Feet Wound** (Mendeley) | `data/raw/lowerlimb_wound` | ~150 MB extracted | **CC BY 4.0** | ⭐ Good for healthy-vs-wound + binary masks, but noisy/lossy masks & duplicates → clean first |
+| 3 | **rupeshsah/wound** (Hugging Face) | `data/raw/rupeshsah_wound` | ~183 MB (1,564 PNG 350×350) | **Apache-2.0** | ⚠️ Useful auxiliary (10 wound types + severity + text descriptions) but description/severity provenance questionable → spot-check before trusting |
+| 4 | **SurgWound** (Hugging Face) | `data/raw/surgwound` | 452 MB (JSON with base64 images) | **CC BY-SA 4.0** (share-alike) | ⚠️ Good auxiliary for healing/urgency/exudate/infection/erythema/edema heads; surgical wounds only, many missing labels, severe imbalance |
+
+---
+
+## 1. WoundTiLS-MG — Wound Tissue Longitudinal Segmentation (Madagascar)
+- **Source:** Zenodo record 24790614 (full 788 images, 101 wounds) is **Restricted** (login/request; license CC BY-NC 4.0).
+  Public sample extract: https://github.com/petermich29/WoundTiLS-MG → **101 image/mask pairs** (1 median-visit image per wound), downloaded.
+- **Contents:** `images/` 101 JPG (1024×1024 RGB), `masks/` 101 single-channel PNG indexed masks (0–4), `metadata.csv` (101 rows), `LICENSE.md`.
+- **Mask classes:** `0 background, 1 necrotic, 2 slough/fibrin (Atone), 3 granulation, 4 epithelial`.
+- **Class presence (images):** background 101, necrotic 24, slough/fibrin 56, granulation 35, epithelial 56.
+- **Split:** metadata has `Fold` 0–4 (wound-level grouped stratified 5-fold; 18–21 images per fold), `Wound_ID` (101 unique wounds), `Wound_Profile`.
+- **Labels quality:** clinician-collected, anonymized (EXIF stripped), 1024×1024; tissue masks single-channel. Full dataset has 788 longitudinal images from 96+ patients and 4 etiologies (burn 234, diabetic 24, infection 108, trauma 422) — request access if needed.
+- **Use for us:** retrain/expand tissue segmentation (adds epithelial + necrotic examples and 5-fold CV), weak-class boost; non-commercial research → keep separate from commercial deployment.
+- **Caveats:** only 101 of 788 images public; non-commercial license; no external test split beyond folds; single median visit per wound in sample.
+
+## 2. Lower Limb and Feet Wound Image Dataset (Mendeley Data, DOI 10.17632/hsj38fwnvr.3)
+- **Source:** https://data.mendeley.com/datasets/hsj38fwnvr/3 (zip 151.9 MB) — downloaded & extracted.
+- **License:** **CC BY 4.0** (attribution; check third-party content note).
+- **Contents (exact):**
+  - `wound_main/`: **2,686** wound JPG (331×331 RGB)
+  - `wound_mask/`: **2,686** masks — **JPG grayscale 224×224 (lossy JPEG!)**, values 0–255 after compression → must threshold (e.g. >127) and resize nearest; mask size ≠ image size.
+  - `Nomal/` (typo for Normal): **2,757** healthy feet JPG (331×331), not 2,575 as in description; male+female.
+- **Quality findings:**
+  - **178 extra exact-duplicate files** in `wound_main` (139 duplicate groups; 2,508 unique of 2,686). `wound_mask` and `Nomal` had no duplicates.
+  - No patient IDs, no wound-type labels in the archive (only 3 folders; description mentions 8 types but labels not present in zip).
+  - Masks are lossy JPEG and 224×224 vs 331×331 images → segmentation quality ceiling limited; threshold & visual check needed.
+- **Use for us:** healthy-vs-wound "no wound / normal" gate + binary wound region masks; add healthy feet images (also diverse skin tones from Bangladesh volunteers — useful for skin-tone robustness); dedupe wound_main first.
+- **Caveats:** lossy masks, no wound types/patient IDs, duplicates.
+
+## 3. rupeshsah/wound — Clinical Wound Image & Description Dataset (Hugging Face)
+- **Source:** https://huggingface.co/datasets/rupeshsah/wound — downloaded (README, `metadata.csv`, `images/` 1,564 PNG).
+- **License:** **Apache-2.0** (per dataset card).
+- **Contents:** 1,564 images 350×350 RGB PNG + `metadata.csv` (`img_path, type, severity, description`).
+  - **Types (10):** Pressure 335, Diabetic 307, Venous 245, Surgical 215, Bruises 135, Burn 87, Abrasion 84, Laceration 70, Normal 52, Cut 34.
+  - **Severity (3):** Severe 784, Moderate 572, Mild 208.
+  - **Descriptions:** mean 38.5 words; mention counts (of 1,564): infection 1,143 (73%), erythema/redness 1,216 (78%), depth 769, size 774, edge/margin 497, edema/swelling 399, necrotic 323, exudate/drainage/fluid 221, odor 137, granulation 100, pus 41, slough 22, epithelial 26, maceration 3.
+  - No hash duplicates in a 400-image sample.
+- **Quality/provenance caveat:** descriptions look templated/LLM-style and "infection" is mentioned in ~73% of all wounds (likely includes "no infection" sentences too — keyword count not exact); severity labels have no documented clinical protocol. Treat as **weak/auxiliary labels**, spot-check images/descriptions before clinical use; good for text→TWA attribute weak-supervision experiments and 10-class wound type/normal gating.
+- **Use for us:** auxiliary wound-type + severity classification; mine descriptions for TWA-like fields (exudate, erythema, infection, edges, depth) as weak labels; do NOT report as clinical ground truth.
+
+## 4. SurgWound (Hugging Face: `Sonulee/SurgWound` = `xuxuxuxuxu/SurgWound`)
+- **Source:** https://huggingface.co/datasets/Sonulee/SurgWound — downloaded 6 JSON files + README (451.9 MB).
+- **License:** **CC BY-SA 4.0** (attribution, share-alike).
+- **Structure:** `train/val/test_question.json` (VQA rows with base64 JPEG image + field + question + options + answer) + `report.json`.
+- **Images:** **686 unique images** (README says 697 in places): train 480 / val 69 / test 137; **0 exact duplicate hashes across splits**.
+- **Labels per image (8 fields, many missing):**
+  - Healing Status (Healed / Not Healed): test 82 / 55
+  - Urgency Level: Home Care 121 / Clinic Visit 12 / Emergency 4 (test)
+  - Infection Risk: Low 117 / Medium 15 / High 5 (test)
+  - Exudate Type: Non-existent 109 / Serous 8 / Sanguineous 4 / Purulent 3 / Seropurulent 1 / missing 12 (test)
+  - Erythema (Existent 40 / Non-existent 91 / missing 6), Edema (Existent 21 / Non-existent 94 / missing 22), Location, Closure Method.
+  - Only 244/480 train and 65/137 test images have all 8 fields.
+- **Quality caveats:** surgical wounds only (not ulcers), severe class imbalance, many missing fields; images embedded in JSON need extraction; reports JSON is additional text.
+- **Use for us:** auxiliary multi-task head for **Healing Status / Urgency / Exudate / Infection risk / Erythema / Edema** — conceptually closest open data to our 4 labels + TWA signs; use transfer/auxiliary pretraining, not primary DFU/pressure training.
+
+---
+
+## Recommendations / next actions
+1. **Integrate WoundTiLS-MG 101 sample** into tissue segmentation training/CV (adds 4-class tissue masks incl. epithelial/necrotic; non-commercial research only). Request full 788 from Zenodo if allowed (CC BY-NC).
+2. **Clean Lower Limb dataset**: dedupe wound_main (178 files), threshold masks (>127) + align 224→331, use healthy `Nomal` images as "healthy/no wound" class and binary wound masks for Stage-1 detection/pseudo-labelling.
+3. **Parse SurgWound JSON → images + multi-label CSV**; try auxiliary multi-task training for healing/urgency/exudate/infection/erythema/edema; handle missing values with masked loss.
+4. **Use rupeshsah/wound carefully** for wound-type/severity auxiliary + text-weak labels after manual spot-check.
+5. Still worth fetching later: FUSeg 2021 (1,210 foot ulcer masks), CO2Wounds-V2 (764 leprosy masks), WILLIE splits/weights, Kaggle 2760 wound-seg, AZH wound-type 400/730.
+6. All these are research-use; check licenses before redistribution/commercial deployment. WoundTiLS-MG (NC) and SurgWound (SA) have share-alike/non-commercial conditions.

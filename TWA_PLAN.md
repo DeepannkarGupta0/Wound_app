@@ -88,6 +88,11 @@
   - Exported second tissue model: `contracts/models/twa_tissue_seg_v1_384.onnx` (+ sidecar) for 2-model ensemble.
   - 2-model ensemble (256+384 TTA): LUTSeg val mDice **0.509**; DFU test mDice 0.544; combined dom 66.7%.
   - 3-model ensemble (v1+v2+384 TTA): LUTSeg val mDice 0.508; DFU test mDice 0.548; combined dominant acc **71.7%** (best; ~132 MB models, fits 200 MB budget or use 2-model ~88 MB).
+- [x] **Top 4 extra datasets downloaded & audited (22 Dec):** see `TWA_DATASETS_AUDIT.md`
+  - `data/raw/woundtils_mg_github` (101 pairs, 5-class tissue masks incl. epithelial/necrotic; CC BY-NC 4.0; public sample; full 788 restricted)
+  - `data/raw/lowerlimb_wound` (2,686 wound + 2,686 lossy JPG masks + 2,757 healthy feet; CC BY 4.0; 178 duplicate wound images; no type labels)
+  - `data/raw/rupeshsah_wound` (1,564 PNG, 10 types, 3 severity, templated text descriptions; Apache-2.0; weak labels — spot-check)
+  - `data/raw/surgwound` (686 images/JSON; healing/urgency/exudate/infection/erythema/edema; CC BY-SA 4.0; missing fields/imbalance; surgical wounds)
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
