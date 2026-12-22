@@ -1,0 +1,49 @@
+{
+  "kind": "binary_wound_region_segmentation",
+  "onnx_file": "wound_binseg_v1.onnx",
+  "onnx_size_bytes": 44073968,
+  "checkpoint": "runs\\footulcer_binseg_20261222-130044\\best.pt",
+  "checkpoint_epoch": 3,
+  "classes": [
+    "background",
+    "wound"
+  ],
+  "input": {
+    "name": "input",
+    "shape": [
+      "batch",
+      3,
+      256,
+      256
+    ],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "color": "RGB",
+    "value_range": "0..1 (uint8/255)",
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize": "bilinear resize to 256x256 (raw image, no CLAHE)"
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      "batch",
+      2,
+      256,
+      256
+    ],
+    "dtype": "float32",
+    "apply": "softmax over dim=1; argmax -> 0 background, 1 wound",
+    "use": "wound_area_percent = mean(prob_wound >= 0.5) * 100; bounding box from mask; resize mask nearest for crops"
+  },
+  "torch_vs_ort_max_abs_diff": 4.291534423828125e-06,
+  "metrics_note": "validation wound Dice 0.806 / IoU 0.675 on 200 foot-ulcer images; test labels not provided."
+}

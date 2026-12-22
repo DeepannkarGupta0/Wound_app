@@ -113,6 +113,13 @@
     kaggle_footulcer: **validation wound Dice 0.806, IoU 0.675** (n=200).
   - `scripts/make_pseudo_masks.py` generated pseudo masks for 600 unlabeled DFU images (conf threshold 0.85); pseudo+copy-paste
     training did not beat v2 (see below).
+- [x] **End-to-end pipeline + exports (22 Dec):**
+  - Exported `contracts/models/wound_type_gate_v1.onnx` (6.1 MB fp32, parity 1.3e-6) and
+    `contracts/models/wound_binseg_v1.onnx` (44.1 MB fp32, parity 4.3e-6) + sidecars.
+  - New `scripts/predict_twa_pipeline.py`: wound-type gate → wound mask/area/bbox → tissue % inside wound mask (TTA) →
+    TWA attributes → DRAFT 4-label output. Tested on healthy foot photo (no wound → Healed/no-wound path) and foot-ulcer
+    validation image (7.1% wound area, slough 72.7% → DRAFT "Not healing").
+  - Total exported fp32 model set ≈96 MB (or ~138 MB with 384 tissue model) — fits 100–200 MB app budget.
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
