@@ -155,15 +155,22 @@ def main() -> int:
     img = Path(args.image)
     tissue = run_tissue(img, tissue_side)
     attrs = run_attrs(img, attrs_side)
-    label, reasons, questions = draft_four_label(tissue["tissue_pct"], attrs, vars(args))
+    raw_label, reasons, questions = draft_four_label(tissue["tissue_pct"], attrs, vars(args))
+    # Final 2 patient labels (22 Dec): Tier 0/1/2 -> Recovering; Tier 3 -> Not Recovering + hospital remark.
+    label = "Not Recovering" if raw_label == "Go to hospital" else "Recovering"
+    remark = {"Go to hospital": "Go to hospital now",
+              "Not healing": "Visit clinic / ASHA soon",
+              "Healing": "Keep clean, monitor", "Healed": "Routine care"}.get(raw_label, "")
     out = {
         "image": str(img),
         "medical_findings": {
             "wound_bed_tissue_pct": tissue["tissue_pct"],
             "attributes": {k: v["label"] for k, v in attrs.items()},
             "attribute_confidences": {k: v["confidence"] for k, v in attrs.items()},
+            "internal_rule_bucket": raw_label,
         },
         "patient_label_DRAFT": label,
+        "remark": remark,
         "reasons": reasons,
         "open_questions_for_doctors": list(dict.fromkeys(questions)),
         "disclaimer": DISCLAIMER,

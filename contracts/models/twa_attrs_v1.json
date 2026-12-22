@@ -1,10 +1,10 @@
 {
   "kind": "twa_wound_bed_attributes",
   "onnx_file": "twa_attrs_v1.onnx",
-  "onnx_size_bytes": 6216349,
-  "checkpoint": "runs\\twa_attrs_mobilenet_v3_small_20261221-233340\\best.pt",
-  "checkpoint_epoch": 3,
-  "arch": "mobilenet_v3_small",
+  "onnx_size_bytes": 16189291,
+  "checkpoint": "runs/twa_attrs_freegpu_effb0_20261222-162215/best.pt",
+  "checkpoint_epoch": 24,
+  "arch": "efficientnet_b0",
   "input": {
     "name": "input",
     "shape": [
@@ -98,6 +98,6 @@
     },
     "apply": "softmax per attribute slice; argmax gives predicted class"
   },
-  "torch_vs_ort_max_abs_diff": 2.1457672119140625e-06,
+  "torch_vs_ort_max_abs_diff": 0.0012305378913879395,
   "metrics_note": "baseline trained 21 Dec 2026 on WoundcareVQA (social-media wound images with expert labels); research only. Low macro-F1 on rare classes."
 }

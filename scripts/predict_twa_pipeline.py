@@ -124,30 +124,36 @@ def main() -> int:
     wound_detected = binseg["wound_detected"]
     if not wound_detected:
         # binary wound segmentation finds no wound region (<1% of image): normal/no-wound path
-        label = "Healed"
+        raw_label = "Healed"
         tissue = run_tissue_masked(img, tissue_side, None)
         medical["wound_bed_tissue_pct"] = tissue["tissue_pct"]
         reasons.append(f"binary wound segmentation found only {binseg['wound_area_percent']}% wound area (<1%) — no clear wound seen")
         reasons.append(f"wound-type gate prediction: '{gate['label']}' ({gate['confidence']:.2f}) — may disagree on healthy-skin photos")
-        questions.append("Confirm: show 'Healed' or a separate 'No wound seen / normal skin' message when no wound mask is found?")
+        questions.append("Confirm: show 'Recovering' or a separate 'No wound seen / normal skin' message when no wound mask is found?")
         questions.append("Confirm: should wound-type gate be ignored when segmentation finds no wound?")
     elif gate["scope"] == "out_of_scope":
-        label = "Not healing"
-        reasons.append(f"out-of-scope wound type '{gate['label']}' ({gate['confidence']:.2f}) — v1 TWA rules validated only for ulcers; show clinic/not-supported message")
-        questions.append("Confirm how app should route burns/cuts/surgical/abrasions/bruises (not in v1 scope).")
+        raw_label = "Not healing"
+        reasons.append(f"out-of-scope wound type '{gate['label']}' ({gate['confidence']:.2f}) — guidelines-based rules apply; not clinically validated for this wound type")
+        questions.append("Confirm how app should route burns/cuts/surgical/abrasions/bruises.")
         tissue = run_tissue_masked(img, tissue_side, mask)
         medical["wound_bed_tissue_pct"] = tissue["tissue_pct"]
     else:
         tissue = run_tissue_masked(img, tissue_side, mask)
         medical["wound_bed_tissue_pct"] = tissue["tissue_pct"]
-        label, reasons, questions = draft_four_label(tissue["tissue_pct"], attrs, vars(args))
+        raw_label, reasons, questions = draft_four_label(tissue["tissue_pct"], attrs, vars(args))
         if gate["scope"] == "normal":
             reasons.insert(0, f"note: wound-type gate said Normal but wound mask found {binseg['wound_area_percent']}% area — segmentation wins")
 
+    # Final 2 patient labels (22 Dec): Tier 0/1/2 -> Recovering; Tier 3 -> Not Recovering + hospital remark.
+    label = "Not Recovering" if raw_label == "Go to hospital" else "Recovering"
+    remark = {"Go to hospital": "Go to hospital now", "Not healing": "Visit clinic / ASHA soon",
+              "Healing": "Keep clean, monitor", "Healed": "Routine care"}.get(raw_label, "")
+    medical["internal_rule_bucket"] = raw_label
     out = {
         "image": str(img),
         "medical_findings": medical,
         "patient_label_DRAFT": label,
+        "remark": remark,
         "reasons": reasons,
         "open_questions_for_doctors": list(dict.fromkeys(questions)),
         "disclaimer": DISCLAIMER,

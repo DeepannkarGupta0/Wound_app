@@ -2,8 +2,8 @@
   "kind": "twa_tissue_segmentation",
   "onnx_file": "twa_tissue_seg_v1.onnx",
   "onnx_size_bytes": 44077052,
-  "checkpoint": "runs\\tissue_seg_combined_ft_20261221-235812\\best.pt",
-  "checkpoint_epoch": 6,
+  "checkpoint": "runs/tissue_seg_freegpu_tissue_v3_20261222-161231/best.pt",
+  "checkpoint_epoch": 30,
   "classes": [
     "background",
     "epithelial",
@@ -17,8 +17,8 @@
     "shape": [
       "batch",
       3,
-      256,
-      256
+      384,
+      384
     ],
     "dtype": "float32",
     "layout": "NCHW",
@@ -42,8 +42,8 @@
     "shape": [
       "batch",
       5,
-      256,
-      256
+      384,
+      384
     ],
     "dtype": "float32",
     "apply": "softmax over channel dim (dim=1)",
@@ -56,6 +56,6 @@
       "0": "background"
     }
   },
-  "torch_vs_ort_max_abs_diff": 5.4836273193359375e-06,
+  "torch_vs_ort_max_abs_diff": 8.106231689453125e-06,
   "metrics_note": "baseline trained 21 Dec 2026 on small data; research/decision-support only, not diagnosis."
 }
