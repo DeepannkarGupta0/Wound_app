@@ -1,6 +1,17 @@
-# TWA → 4 patient labels — DRAFT rule table (needs doctor sign-off)
+# TWA → patient labels — DRAFT rule table (needs doctor sign-off)
 
-Status: **DRAFT v0.1 (21 Dec 2026)** — for Dr. Shreya / Dr. Gajanan review. Not clinical advice.
+> **UPDATE 22 Dec 2026 — patient labels changed to 2 (confirmed by team/doctor message):**
+> "The label classification is usually for doctors. For patients we just need 2 labels: **Recovering / Not Recovering**."
+> - Patient-facing label only: **Recovering** or **Not Recovering**.
+> - Detailed medical/TWA findings remain internal (for doctors, saved in history).
+> - Action/remark is separate: red-flag cases get an explicit **"Go to hospital now"** remark with the
+>   **Not Recovering** label; warning cases get **"Visit clinic / ASHA soon"**; healing cases get routine advice.
+> - Mapping from risk tiers: Tier 0 (healthy/healed) + Tier 1 (healing) → **Recovering**;
+>   Tier 2 (warning/slow-healing) + Tier 3 (urgent) → **Not Recovering** (Tier 3 adds "Go to hospital now").
+> - Diabetes/numbness = Yes → minimum Tier 2 → **Not Recovering** (visit clinic soon).
+> - The 4-tier detail below is kept as internal clinical logic only.
+
+Status: **DRAFT v0.2 (22 Dec 2026)** — for Dr. Shreya / Dr. Gajanan review. Not clinical advice.
 Purpose: the model predicts **medical/TWA findings**; the app shows the patient one of **four simple labels**:
 
 | Patient label | Plain meaning | Intended action shown to patient |
