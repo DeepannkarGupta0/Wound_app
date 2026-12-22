@@ -51,18 +51,32 @@ subprocess.run(['python', '-m', 'pip', 'install', '-q', '--upgrade', 'onnx', 'on
                 'scikit-learn', 'pandas', 'pyyaml', 'matplotlib', 'pillow'], check=False)
 # torch/torchvision are preinstalled on Kaggle/Colab (CUDA build)"""),
     md("## 3. Unzip the dataset bundle into the repo (`data/raw/...`)"),
-    code("""import zipfile, pathlib, os
-cands = [pathlib.Path('/kaggle/input/wound-twa-data/wound_twa_raw_data.zip'),
-         pathlib.Path('/content/drive/MyDrive/wound_twa_raw_data.zip'),
-         pathlib.Path('/content/wound_twa_raw_data.zip'),
-         REPO / 'free_gpu' / 'wound_twa_raw_data.zip']
+    code("""import zipfile, pathlib, os, shutil, glob
+os.chdir(REPO)
+raw = REPO / 'data' / 'raw'
+raw.mkdir(parents=True, exist_ok=True)
+# 1) look for the zip anywhere in /kaggle/input (dataset slug can be anything) or Drive/Colab
+cands = [pathlib.Path(p) for p in glob.glob('/kaggle/input/**/wound_twa_raw_data.zip', recursive=True)]
+cands += [pathlib.Path('/content/drive/MyDrive/wound_twa_raw_data.zip'),
+          pathlib.Path('/content/wound_twa_raw_data.zip'), REPO / 'free_gpu' / 'wound_twa_raw_data.zip']
 z = next((p for p in cands if p.exists()), None)
-assert z is not None, f'Upload wound_twa_raw_data.zip to one of: {[str(c) for c in cands]}'
-with zipfile.ZipFile(z) as zf:
-    zf.extractall(REPO)
+if z is not None:
+    print('unzipping', z)
+    with zipfile.ZipFile(z) as zf:
+        zf.extractall(REPO)
+else:
+    # 2) Kaggle may have auto-extracted the zip: look for data/raw folders inside /kaggle/input
+    found = [pathlib.Path(p) for p in glob.glob('/kaggle/input/**/woundai_refined', recursive=True)]
+    if found:
+        src_raw = found[0].parent
+        print('copying already-extracted data from', src_raw)
+        for d in src_raw.iterdir():
+            if not (raw / d.name).exists():
+                shutil.copytree(d, raw / d.name)
+    else:
+        raise FileNotFoundError('Could not find wound_twa_raw_data.zip or extracted data in /kaggle/input. Print os.listdir("/kaggle/input") and check the dataset is attached.')
 for d in ['woundai_refined', 'dfutissuesegnet', 'woundtils_mg_github', 'woundcarevqa', 'kaggle_footulcer', 'kaggle_wound_classification']:
-    print(d, 'exists:', (REPO / 'data' / 'raw' / d).exists())
-os.chdir(REPO)"""),
+    print(d, 'exists:', (raw / d).exists())"""),
     md("""## 4. Tissue segmentation (wound bed: epithelial / slough / granulation / necrotic)
 
 Trains DeepLabV3 + MobileNetV3-Large on LUTSeg + DFUTissueSegNet + WoundTiLS-MG (249 train images), 30 epochs.
