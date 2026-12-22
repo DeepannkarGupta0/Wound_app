@@ -1,0 +1,47 @@
+{
+  "id": "woundcare_symptoms",
+  "version": "1.0.0-draft",
+  "status": "draft_pending_doctor_approval",
+  "note": "PROVISIONAL wording. Must be approved by the project doctors before real patient use. Clinical rules are enforced in lib/domain/safety_rules.dart; the clinical_rule values here must match it exactly or the file is rejected.",
+  "questions": [
+    {
+      "id": "heat_or_swelling",
+      "order": 1,
+      "type": "yes_no",
+      "required": true,
+      "clinical_rule": "urgent_if_yes",
+      "text": {
+        "en": "Is the skin around the wound hot, or is there new swelling?",
+        "hi": "क्या घाव के आसपास की त्वचा गरम है, या नई सूजन है?",
+        "hi-Latn": "Kya ghaav ke aaspaas ki twacha garam hai, ya nayi soojan hai?",
+        "hne": "का घाव के तीर-तखार के चमड़ी गरम हे, या नवा सूजन हे?"
+      }
+    },
+    {
+      "id": "pus_odour_fever",
+      "order": 2,
+      "type": "yes_no",
+      "required": true,
+      "clinical_rule": "urgent_if_yes",
+      "text": {
+        "en": "Is there pus or a bad smell from the wound, or do you have a fever?",
+        "hi": "क्या घाव से मवाद या बदबू आ रही है, या आपको बुखार है?",
+        "hi-Latn": "Kya ghaav se mawaad ya badboo aa rahi hai, ya aapko bukhaar hai?",
+        "hne": "का घाव ले पीप या बस्सावत हे, या तुमन ल बुखार हे?"
+      }
+    },
+    {
+      "id": "diabetes_or_numbness",
+      "order": 3,
+      "type": "yes_no",
+      "required": true,
+      "clinical_rule": "warning_if_yes",
+      "text": {
+        "en": "Do you have diabetes, or any numbness (loss of feeling)?",
+        "hi": "क्या आपको मधुमेह (शुगर) है, या कहीं सुन्नपन (महसूस न होना) है?",
+        "hi-Latn": "Kya aapko sugar (madhumeh) hai, ya kahin sunnpan (mehsoos na hona) hai?",
+        "hne": "का तुमन ल शुगर (मधुमेह) हे, या कहूँ सुन्नपन (कुछु नइ लागय) हे?"
+      }
+    }
+  ]
+}

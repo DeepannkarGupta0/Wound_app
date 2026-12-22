@@ -1,0 +1,61 @@
+{
+  "kind": "twa_tissue_segmentation",
+  "onnx_file": "twa_tissue_seg_v1.onnx",
+  "onnx_size_bytes": 44077052,
+  "checkpoint": "runs/tissue_seg_freegpu_tissue_v3_20261222-161231/best.pt",
+  "checkpoint_epoch": 30,
+  "classes": [
+    "background",
+    "epithelial",
+    "slough",
+    "granulation",
+    "necrotic"
+  ],
+  "ignore_index_training_only": 255,
+  "input": {
+    "name": "input",
+    "shape": [
+      "batch",
+      3,
+      384,
+      384
+    ],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "color": "RGB",
+    "value_range": "0..1 (uint8/255)",
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize": "bilinear resize of the RGB image to size x size (no CLAHE/color-constancy; raw resized image)",
+    "note": "Trained on LUTSeg + DFUTissueSegNet images resized 256x256; masks nearest-neighbour only during training."
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      "batch",
+      5,
+      384,
+      384
+    ],
+    "dtype": "float32",
+    "apply": "softmax over channel dim (dim=1)",
+    "tissue_percent": "sum softmax probabilities (or argmax counts) per class over foreground classes [1..4]; class 0 is background",
+    "label_map": {
+      "1": "epithelial (TWA epithelialising/pink-white)",
+      "2": "slough",
+      "3": "granulation",
+      "4": "necrotic",
+      "0": "background"
+    }
+  },
+  "torch_vs_ort_max_abs_diff": 8.106231689453125e-06,
+  "metrics_note": "baseline trained 21 Dec 2026 on small data; research/decision-support only, not diagnosis."
+}

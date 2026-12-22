@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "Approved prerecorded clips. Add an entry only after a native speaker has recorded it AND the team has approved it. Format: mono OGG (Vorbis/Opus), 16-24 kHz, about 32 kbps. See docs/VOICE.md. Entries without \"approved\": true are ignored by the app.",
+  "clips": []
+}

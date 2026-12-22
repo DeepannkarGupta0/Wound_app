@@ -11,7 +11,8 @@
 >   (slow-healing counts as Recovering for now — to be verified later by actual doctors);
 >   **Tier 3 (urgent) → Not Recovering + remark "Go to hospital now"**.
 >   Tier 2 can still show its clinic-visit advice as a remark under the Recovering label.
-> - Diabetes/numbness = Yes → minimum Tier 2 → **Not Recovering** (visit clinic soon).
+> - Diabetes/numbness = Yes → minimum Tier 2 (slow-healing) → **Recovering** label with the
+>   "Visit clinic / ASHA soon" remark (Tier 2 counts as Recovering for now; doctor review pending).
 > - The 4-tier detail below is kept as internal clinical logic only.
 
 Status: **DRAFT v0.2 (22 Dec 2026)** — for Dr. Shreya / Dr. Gajanan review. Not clinical advice.

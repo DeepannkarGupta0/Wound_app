@@ -1,0 +1,72 @@
+{
+  "kind": "wound_type_gate_classifier",
+  "onnx_file": "wound_type_gate_v1.onnx",
+  "onnx_size_bytes": 6122047,
+  "checkpoint": "runs\\kaggle_woundtype_small_20261222-125557\\best.pt",
+  "checkpoint_epoch": 5,
+  "classes": [
+    "Abrasions",
+    "Bruises",
+    "Burns",
+    "Cut",
+    "Diabetic Wounds",
+    "Laseration",
+    "Normal",
+    "Pressure Wounds",
+    "Surgical Wounds",
+    "Venous Wounds"
+  ],
+  "class_groups": {
+    "normal": [
+      "Normal"
+    ],
+    "ulcer_in_scope": [
+      "Diabetic Wounds",
+      "Pressure Wounds",
+      "Venous Wounds"
+    ],
+    "out_of_scope_v1": [
+      "Burns",
+      "Cut",
+      "Laseration",
+      "Abrasions",
+      "Bruises",
+      "Surgical Wounds"
+    ]
+  },
+  "input": {
+    "name": "input",
+    "shape": [
+      "batch",
+      3,
+      192,
+      192
+    ],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "color": "RGB",
+    "value_range": "0..1 (uint8/255)",
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize": "bilinear resize to 192x192 (raw image, no CLAHE)"
+  },
+  "output": {
+    "name": "logits",
+    "shape": [
+      "batch",
+      10
+    ],
+    "dtype": "float32",
+    "apply": "softmax; argmax -> classes[i]"
+  },
+  "torch_vs_ort_max_abs_diff": 1.3113021850585938e-06,
+  "metrics_note": "test accuracy 0.913 / macro-F1 0.910 on 447 held-out images (image-level split; Kaggle license Unknown)."
+}
