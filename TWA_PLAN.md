@@ -98,6 +98,14 @@
   - LowerLimb cleaned: `scripts/clean_lowerlimb.py` → `data/raw/lowerlimb_wound_clean/` (2,508 unique wound + 2,508 thresholded PNG masks + 2,757 healthy; 178 dups removed; image-level split only).
   - SurgWound extracted: `scripts/extract_surgwound.py` → 686 images + `surgwound_labels.csv`.
   - SurgWound auxiliary model trained (`scripts/train_surgwound_attrs.py`): test mean acc **0.791**, mean macro-F1 **0.517** (healing 0.672/0.644, infection risk 0.832/0.579, erythema 0.725/0.628, edema 0.791/0.480, exudate 0.864/0.297, urgency 0.861/0.477) — surgical domain, auxiliary only.
+- [x] **Pseudo-labelling + copy-paste experiment (22 Dec):** generated pseudo masks for all **600 unlabeled DFU images**
+  (`scripts/make_pseudo_masks.py`, confidence threshold 0.85 → 86.6% pixels confident on average; masks in `data/raw/dfutissuesegnet_pseudo/`).
+  Fine-tuned v2 for 8 epochs with 249 labelled + 600 pseudo images and copy-paste augmentation (pasting wound crops onto healthy feet photos).
+  Result: val mDice peaked 0.4338 vs resume baseline 0.4466 → **did not beat v2** (pseudo-labels from the same model reinforce its own errors;
+  copy-paste synthetic images slightly hurt). Checkpoint saved `runs/tissue_seg_pseudo_cp_20261222-095641/` but not exported — v2 remains best.
+- [x] **More immediate datasets downloaded (22 Dec):** `kaggle_wound_classification` (2,940 images, 10 wound types),
+  `kaggle_dfu_4class` (10,064 Roboflow-augmented DFU Grade 1–4 images, MIT), `kaggle_footulcer` (1,210 foot-ulcer images
+  + 1,010 binary masks); `introvoyz041/Foot_Ulcer_Segmentation` HF repo was empty. Details in `TWA_DATASETS_AUDIT.md`.
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received

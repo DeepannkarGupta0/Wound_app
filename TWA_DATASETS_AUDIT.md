@@ -89,6 +89,21 @@ All downloaded under `data/raw/` (gitignored, not redistributed). Status: **audi
   - Caveat: surgical wounds only, class imbalance (urgency emergency/clinic rare), 137 test images; auxiliary research model only.
 - **rupeshsah/wound:** audited only (weak/templated labels); not used for training yet.
 
+## More immediate downloads (22 Dec, no permission)
+- **`data/raw/kaggle_wound_classification`** — Kaggle `ibrahimfateen/wound-classification`, 2,940 JPG in 10 folders
+  (Abrasions 164, Bruises 242, Burns 134, Cut 100, Diabetic Wounds 462, Laceration 122, Normal 200, Pressure Wounds 602,
+  Surgical Wounds 420, Venous Wounds 494). License shown as **Unknown** on Kaggle → research/weak auxiliary only; also
+  overlaps AZH/UWM wound-type sets.
+- **`data/raw/kaggle_dfu_4class`** — Kaggle `khalidsiddiqui2003/dfu-dataset-annotated-into-4-classes`, **MIT**,
+  Roboflow-exported DFU Wagner–Meggitt Grades 1–4: train 7,329 imgs, valid 1,414, test 141 (10,064 files). Heavy
+  Roboflow augmentation (`*.rf.*` copies) → dedupe/group before use; not tissue masks.
+- **`data/raw/kaggle_footulcer`** — Kaggle `adrijadas267/footulcer` (288 MB zip): 1,210 PNG (train 810 with masks,
+  validation 200 with masks, test 200 images only) — **binary foot-ulcer segmentation masks** (label = mask PNG).
+  Good extra wound-region segmentation data; check license page.
+- **`introvoyz041/Foot_Ulcer_Segmentation`** HF repo is empty (README only) — ignored.
+- **CO2Wounds-V2** Mendeley is open (CC BY-NC 3.0) but hosts ~2,500 individual files instead of one zip; not downloaded yet
+  (could script download if needed).
+
 ## Recommendations / next actions
 1. **Integrate WoundTiLS-MG 101 sample** into tissue segmentation training/CV (adds 4-class tissue masks incl. epithelial/necrotic; non-commercial research only). Request full 788 from Zenodo if allowed (CC BY-NC).
 2. **Clean Lower Limb dataset**: dedupe wound_main (178 files), threshold masks (>127) + align 224→331, use healthy `Nomal` images as "healthy/no wound" class and binary wound masks for Stage-1 detection/pseudo-labelling.

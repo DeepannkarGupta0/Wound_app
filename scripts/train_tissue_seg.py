@@ -51,7 +51,7 @@ def wilson_ci(k: int, n: int, z: float = 1.96):
     return (max(0.0, c - h), min(1.0, c + h))
 
 
-def load_samples() -> list[dict]:
+def load_samples(include_pseudo: bool = False) -> list[dict]:
     samples = []
     # --- LUTSeg from WoundAI_Refined_Dataset metadata
     wroot = ROOT / "data" / "raw" / "woundai_refined"
@@ -102,13 +102,30 @@ def load_samples() -> list[dict]:
                     "id": f"dfu_{stem}", "source": "DFUTissueSegNet", "split": split,
                     "image": img, "mask": msk, "map": {0: 0, 1: 2, 2: 3, 3: IGNORE},
                 })
+    # --- pseudo-labelled unlabeled DFU images (optional)
+    if include_pseudo:
+        pmeta = ROOT / "data" / "raw" / "dfutissuesegnet_pseudo" / "manifest.csv"
+        if pmeta.exists():
+            with pmeta.open(newline="", encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    img = ROOT / r["image"]; msk = ROOT / r["mask"]
+                    if img.exists() and msk.exists():
+                        samples.append({
+                            "id": r["image_id"], "source": "DFUTissueSegNet-pseudo", "split": "train",
+                            "image": img, "mask": msk, "map": {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 255: IGNORE},
+                        })
     return samples
 
 
+HEALTHY_DIR = ROOT / "data" / "raw" / "lowerlimb_wound_clean" / "healthy" / "images"
+
+
 class SegDataset(Dataset):
-    def __init__(self, samples: list[dict], train: bool = False):
+    def __init__(self, samples: list[dict], train: bool = False, copy_paste: bool = False):
         self.samples = samples
         self.train = train
+        self.copy_paste = copy_paste
+        self.healthy = sorted(HEALTHY_DIR.glob("*.jpg")) if (copy_paste and HEALTHY_DIR.exists()) else []
 
     def __len__(self):
         return len(self.samples)
@@ -136,6 +153,40 @@ class SegDataset(Dataset):
         for k, v in s["map"].items():
             lut[k] = v
         m_arr = lut[np.clip(m_arr, 0, 255)]
+        # copy-paste augmentation: paste wound crop+mask onto a random healthy-foot background
+        if self.copy_paste and self.train and self.healthy and random.random() < 0.35:
+            fg = (m_arr > 0) & (m_arr != IGNORE)
+            ys, xs = np.nonzero(fg)
+            if len(xs) > 20:
+                y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+                # source image is decoded at 256 already (img_arr); use it as patch
+                patch_img = img_arr[y0:y1, x0:x1].copy()
+                patch_msk = m_arr[y0:y1, x0:x1].copy()
+                hp = random.choice(self.healthy)
+                try:
+                    him = Image.open(hp)
+                    try:
+                        if him.format == "JPEG":
+                            him.draft("RGB", (SIZE * 2, SIZE * 2))
+                        hb = np.array(him.convert("RGB").resize((SIZE, SIZE), Image.BILINEAR), dtype=np.float32) / 255.0
+                    finally:
+                        him.close()
+                    # random scale down of pasted patch (0.5 - 1.0) keeping aspect
+                    scale = random.uniform(0.5, 1.0)
+                    ph, pw = max(1, int(patch_img.shape[0] * scale)), max(1, int(patch_img.shape[1] * scale))
+                    if ph < SIZE and pw < SIZE:
+                        pi = np.array(Image.fromarray((patch_img * 255).astype(np.uint8)).resize((pw, ph), Image.BILINEAR), dtype=np.float32) / 255.0
+                        pm = np.array(Image.fromarray(patch_msk.astype(np.uint8)).resize((pw, ph), Image.NEAREST))
+                        ty = random.randint(0, SIZE - ph); tx = random.randint(0, SIZE - pw)
+                        msk_patch = (pm != IGNORE) & (pm > 0)
+                        hb[ty:ty + ph, tx:tx + pw][msk_patch] = pi[msk_patch]
+                        # background stays 0 outside pasted wound
+                        m_arr = np.zeros((SIZE, SIZE), dtype=np.int64)
+                        sub = m_arr[ty:ty + ph, tx:tx + pw]
+                        sub[msk_patch] = pm[msk_patch]
+                        img_arr = hb
+                except Exception:
+                    pass
         if self.train:
             if random.random() < 0.5:
                 img_arr = img_arr[:, ::-1].copy(); m_arr = m_arr[:, ::-1].copy()
@@ -239,6 +290,8 @@ def main() -> int:
     ap.add_argument("--power", type=float, default=0.65, help="class-weight exponent on inverse pixel frequency")
     ap.add_argument("--size", type=int, default=256, help="input image size")
     ap.add_argument("--tta", action="store_true", help="test-time flip augmentation for val/test")
+    ap.add_argument("--use-pseudo", action="store_true", help="include pseudo-labelled unlabeled DFU images in train")
+    ap.add_argument("--copy-paste", action="store_true", help="copy-paste augmentation on healthy feet backgrounds")
     args = ap.parse_args()
     global SIZE
     SIZE = args.size
@@ -246,14 +299,14 @@ def main() -> int:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("device:", device, "| preprocess version: TWA-v1")
 
-    all_samples = load_samples()
+    all_samples = load_samples(include_pseudo=args.use_pseudo)
     by_split = defaultdict(list)
     for s in all_samples:
         by_split[s["split"]].append(s)
     print("samples:", {k: len(v) for k, v in by_split.items()},
           "by source:", Counter((s["source"], s["split"]) for s in all_samples))
 
-    train_ds = SegDataset(by_split["train"], train=True)
+    train_ds = SegDataset(by_split["train"], train=True, copy_paste=args.copy_paste)
     val_ds = SegDataset(by_split["val"], train=False)
     test_ds = SegDataset(by_split["test"], train=False)
     dl_kw = dict(batch_size=args.batch, num_workers=args.workers, pin_memory=False,
