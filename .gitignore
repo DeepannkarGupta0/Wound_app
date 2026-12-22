@@ -4,6 +4,7 @@ data/unified/
 data/cache/
 data/yolo/
 reports/
+free_gpu/bundle_meta.json
 *.zip
 *.tar.gz
 *.7z
