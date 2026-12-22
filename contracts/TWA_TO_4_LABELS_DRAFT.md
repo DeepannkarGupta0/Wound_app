@@ -6,8 +6,11 @@
 > - Detailed medical/TWA findings remain internal (for doctors, saved in history).
 > - Action/remark is separate: red-flag cases get an explicit **"Go to hospital now"** remark with the
 >   **Not Recovering** label; warning cases get **"Visit clinic / ASHA soon"**; healing cases get routine advice.
-> - Mapping from risk tiers: Tier 0 (healthy/healed) + Tier 1 (healing) → **Recovering**;
->   Tier 2 (warning/slow-healing) + Tier 3 (urgent) → **Not Recovering** (Tier 3 adds "Go to hospital now").
+> - Mapping from risk tiers (updated 22 Dec, second confirmation):
+>   **Tier 0 (healthy/healed) + Tier 1 (healing) + Tier 2 (warning/slow-healing) → Recovering**
+>   (slow-healing counts as Recovering for now — to be verified later by actual doctors);
+>   **Tier 3 (urgent) → Not Recovering + remark "Go to hospital now"**.
+>   Tier 2 can still show its clinic-visit advice as a remark under the Recovering label.
 > - Diabetes/numbness = Yes → minimum Tier 2 → **Not Recovering** (visit clinic soon).
 > - The 4-tier detail below is kept as internal clinical logic only.
 
