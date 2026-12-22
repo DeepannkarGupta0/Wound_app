@@ -120,6 +120,13 @@
     TWA attributes → DRAFT 4-label output. Tested on healthy foot photo (no wound → Healed/no-wound path) and foot-ulcer
     validation image (7.1% wound area, slough 72.7% → DRAFT "Not healing").
   - Total exported fp32 model set ≈96 MB (or ~138 MB with 384 tissue model) — fits 100–200 MB app budget.
+- [x] **Free-GPU tissue training done (22 Dec, Kaggle, 50 epochs, best epoch 30, `runs/tissue_seg_freegpu_tissue_v3_20261222-161231/best.pt`):**
+  - Val (combined 66): mDice **0.5278** (local v2 was 0.4466 combined / 0.477 LUTSeg-only)
+  - LUTSeg val (30): mDice **0.5254**, dom 60.0%; epithelial 0.385, slough 0.377, granulation 0.712, necrotic **0.628**
+  - WoundTiLS val (20): mDice **0.4551**, dom 55.0%; epithelial 0.485, slough 0.417, granulation 0.525, necrotic 0.394
+  - DFU test (16): dominant acc **100%** (16/16), mDice 0.446; WoundTiLS test (21): mDice **0.4227**, dom 61.9%, epithelial 0.459, slough 0.597, necrotic 0.15
+  - Combined DFU+WoundTiLS test (37): dominant acc **78.4%** (CI 62.8–88.6), mDice 0.4924, comp MAE 0.153
+  - Much better than laptop limits — free GPU + 50 epochs fixed rare-class learning (necrotic 0.394–0.628 vs 0.0 before)
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
