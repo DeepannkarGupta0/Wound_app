@@ -127,6 +127,10 @@
   - DFU test (16): dominant acc **100%** (16/16), mDice 0.446; WoundTiLS test (21): mDice **0.4227**, dom 61.9%, epithelial 0.459, slough 0.597, necrotic 0.15
   - Combined DFU+WoundTiLS test (37): dominant acc **78.4%** (CI 62.8–88.6), mDice 0.4924, comp MAE 0.153
   - Much better than laptop limits — free GPU + 50 epochs fixed rare-class learning (necrotic 0.394–0.628 vs 0.0 before)
+- [x] **Free-GPU TWA attributes trained (22 Dec):**
+  - EfficientNet-B0 (`runs/twa_attrs_freegpu_effb0_20261222-162215/best.pt`, best ep24): test mean acc **0.604**, mean macro-F1 **0.293** (was 0.613 acc / 0.222 F1 for small local model) — big rare-class gain: thickness F1 0.311, infection F1 0.514, drainage_type 0.364, tissue_color 0.220; per-attr acc wound_type 0.829, infection 0.750, drainage_type 0.572, thickness 0.520, drainage_amount 0.480, tissue_color 0.474.
+  - MobileNetV3-Large (`runs/twa_attrs_freegpu_mbv3large_20261222-162409/best.pt`, best ep22): test mean acc 0.579, mean macro-F1 0.263; per-attr acc .803/.487/.513/.421/.520/.730.
+  - Ensemble evaluation (small + EfficientNet-B0 + MBv3-Large) pending after zip lands; pick best accuracy vs macro-F1 trade-off.
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
