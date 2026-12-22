@@ -104,6 +104,19 @@ All downloaded under `data/raw/` (gitignored, not redistributed). Status: **audi
 - **CO2Wounds-V2** Mendeley is open (CC BY-NC 3.0) but hosts ~2,500 individual files instead of one zip; not downloaded yet
   (could script download if needed).
 
+### Trained on the new Kaggle downloads (22 Dec)
+- **Wound-type / healthy-gate classifier** (`scripts/train_wound_type.py`, MobileNetV3-Small, 192px, 5 epochs,
+  `runs/kaggle_woundtype_small_20261222-125557/`): 10 classes from `kaggle_wound_classification`
+  (train 2,054 / val 439 / test 447, image-level random split).
+  **Test accuracy 0.913, macro-F1 0.910**; per-class recall: Normal 1.000, Bruises 0.973, Pressure 0.945,
+  Venous 0.920, Burns 0.905, Diabetic 0.900, Laceration 0.895, Cut 0.867, Surgical 0.857, Abrasions 0.808.
+  Use: wound-type attribute + out-of-scope/healthy gate. Caveat: license Unknown on Kaggle; image-level split only.
+- **Binary wound-region segmentation** (`scripts/train_wound_seg_binary.py`, DeepLabV3 + MobileNetV3-Large, 256px,
+  6 epochs, `runs/footulcer_binseg_20261222-130044/`): trained on `kaggle_footulcer` 810 images with masks,
+  validated on 200 images: **wound Dice 0.806, IoU 0.675** (Dice/IoU = overlap scores 0–1, 1 = perfect mask match).
+  Use: Stage-1 wound crop / wound area % / healthy gate. Test split (200 images) has no masks → cannot score there.
+- `kaggle_dfu_4class`: downloaded/audited only (10,064 Roboflow-augmented Wagner Grade 1–4 images; needs dedupe).
+
 ## Recommendations / next actions
 1. **Integrate WoundTiLS-MG 101 sample** into tissue segmentation training/CV (adds 4-class tissue masks incl. epithelial/necrotic; non-commercial research only). Request full 788 from Zenodo if allowed (CC BY-NC).
 2. **Clean Lower Limb dataset**: dedupe wound_main (178 files), threshold masks (>127) + align 224→331, use healthy `Nomal` images as "healthy/no wound" class and binary wound masks for Stage-1 detection/pseudo-labelling.

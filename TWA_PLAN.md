@@ -106,6 +106,13 @@
 - [x] **More immediate datasets downloaded (22 Dec):** `kaggle_wound_classification` (2,940 images, 10 wound types),
   `kaggle_dfu_4class` (10,064 Roboflow-augmented DFU Grade 1–4 images, MIT), `kaggle_footulcer` (1,210 foot-ulcer images
   + 1,010 binary masks); `introvoyz041/Foot_Ulcer_Segmentation` HF repo was empty. Details in `TWA_DATASETS_AUDIT.md`.
+- [x] **Trained on new Kaggle downloads (22 Dec):**
+  - Wound-type / healthy gate classifier (`scripts/train_wound_type.py`, MobileNetV3-Small 192px, 5 epochs):
+    **test accuracy 0.913, macro-F1 0.910** on 10 classes (Normal recall 1.0, Burns 0.905, Pressure 0.945, Venous 0.920, Diabetic 0.900).
+  - Binary wound-region segmentation (`scripts/train_wound_seg_binary.py`, DeepLabV3-MobileNetV3 256px, 6 epochs) on
+    kaggle_footulcer: **validation wound Dice 0.806, IoU 0.675** (n=200).
+  - `scripts/make_pseudo_masks.py` generated pseudo masks for 600 unlabeled DFU images (conf threshold 0.85); pseudo+copy-paste
+    training did not beat v2 (see below).
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received
