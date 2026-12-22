@@ -69,6 +69,24 @@ def load_samples() -> list[dict]:
                 "image": wroot / r["image"], "mask": wroot / r["mask"],
                 "map": {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: IGNORE},
             })
+    # --- WoundTiLS-MG public sample (101 pairs; 5-class masks 0 bg,1 necrotic,2 slough/fibrin,3 granulation,4 epithelial)
+    # fold 1 -> test, fold 2 -> val, folds 3-5 -> train (wound-level grouped folds in metadata)
+    wt_root = ROOT / "data" / "raw" / "woundtils_mg_github" / "WoundTiLS-MG-main"
+    wt_meta = wt_root / "metadata.csv"
+    if wt_meta.exists():
+        with wt_meta.open(newline="", encoding="utf-8-sig") as f:
+            for r in csv.DictReader(f):
+                fold = str(r.get("Fold", "")).strip()
+                split = "test" if fold == "1" else ("val" if fold == "2" else "train")
+                iid = str(r.get("Image_ID", "")).strip()
+                img = wt_root / "images" / f"{iid}.jpg"
+                msk = wt_root / "masks" / f"{iid}.png"
+                if img.exists() and msk.exists():
+                    samples.append({
+                        "id": f"wtils_{iid}", "source": "WoundTiLS-MG", "split": split,
+                        "image": img, "mask": msk,
+                        "map": {0: 0, 1: 4, 2: 2, 3: 3, 4: 1},
+                    })
     # --- DFUTissueSegNet
     droot = ROOT / "data" / "raw" / "dfutissuesegnet" / "DFUTissueSegNet-main" / "DFUTissue" / "Labeled"
     split_files = {"train": "labeled_train_names.txt", "val": "labeled_val_names.txt", "test": "test_names.txt"}
@@ -335,9 +353,10 @@ def main() -> int:
                 "dominant_tissue_acc": c_ / t_ if t_ else None, "n": len(samples)}
     subset = {}
     for split in ("val", "test"):
-        for src in ("LUTSeg", "DFUTissueSegNet"):
+        for src in sorted({s["source"] for s in all_samples}):
             rs = [s for s in by_split[split] if s["source"] == src]
-            subset[f"{split}_{src}"] = eval_subset(rs)
+            if rs:
+                subset[f"{split}_{src}"] = eval_subset(rs)
     result = {"run_dir": str(run_dir), "best_epoch": ckpt["epoch"], "history": history, "size": SIZE, "tta": args.tta,
               "val": next((h["val_mdice"] for h in history if h["epoch"] == ckpt["epoch"]), None),
               "test": test_m, "subset": subset,

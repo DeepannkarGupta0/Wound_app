@@ -93,6 +93,11 @@
   - `data/raw/lowerlimb_wound` (2,686 wound + 2,686 lossy JPG masks + 2,757 healthy feet; CC BY 4.0; 178 duplicate wound images; no type labels)
   - `data/raw/rupeshsah_wound` (1,564 PNG, 10 types, 3 severity, templated text descriptions; Apache-2.0; weak labels — spot-check)
   - `data/raw/surgwound` (686 images/JSON; healing/urgency/exudate/infection/erythema/edema; CC BY-SA 4.0; missing fields/imbalance; surgical wounds)
+- [x] **Integrated new datasets (22 Dec):**
+  - WoundTiLS-MG added to `train_tissue_seg.py`; v2 fine-tune on 249 train images (LUTSeg+DFU+WoundTiLS). WoundTiLS val mDice 0.341/dom 65%, test mDice 0.332/dom 66.7% (epithelial 0.368, slough 0.496, granulation 0.465, necrotic 0.0) — v2 baseline remains best overall; necrotic needs oversampling.
+  - LowerLimb cleaned: `scripts/clean_lowerlimb.py` → `data/raw/lowerlimb_wound_clean/` (2,508 unique wound + 2,508 thresholded PNG masks + 2,757 healthy; 178 dups removed; image-level split only).
+  - SurgWound extracted: `scripts/extract_surgwound.py` → 686 images + `surgwound_labels.csv`.
+  - SurgWound auxiliary model trained (`scripts/train_surgwound_attrs.py`): test mean acc **0.791**, mean macro-F1 **0.517** (healing 0.672/0.644, infection risk 0.832/0.579, erythema 0.725/0.628, edema 0.791/0.480, exudate 0.864/0.297, urgency 0.861/0.477) — surgical domain, auxiliary only.
 - [ ] Add adapters for new datasets into main manifest (currently training scripts read raw directly)
 - [ ] Improve tissue model further (epithelial/slough still low; LRASPP smaller backbone / 600 unlabeled DFU pseudo-labels / external data)
 - [ ] Evaluate exported TWA models against doctors' real TWA test photos when received

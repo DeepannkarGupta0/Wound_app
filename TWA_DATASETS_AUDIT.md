@@ -66,6 +66,29 @@ All downloaded under `data/raw/` (gitignored, not redistributed). Status: **audi
 
 ---
 
+## Integration status (22 Dec 2026)
+- **LowerLimb cleaned:** `scripts/clean_lowerlimb.py` → `data/raw/lowerlimb_wound_clean/` (manifest.csv, summary.json):
+  2,686 raw → **2,508 unique wound images kept** (178 dups removed in `duplicates_removed.csv`), **2,508 binary PNG masks**
+  (thresholded from lossy JPG >127, resized 331×331), **2,757 healthy images**; image-level split 70/15/15
+  (wound 1,755/376/377, healthy 1,929/414/414). No patient IDs → splits caveat.
+- **SurgWound extracted:** `scripts/extract_surgwound.py` → `data/raw/surgwound/extracted/{train,val,test}/<image>.jpg`
+  + `surgwound_labels.csv`: **686 images** (train 480 / val 69 / test 137), 0 decode failures.
+- **WoundTiLS-MG added to tissue training** (`scripts/train_tissue_seg.py` now loads it: fold1=test 21, fold2=val 20,
+  folds3-5=train 60; masks mapped 1 necrotic→class4, 2 slough→2, 3 granulation→3, 4 epithelial→1).
+  Fine-tuned v2 for 15 epochs on 249 train images (LUTSeg 111 + DFU 78 + WoundTiLS 60); best combined val mDice
+  stayed at resume baseline (v2, 0.4466) — WoundTiLS domain is harder:
+  - WoundTiLS val (n=20): mDice 0.341, dom acc 65.0%; epithelial 0.323, slough 0.455, granulation 0.396, necrotic 0.189
+  - WoundTiLS test (n=21): mDice 0.332, dom acc 66.7%; epithelial 0.368, slough 0.496, granulation 0.465, **necrotic 0.0**
+  - DFU test (n=16) unchanged 0.497/68.8%; LUTSeg val unchanged 0.477/56.7% (best checkpoint = resume v2)
+  - Next: oversample necrotic images / stronger class weights; use all 5 folds or request full 788.
+- **SurgWound auxiliary multi-task model trained** (`scripts/train_surgwound_attrs.py`, MobileNetV3-Small, 18 epochs,
+  missing labels ignored in loss; best epoch 10, `runs/surgwound_small_20261222-093722/`):
+  - Test (n=137): **mean accuracy 0.791, mean macro-F1 0.517**
+  - healing_status acc 0.672 / F1 0.644 · urgency 0.861 / 0.477 · infection_risk 0.832 / 0.579 ·
+    exudate_type 0.864 / 0.297 · erythema 0.725 / 0.628 · edema 0.791 / 0.480
+  - Caveat: surgical wounds only, class imbalance (urgency emergency/clinic rare), 137 test images; auxiliary research model only.
+- **rupeshsah/wound:** audited only (weak/templated labels); not used for training yet.
+
 ## Recommendations / next actions
 1. **Integrate WoundTiLS-MG 101 sample** into tissue segmentation training/CV (adds 4-class tissue masks incl. epithelial/necrotic; non-commercial research only). Request full 788 from Zenodo if allowed (CC BY-NC).
 2. **Clean Lower Limb dataset**: dedupe wound_main (178 files), threshold masks (>127) + align 224→331, use healthy `Nomal` images as "healthy/no wound" class and binary wound masks for Stage-1 detection/pseudo-labelling.
