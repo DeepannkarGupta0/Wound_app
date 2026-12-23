@@ -132,3 +132,18 @@ For a normal release build (blocked until doctors approve the question file), om
 - armeabi-v7a: **148.2 MB** (versionCode 1005, SHA-256 `BCEB2FCFDF2249EF96744AA4AA534C7809FC0DA18F51A1C29A27F83F675AF7F3`)
 - Copied to `dist/WoundCare_TWA_test_2.0.3_arm64.apk` and `dist/WoundCare_TWA_test_2.0.3_arm32.apk`.
 - `flutter analyze` clean; `flutter test` **98 passed**. Still not tested on a physical phone.
+
+
+## Update 23 Dec 2026 (v2.0.4, build 6) - duplicate-free grouped gate
+
+- Added `scripts/make_wound_type_grouped_split.py` + `data/manifests/kaggle_woundtype_grouped_split.csv`:
+  1,455 groups (original + mirrored + near-identical copies kept together), 2,048 train / 434 val / 458 test.
+- Retrained gate (`runs/v4_large_grouped_20261223-144805/best.pt`, MobileNetV3-Large 224 px, epoch 12):
+  grouped test acc **0.7860** / macro-F1 **0.8359** (458 unseen images); group accuracy 0.9017,
+  ulcer-type recall 0.9292. Old split was leaked (327/447 test images had mirrored copies in train).
+- Exported `wound_type_gate_v1.onnx` + float16, updated sidecars and `MODEL_VERSION`
+  `twa-onnx-v1.2+groupedgate20261223+2label`; app version 2.0.4+6.
+- APKs: arm64-v8a **160.6 MB** (versionCode 2006, SHA-256 `EC4BDB7F04B7AA7912FE3FFA81748E275D9BF1D734B9C4E382ADD106BCC8158A`);
+  armeabi-v7a **148.2 MB** (versionCode 1006, SHA-256 `7B76D62C7FC73F509ED2524B9633EB08DDD61FBEDB746A7BCE5770E9112C576A`).
+  Copied to `dist/WoundCare_TWA_test_2.0.4_arm64.apk` and `dist/WoundCare_TWA_test_2.0.4_arm32.apk`.
+- `flutter analyze` clean; `flutter test` 98 passed.

@@ -2,8 +2,8 @@
   "kind": "wound_type_gate_classifier",
   "onnx_file": "wound_type_gate_v1.onnx",
   "onnx_size_bytes": 8444327,
-  "checkpoint": "runs/v2_large224_ls_20261223-125918/best.pt",
-  "checkpoint_epoch": 13,
+  "checkpoint": "runs/v4_large_grouped_20261223-144805/best.pt",
+  "checkpoint_epoch": 12,
   "classes": [
     "Abrasions",
     "Bruises",
@@ -67,11 +67,11 @@
     "dtype": "float32",
     "apply": "softmax; argmax -> classes[i]"
   },
-  "torch_vs_ort_max_abs_diff": 1.3113021850585938e-06,
-  "metrics_note": "Test accuracy 0.9329 / macro-F1 0.9335 on 447 held-out images (original files, measured on the app float16 ONNX). Group accuracy (normal / ulcer in scope / out of scope) 0.9732; ulcer-type recall 0.9788. Image-level split; Kaggle licence unknown; research only. Previous 192px MobileNetV3-Small: acc 0.9128 / macro-F1 0.9102.",
+  "torch_vs_ort_max_abs_diff": 4.77e-06,
+  "metrics_note": "Duplicate-free grouped split (1,455 groups, 70/15/15: 2,048 train / 434 val / 458 test; mirrored and near-duplicate copies kept together). Grouped test (458 unseen images, app float16 ONNX): accuracy 0.7860, macro-F1 0.8359, group accuracy (normal / ulcer in scope / out of scope) 0.9017, ulcer-type recall 0.9292. Earlier models trained/tested on the random split were inflated by mirrored copies across train/test (327/447 test images had a duplicate in train) and are not comparable. Image-level groups only (no patient IDs); Kaggle licence unknown; research only.",
   "onnx_precision": "float16 weights, float32 input/output/compute",
   "onnx_float32_size_bytes": 16849378,
   "fp16_metrics_note": "Conversions checked on the same test split (n=447): float32 acc 0.913 / macro-F1 0.910; float16 acc 0.915 / macro-F1 0.913. Float16 cuts model size in half; CPU inference is slower for this small model (~25 ms more per photo on desktop CPU).",
   "arch": "mobilenet_v3_large",
-  "leakage_caveat": "Kaggle wound-classification split has mirrored/near duplicates across train/test: 327/447 test images match a train image. On the 120 duplicate-free test images accuracy is 0.750 / macro-F1 0.750 (old 192px model: 0.733 / 0.695). rupeshsah/wound images are near-duplicates of this dataset and were rejected for training."
+  "split_file": "data/manifests/kaggle_woundtype_grouped_split.csv"
 }

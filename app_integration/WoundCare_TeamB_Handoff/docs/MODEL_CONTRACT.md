@@ -1,6 +1,6 @@
 # Model contract - Team B (Wound App / WoundCare)
 
-Status: **v1.1 (23 Dec 2026)**. Research / decision-support only - not a medical diagnosis.
+Status: **v1.2 (23 Dec 2026)**. Research / decision-support only - not a medical diagnosis.
 Rules and question wording remain drafts pending doctor sign-off.
 
 ## Runtime
@@ -11,7 +11,7 @@ Rules and question wording remain drafts pending doctor sign-off.
   over the `woundcare/onnx_model` MethodChannel.
 - **Offline:** all 5 model files are bundled in `assets/models/` (total ~112 MB uncompressed: float16 gate and two attribute models, float32 segmenters); no network calls, no uploads.
   no network calls, no uploads.
-- **Model version string:** `twa-onnx-v1.1+retrained20261223+2label` (saved with every result).
+- **Model version string:** `twa-onnx-v1.2+groupedgate20261223+2label` (saved with every result).
 - **Inputs per analysis:** 1–4 JPEG photos as produced by the camera (EXIF orientation applied
   in Kotlin before resizing). All photos are combined; `maxInputImages = 4`.
 - **Combining photos:** wound-type gate probabilities, tissue % and attribute probabilities
@@ -28,7 +28,7 @@ layout `NCHW`, dtype `float32`, input tensor name `input`.
 
 | File | Task | Input | Output | Notes |
 |---|---|---|---|---|
-| `wound_type_gate_v1.onnx` | Wound-type gate, 10 classes (MobileNetV3-Large) | 3x224x224 | `logits` [1,10], softmax | Abrasions, Bruises, Burns, Cut, Diabetic Wounds, Laseration, Normal, Pressure Wounds, Surgical Wounds, Venous Wounds. Original split: acc 0.9329 / macro-F1 0.9335 (447 images). Leakage caveat: 327/447 test images have mirrored/near duplicates in train; on the 120 genuinely unseen images: **75.0% acc / 0.750 macro-F1** (old 192px model 73.3% / 0.695). Group accuracy 0.9732, ulcer-type recall 0.9788 on the original split. Float16 weights (input/output float32). |
+| `wound_type_gate_v1.onnx` | Wound-type gate, 10 classes (MobileNetV3-Large) | 3x224x224 | `logits` [1,10], softmax | Abrasions, Bruises, Burns, Cut, Diabetic Wounds, Laseration, Normal, Pressure Wounds, Surgical Wounds, Venous Wounds. Duplicate-free grouped split (mirrored/near copies kept together; 1,455 groups): test **78.6% acc / 0.836 macro-F1** (458 unseen images), group accuracy 90.2%, ulcer-type recall 92.9%; val score 0.8585. Earlier 93.3% was on the leaked random split and is not valid. Float16 weights (input/output float32). |
 | `wound_binseg_v1.onnx` | Binary wound mask | 3×256×256 | `logits` [1,2,256,256], softmax over channels | Wound class = channel 1; mask = prob ≥ 0.5; wound detected if area ≥ 1%. Val Dice 0.806 / IoU 0.675. Kept float32: float16 made CPU inference ~7x slower, INT8 dynamic gave Dice 0.796 and was ~4x slower. |
 | `twa_tissue_seg_v1.onnx` | Wound-bed tissue segmentation | 3x384x384 | `logits` [1,5,384,384], softmax over channels | Classes: 0 background, 1 epithelial, 2 slough, 3 granulation, 4 necrotic. Probabilities masked to the wound mask; foreground classes normalised to percentages. Original-file checks: validation mDice **0.5355** (0.5485 with flip-TTA), dominant tissue 44/64 (45/64 with TTA); test DFU + WoundTiLS with TTA mDice 0.4961, dominant 30/37 (DFU 16/16, WoundTiLS 14/21). Float32 weights (float16 was ~6x slower on CPU). |
 | `twa_attrs_v1.onnx` | 6 TWA wound-bed attributes (EfficientNet-B0) | 3x224x224 | `logits` [1,33], softmax per slice | Order/slices: wound_type (7), wound_thickness (6), tissue_color (6), drainage_amount (6), drainage_type (5), infection (3). Single-model test 0.6075 acc / 0.2934 macro-F1. Float16 weights (input/output float32). |

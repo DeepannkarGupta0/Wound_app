@@ -1,0 +1,2941 @@
+class,file_name,base_name,group,split
+Abrasions,abrasions (68).jpg,abrasions (68).jpg,g61,train
+Abrasions,mirrored_abrasions (30).jpg,abrasions (30).jpg,g22,train
+Abrasions,mirrored_abrasions (31).jpg,abrasions (31).jpg,g23,train
+Abrasions,abrasions (49).jpg,abrasions (49).jpg,g42,train
+Abrasions,mirrored_abrasions (7).jpg,abrasions (7).jpg,g63,train
+Abrasions,mirrored_abrasions (54).jpg,abrasions (54).jpg,g48,train
+Abrasions,mirrored_abrasions (15).jpg,abrasions (15).jpg,g6,train
+Abrasions,abrasions (2).jpg,abrasions (2).jpg,g11,test
+Abrasions,mirrored_abrasions (60).jpg,abrasions (60).jpg,g55,train
+Abrasions,abrasions (72).jpg,abrasions (72).jpg,g66,train
+Abrasions,abrasions (38).jpg,abrasions (38).jpg,g30,train
+Abrasions,mirrored_abrasions (49).jpg,abrasions (49).jpg,g42,train
+Abrasions,mirrored_abrasions (78).jpg,abrasions (78).jpg,g72,test
+Abrasions,abrasions (27).jpg,abrasions (27).jpg,g18,train
+Abrasions,mirrored_abrasions (51).jpg,abrasions (51).jpg,g45,val
+Abrasions,mirrored_abrasions (46).jpg,abrasions (46).jpg,g39,train
+Abrasions,abrasions (1).jpg,abrasions (1).jpg,g0,train
+Abrasions,abrasions (26).jpg,abrasions (26).jpg,g17,test
+Abrasions,abrasions (58).jpg,abrasions (58).jpg,g52,train
+Abrasions,mirrored_abrasions (48).jpg,abrasions (48).jpg,g41,val
+Abrasions,abrasions (45).jpg,abrasions (45).jpg,g38,train
+Abrasions,abrasions (78).jpg,abrasions (78).jpg,g72,test
+Abrasions,mirrored_abrasions (56).jpg,abrasions (56).jpg,g50,train
+Abrasions,mirrored_abrasions (22).jpg,abrasions (22).jpg,g13,test
+Abrasions,abrasions (11).jpg,abrasions (11).jpg,g2,train
+Abrasions,abrasions (28).jpg,abrasions (28).jpg,g19,train
+Abrasions,abrasions (81).jpg,abrasions (81).jpg,g36,train
+Abrasions,mirrored_abrasions (35).jpg,abrasions (35).jpg,g27,val
+Abrasions,abrasions (73).jpg,abrasions (73).jpg,g67,train
+Abrasions,mirrored_abrasions (82).jpg,abrasions (82).jpg,g77,val
+Abrasions,mirrored_abrasions (81).jpg,abrasions (81).jpg,g36,train
+Abrasions,mirrored_abrasions (69).jpg,abrasions (69).jpg,g62,train
+Abrasions,mirrored_abrasions (38).jpg,abrasions (38).jpg,g30,train
+Abrasions,abrasions (12).jpg,abrasions (12).jpg,g3,test
+Abrasions,mirrored_abrasions (29).jpg,abrasions (29).jpg,g20,train
+Abrasions,abrasions (6).jpg,abrasions (6).jpg,g54,test
+Abrasions,abrasions (4).jpg,abrasions (4).jpg,g32,train
+Abrasions,abrasions (80).jpg,abrasions (80).jpg,g75,train
+Abrasions,abrasions (23).jpg,abrasions (23).jpg,g14,test
+Abrasions,mirrored_abrasions (52).jpg,abrasions (52).jpg,g46,train
+Abrasions,abrasions (59).jpg,abrasions (59).jpg,g53,train
+Abrasions,abrasions (5).jpg,abrasions (5).jpg,g43,train
+Abrasions,abrasions (7).jpg,abrasions (7).jpg,g63,train
+Abrasions,mirrored_abrasions (26).jpg,abrasions (26).jpg,g17,test
+Abrasions,abrasions (55).jpg,abrasions (55).jpg,g49,train
+Abrasions,abrasions (71).jpg,abrasions (71).jpg,g65,train
+Abrasions,mirrored_abrasions (43).jpg,abrasions (43).jpg,g36,train
+Abrasions,mirrored_abrasions (40).jpg,abrasions (40).jpg,g33,train
+Abrasions,abrasions (70).jpg,abrasions (70).jpg,g64,val
+Abrasions,abrasions (25).jpg,abrasions (25).jpg,g16,train
+Abrasions,mirrored_abrasions (10).jpg,abrasions (10).jpg,g1,train
+Abrasions,abrasions (75).jpg,abrasions (75).jpg,g69,test
+Abrasions,mirrored_abrasions (55).jpg,abrasions (55).jpg,g49,train
+Abrasions,abrasions (33).jpg,abrasions (33).jpg,g25,val
+Abrasions,abrasions (83).jpg,abrasions (83).jpg,g78,train
+Abrasions,mirrored_abrasions (36).jpg,abrasions (36).jpg,g28,test
+Abrasions,abrasions (22).jpg,abrasions (22).jpg,g13,test
+Abrasions,mirrored_abrasions (18).jpg,abrasions (18).jpg,g9,train
+Abrasions,mirrored_abrasions (58).jpg,abrasions (58).jpg,g52,train
+Abrasions,mirrored_abrasions (65).jpg,abrasions (65).jpg,g58,train
+Abrasions,abrasions (43).jpg,abrasions (43).jpg,g36,train
+Abrasions,abrasions (67).jpg,abrasions (67).jpg,g60,train
+Abrasions,mirrored_abrasions (19).jpg,abrasions (19).jpg,g10,train
+Abrasions,abrasions (35).jpg,abrasions (35).jpg,g27,val
+Abrasions,mirrored_abrasions (45).jpg,abrasions (45).jpg,g38,train
+Abrasions,abrasions (8).jpg,abrasions (8).jpg,g74,train
+Abrasions,abrasions (57).jpg,abrasions (57).jpg,g51,train
+Abrasions,mirrored_abrasions (6).jpg,abrasions (6).jpg,g54,test
+Abrasions,abrasions (13).jpg,abrasions (13).jpg,g4,test
+Abrasions,mirrored_abrasions (23).jpg,abrasions (23).jpg,g14,test
+Abrasions,mirrored_abrasions (74).jpg,abrasions (74).jpg,g68,train
+Abrasions,abrasions (48).jpg,abrasions (48).jpg,g41,val
+Abrasions,mirrored_abrasions (85).jpg,abrasions (85).jpg,g80,test
+Abrasions,mirrored_abrasions (57).jpg,abrasions (57).jpg,g51,train
+Abrasions,mirrored_abrasions (28).jpg,abrasions (28).jpg,g19,train
+Abrasions,mirrored_abrasions (20).jpg,abrasions (20).jpg,g12,train
+Abrasions,mirrored_abrasions (71).jpg,abrasions (71).jpg,g65,train
+Abrasions,mirrored_abrasions (16).jpg,abrasions (16).jpg,g7,train
+Abrasions,abrasions (39).jpg,abrasions (39).jpg,g31,test
+Abrasions,mirrored_abrasions (41).jpg,abrasions (41).jpg,g34,val
+Abrasions,abrasions (3).jpg,abrasions (3).jpg,g21,train
+Abrasions,mirrored_abrasions (47).jpg,abrasions (47).jpg,g40,train
+Abrasions,abrasions (18).jpg,abrasions (18).jpg,g9,train
+Abrasions,mirrored_abrasions (1).jpg,abrasions (1).jpg,g0,train
+Abrasions,abrasions (41).jpg,abrasions (41).jpg,g34,val
+Abrasions,mirrored_abrasions (12).jpg,abrasions (12).jpg,g3,test
+Abrasions,mirrored_abrasions (70).jpg,abrasions (70).jpg,g64,val
+Abrasions,mirrored_abrasions (5).jpg,abrasions (5).jpg,g43,train
+Abrasions,abrasions (53).jpg,abrasions (53).jpg,g47,train
+Abrasions,abrasions (29).jpg,abrasions (29).jpg,g20,train
+Abrasions,mirrored_abrasions (66).jpg,abrasions (66).jpg,g59,train
+Abrasions,abrasions (9).jpg,abrasions (9).jpg,g81,val
+Abrasions,mirrored_abrasions (42).jpg,abrasions (42).jpg,g35,test
+Abrasions,mirrored_abrasions (80).jpg,abrasions (80).jpg,g75,train
+Abrasions,mirrored_abrasions (67).jpg,abrasions (67).jpg,g60,train
+Abrasions,mirrored_abrasions (50).jpg,abrasions (50).jpg,g44,val
+Abrasions,mirrored_abrasions (27).jpg,abrasions (27).jpg,g18,train
+Abrasions,mirrored_abrasions (39).jpg,abrasions (39).jpg,g31,test
+Abrasions,mirrored_abrasions (37).jpg,abrasions (37).jpg,g29,val
+Abrasions,mirrored_abrasions (25).jpg,abrasions (25).jpg,g16,train
+Abrasions,abrasions (37).jpg,abrasions (37).jpg,g29,val
+Abrasions,mirrored_abrasions (11).jpg,abrasions (11).jpg,g2,train
+Abrasions,mirrored_abrasions (44).jpg,abrasions (44).jpg,g37,train
+Abrasions,mirrored_abrasions (77).jpg,abrasions (77).jpg,g71,train
+Abrasions,mirrored_abrasions (17).jpg,abrasions (17).jpg,g8,train
+Abrasions,abrasions (32).jpg,abrasions (32).jpg,g24,train
+Abrasions,abrasions (79).jpg,abrasions (79).jpg,g73,val
+Abrasions,abrasions (52).jpg,abrasions (52).jpg,g46,train
+Abrasions,abrasions (84).jpg,abrasions (84).jpg,g79,train
+Abrasions,abrasions (85).jpg,abrasions (85).jpg,g80,test
+Abrasions,mirrored_abrasions (32).jpg,abrasions (32).jpg,g24,train
+Abrasions,abrasions (44).jpg,abrasions (44).jpg,g37,train
+Abrasions,mirrored_abrasions (83).jpg,abrasions (83).jpg,g78,train
+Abrasions,abrasions (19).jpg,abrasions (19).jpg,g10,train
+Abrasions,abrasions (54).jpg,abrasions (54).jpg,g48,train
+Abrasions,abrasions (24).jpg,abrasions (24).jpg,g15,train
+Abrasions,abrasions (74).jpg,abrasions (74).jpg,g68,train
+Abrasions,abrasions (65).jpg,abrasions (65).jpg,g58,train
+Abrasions,mirrored_abrasions (2).jpg,abrasions (2).jpg,g11,test
+Abrasions,abrasions (14).jpg,abrasions (14).jpg,g5,train
+Abrasions,mirrored_abrasions (3).jpg,abrasions (3).jpg,g21,train
+Abrasions,abrasions (40).jpg,abrasions (40).jpg,g33,train
+Abrasions,abrasions (82).jpg,abrasions (82).jpg,g77,val
+Abrasions,abrasions (50).jpg,abrasions (50).jpg,g44,val
+Abrasions,mirrored_abrasions (59).jpg,abrasions (59).jpg,g53,train
+Abrasions,abrasions (51).jpg,abrasions (51).jpg,g45,val
+Abrasions,abrasions (20).jpg,abrasions (20).jpg,g12,train
+Abrasions,mirrored_abrasions (24).jpg,abrasions (24).jpg,g15,train
+Abrasions,mirrored_abrasions (73).jpg,abrasions (73).jpg,g67,train
+Abrasions,mirrored_abrasions (8).jpg,abrasions (8).jpg,g74,train
+Abrasions,mirrored_abrasions (13).jpg,abrasions (13).jpg,g4,test
+Abrasions,mirrored_abrasions (72).jpg,abrasions (72).jpg,g66,train
+Abrasions,abrasions (46).jpg,abrasions (46).jpg,g39,train
+Abrasions,mirrored_abrasions (63).jpg,abrasions (63).jpg,g56,train
+Abrasions,mirrored_abrasions (14).jpg,abrasions (14).jpg,g5,train
+Abrasions,mirrored_abrasions (76).jpg,abrasions (76).jpg,g70,train
+Abrasions,abrasions (47).jpg,abrasions (47).jpg,g40,train
+Abrasions,abrasions (10).jpg,abrasions (10).jpg,g1,train
+Abrasions,abrasions (77).jpg,abrasions (77).jpg,g71,train
+Abrasions,mirrored_abrasions (4).jpg,abrasions (4).jpg,g32,train
+Abrasions,abrasions (63).jpg,abrasions (63).jpg,g56,train
+Abrasions,mirrored_abrasions (33).jpg,abrasions (33).jpg,g25,val
+Abrasions,mirrored_abrasions (79).jpg,abrasions (79).jpg,g73,val
+Abrasions,abrasions (56).jpg,abrasions (56).jpg,g50,train
+Abrasions,mirrored_abrasions (68).jpg,abrasions (68).jpg,g61,train
+Abrasions,mirrored_abrasions (84).jpg,abrasions (84).jpg,g79,train
+Abrasions,mirrored_abrasions (53).jpg,abrasions (53).jpg,g47,train
+Abrasions,abrasions (66).jpg,abrasions (66).jpg,g59,train
+Abrasions,abrasions (60).jpg,abrasions (60).jpg,g55,train
+Abrasions,abrasions (31).jpg,abrasions (31).jpg,g23,train
+Abrasions,abrasions (16).jpg,abrasions (16).jpg,g7,train
+Abrasions,abrasions (17).jpg,abrasions (17).jpg,g8,train
+Abrasions,mirrored_abrasions (34).jpg,abrasions (34).jpg,g26,val
+Abrasions,mirrored_abrasions (75).jpg,abrasions (75).jpg,g69,test
+Abrasions,abrasions (30).jpg,abrasions (30).jpg,g22,train
+Abrasions,mirrored_abrasions (64).jpg,abrasions (64).jpg,g57,train
+Abrasions,abrasions (34).jpg,abrasions (34).jpg,g26,val
+Abrasions,abrasions (42).jpg,abrasions (42).jpg,g35,test
+Abrasions,abrasions (64).jpg,abrasions (64).jpg,g57,train
+Abrasions,abrasions (69).jpg,abrasions (69).jpg,g62,train
+Abrasions,abrasions (76).jpg,abrasions (76).jpg,g70,train
+Abrasions,abrasions (15).jpg,abrasions (15).jpg,g6,train
+Abrasions,abrasions (36).jpg,abrasions (36).jpg,g28,test
+Abrasions,mirrored_abrasions (9).jpg,abrasions (9).jpg,g81,val
+Bruises,mirrored_bruises (74).jpg,bruises (74).jpg,g175,test
+Bruises,bruises (92).jpg,bruises (92).jpg,g195,val
+Bruises,bruises (101).jpg,bruises (101).jpg,g85,train
+Bruises,bruises (63).jpg,bruises (63).jpg,g163,train
+Bruises,bruises (119).jpg,bruises (119).jpg,g104,train
+Bruises,mirrored_bruises (90).jpg,bruises (90).jpg,g193,train
+Bruises,mirrored_bruises (83).jpg,bruises (83).jpg,g124,test
+Bruises,mirrored_bruises (41).jpg,bruises (41).jpg,g139,train
+Bruises,bruises (5).jpg,bruises (5).jpg,g148,val
+Bruises,bruises (86).jpg,bruises (86).jpg,g122,train
+Bruises,mirrored_bruises (52).jpg,bruises (52).jpg,g151,train
+Bruises,bruises (38).jpg,bruises (38).jpg,g135,val
+Bruises,bruises (78).jpg,bruises (78).jpg,g179,train
+Bruises,bruises (29).jpg,bruises (29).jpg,g122,train
+Bruises,bruises (69).jpg,bruises (69).jpg,g152,train
+Bruises,bruises (31).jpg,bruises (31).jpg,g129,train
+Bruises,bruises (99).jpg,bruises (99).jpg,g202,train
+Bruises,mirrored_bruises (59).jpg,bruises (59).jpg,g158,train
+Bruises,mirrored_bruises (7).jpg,bruises (7).jpg,g170,train
+Bruises,bruises (81).jpg,bruises (81).jpg,g183,train
+Bruises,bruises (95).jpg,bruises (95).jpg,g198,train
+Bruises,mirrored_bruises (113).jpg,bruises (113).jpg,g98,train
+Bruises,bruises (56).jpg,bruises (56).jpg,g155,train
+Bruises,mirrored_bruises (99).jpg,bruises (99).jpg,g202,train
+Bruises,mirrored_bruises (61).jpg,bruises (61).jpg,g161,train
+Bruises,bruises (2).jpg,bruises (2).jpg,g116,val
+Bruises,bruises (4).jpg,bruises (4).jpg,g137,train
+Bruises,mirrored_bruises (95).jpg,bruises (95).jpg,g198,train
+Bruises,bruises (97).jpg,bruises (97).jpg,g200,train
+Bruises,mirrored_bruises (100).jpg,bruises (100).jpg,g84,train
+Bruises,bruises (7).jpg,bruises (7).jpg,g170,train
+Bruises,mirrored_bruises (46).jpg,bruises (46).jpg,g144,test
+Bruises,bruises (75).jpg,bruises (75).jpg,g176,train
+Bruises,bruises (74).jpg,bruises (74).jpg,g175,test
+Bruises,mirrored_bruises (76).jpg,bruises (76).jpg,g177,val
+Bruises,bruises (28).jpg,bruises (28).jpg,g125,train
+Bruises,bruises (15).jpg,bruises (15).jpg,g111,test
+Bruises,mirrored_bruises (107).jpg,bruises (107).jpg,g91,train
+Bruises,bruises (55).jpg,bruises (55).jpg,g154,train
+Bruises,bruises (67).jpg,bruises (67).jpg,g167,val
+Bruises,mirrored_bruises (97).jpg,bruises (97).jpg,g200,train
+Bruises,mirrored_bruises (16).jpg,bruises (16).jpg,g112,train
+Bruises,bruises (30).jpg,bruises (30).jpg,g128,train
+Bruises,mirrored_bruises (87).jpg,bruises (87).jpg,g189,train
+Bruises,mirrored_bruises (110).jpg,bruises (110).jpg,g95,train
+Bruises,mirrored_bruises (43).jpg,bruises (43).jpg,g141,train
+Bruises,bruises (96).jpg,bruises (96).jpg,g199,val
+Bruises,bruises (72).jpg,bruises (72).jpg,g173,test
+Bruises,mirrored_bruises (14).jpg,bruises (14).jpg,g110,test
+Bruises,mirrored_bruises (53).jpg,bruises (53).jpg,g152,train
+Bruises,mirrored_bruises (55).jpg,bruises (55).jpg,g154,train
+Bruises,bruises (122).jpg,bruises (122).jpg,g108,train
+Bruises,mirrored_bruises (32).jpg,bruises (32).jpg,g130,train
+Bruises,mirrored_bruises (86).jpg,bruises (86).jpg,g122,train
+Bruises,bruises (100).jpg,bruises (100).jpg,g84,train
+Bruises,bruises (23).jpg,bruises (23).jpg,g120,train
+Bruises,mirrored_bruises (78).jpg,bruises (78).jpg,g179,train
+Bruises,mirrored_bruises (48).jpg,bruises (48).jpg,g146,train
+Bruises,bruises (70).jpg,bruises (70).jpg,g171,train
+Bruises,mirrored_bruises (39).jpg,bruises (39).jpg,g95,train
+Bruises,mirrored_bruises (79).jpg,bruises (79).jpg,g180,test
+Bruises,mirrored_bruises (71).jpg,bruises (71).jpg,g172,train
+Bruises,mirrored_bruises (11).jpg,bruises (11).jpg,g94,train
+Bruises,bruises (93).jpg,bruises (93).jpg,g196,train
+Bruises,mirrored_bruises (77).jpg,bruises (77).jpg,g178,train
+Bruises,mirrored_bruises (21).jpg,bruises (21).jpg,g118,train
+Bruises,mirrored_bruises (12).jpg,bruises (12).jpg,g105,train
+Bruises,bruises (108).jpg,bruises (108).jpg,g92,train
+Bruises,bruises (49).jpg,bruises (49).jpg,g147,train
+Bruises,bruises (58).jpg,bruises (58).jpg,g157,val
+Bruises,mirrored_bruises (73).jpg,bruises (73).jpg,g167,val
+Bruises,mirrored_bruises (54).jpg,bruises (54).jpg,g153,test
+Bruises,bruises (48).jpg,bruises (48).jpg,g146,train
+Bruises,bruises (8).jpg,bruises (8).jpg,g181,val
+Bruises,mirrored_bruises (40).jpg,bruises (40).jpg,g138,train
+Bruises,bruises (6).jpg,bruises (6).jpg,g159,train
+Bruises,bruises (25).jpg,bruises (25).jpg,g122,train
+Bruises,bruises (62).jpg,bruises (62).jpg,g162,train
+Bruises,bruises (87).jpg,bruises (87).jpg,g189,train
+Bruises,bruises (57).jpg,bruises (57).jpg,g156,test
+Bruises,mirrored_bruises (119).jpg,bruises (119).jpg,g104,train
+Bruises,bruises (79).jpg,bruises (79).jpg,g180,test
+Bruises,bruises (22).jpg,bruises (22).jpg,g119,train
+Bruises,mirrored_bruises (103).jpg,bruises (103).jpg,g87,train
+Bruises,bruises (116).jpg,bruises (116).jpg,g101,train
+Bruises,bruises (80).jpg,bruises (80).jpg,g182,train
+Bruises,mirrored_bruises (20).jpg,bruises (20).jpg,g117,test
+Bruises,mirrored_bruises (17).jpg,bruises (17).jpg,g113,test
+Bruises,mirrored_bruises (10).jpg,bruises (10).jpg,g83,train
+Bruises,bruises (21).jpg,bruises (21).jpg,g118,train
+Bruises,mirrored_bruises (23).jpg,bruises (23).jpg,g120,train
+Bruises,mirrored_bruises (13).jpg,bruises (13).jpg,g109,val
+Bruises,mirrored_bruises (104).jpg,bruises (104).jpg,g88,train
+Bruises,mirrored_bruises (8).jpg,bruises (8).jpg,g181,val
+Bruises,mirrored_bruises (118).jpg,bruises (118).jpg,g103,train
+Bruises,mirrored_bruises (44).jpg,bruises (44).jpg,g142,train
+Bruises,bruises (105).jpg,bruises (105).jpg,g89,test
+Bruises,mirrored_bruises (47).jpg,bruises (47).jpg,g145,train
+Bruises,mirrored_bruises (89).jpg,bruises (89).jpg,g191,train
+Bruises,mirrored_bruises (69).jpg,bruises (69).jpg,g152,train
+Bruises,mirrored_bruises (68).jpg,bruises (68).jpg,g168,val
+Bruises,bruises (36).jpg,bruises (36).jpg,g134,val
+Bruises,mirrored_bruises (66).jpg,bruises (66).jpg,g166,test
+Bruises,mirrored_bruises (38).jpg,bruises (38).jpg,g135,val
+Bruises,bruises (77).jpg,bruises (77).jpg,g178,train
+Bruises,bruises (109).jpg,bruises (109).jpg,g93,train
+Bruises,mirrored_bruises (9).jpg,bruises (9).jpg,g192,train
+Bruises,bruises (52).jpg,bruises (52).jpg,g151,train
+Bruises,bruises (65).jpg,bruises (65).jpg,g165,train
+Bruises,bruises (104).jpg,bruises (104).jpg,g88,train
+Bruises,bruises (11).jpg,bruises (11).jpg,g94,train
+Bruises,bruises (53).jpg,bruises (53).jpg,g152,train
+Bruises,bruises (89).jpg,bruises (89).jpg,g191,train
+Bruises,mirrored_bruises (115).jpg,bruises (115).jpg,g100,val
+Bruises,mirrored_bruises (19).jpg,bruises (19).jpg,g115,train
+Bruises,mirrored_bruises (28).jpg,bruises (28).jpg,g125,train
+Bruises,bruises (107).jpg,bruises (107).jpg,g91,train
+Bruises,bruises (90).jpg,bruises (90).jpg,g193,train
+Bruises,bruises (17).jpg,bruises (17).jpg,g113,test
+Bruises,bruises (43).jpg,bruises (43).jpg,g141,train
+Bruises,bruises (20).jpg,bruises (20).jpg,g117,test
+Bruises,bruises (12).jpg,bruises (12).jpg,g105,train
+Bruises,mirrored_bruises (29).jpg,bruises (29).jpg,g122,train
+Bruises,mirrored_bruises (22).jpg,bruises (22).jpg,g119,train
+Bruises,mirrored_bruises (35).jpg,bruises (35).jpg,g133,train
+Bruises,bruises (51).jpg,bruises (51).jpg,g150,train
+Bruises,mirrored_bruises (62).jpg,bruises (62).jpg,g162,train
+Bruises,bruises (33).jpg,bruises (33).jpg,g131,train
+Bruises,mirrored_bruises (36).jpg,bruises (36).jpg,g134,val
+Bruises,mirrored_bruises (94).jpg,bruises (94).jpg,g197,train
+Bruises,mirrored_bruises (33).jpg,bruises (33).jpg,g131,train
+Bruises,bruises (83).jpg,bruises (83).jpg,g124,test
+Bruises,mirrored_bruises (92).jpg,bruises (92).jpg,g195,val
+Bruises,bruises (121).jpg,bruises (121).jpg,g107,train
+Bruises,bruises (110).jpg,bruises (110).jpg,g95,train
+Bruises,bruises (98).jpg,bruises (98).jpg,g108,train
+Bruises,bruises (85).jpg,bruises (85).jpg,g187,test
+Bruises,mirrored_bruises (51).jpg,bruises (51).jpg,g150,train
+Bruises,bruises (71).jpg,bruises (71).jpg,g172,train
+Bruises,bruises (9).jpg,bruises (9).jpg,g192,train
+Bruises,mirrored_bruises (30).jpg,bruises (30).jpg,g128,train
+Bruises,bruises (120).jpg,bruises (120).jpg,g106,train
+Bruises,bruises (32).jpg,bruises (32).jpg,g130,train
+Bruises,bruises (84).jpg,bruises (84).jpg,g146,train
+Bruises,mirrored_bruises (122).jpg,bruises (122).jpg,g108,train
+Bruises,bruises (46).jpg,bruises (46).jpg,g144,test
+Bruises,mirrored_bruises (84).jpg,bruises (84).jpg,g146,train
+Bruises,mirrored_bruises (121).jpg,bruises (121).jpg,g107,train
+Bruises,bruises (19).jpg,bruises (19).jpg,g115,train
+Bruises,mirrored_bruises (65).jpg,bruises (65).jpg,g165,train
+Bruises,mirrored_bruises (50).jpg,bruises (50).jpg,g149,train
+Bruises,mirrored_bruises (64).jpg,bruises (64).jpg,g164,train
+Bruises,bruises (54).jpg,bruises (54).jpg,g153,test
+Bruises,bruises (44).jpg,bruises (44).jpg,g142,train
+Bruises,mirrored_bruises (108).jpg,bruises (108).jpg,g92,train
+Bruises,mirrored_bruises (26).jpg,bruises (26).jpg,g123,test
+Bruises,bruises (66).jpg,bruises (66).jpg,g166,test
+Bruises,bruises (106).jpg,bruises (106).jpg,g90,val
+Bruises,mirrored_bruises (63).jpg,bruises (63).jpg,g163,train
+Bruises,mirrored_bruises (42).jpg,bruises (42).jpg,g140,train
+Bruises,bruises (112).jpg,bruises (112).jpg,g97,train
+Bruises,mirrored_bruises (25).jpg,bruises (25).jpg,g122,train
+Bruises,bruises (115).jpg,bruises (115).jpg,g100,val
+Bruises,bruises (10).jpg,bruises (10).jpg,g83,train
+Bruises,bruises (40).jpg,bruises (40).jpg,g138,train
+Bruises,mirrored_bruises (93).jpg,bruises (93).jpg,g196,train
+Bruises,bruises (42).jpg,bruises (42).jpg,g140,train
+Bruises,mirrored_bruises (117).jpg,bruises (117).jpg,g102,test
+Bruises,mirrored_bruises (15).jpg,bruises (15).jpg,g111,test
+Bruises,bruises (103).jpg,bruises (103).jpg,g87,train
+Bruises,bruises (68).jpg,bruises (68).jpg,g168,val
+Bruises,bruises (113).jpg,bruises (113).jpg,g98,train
+Bruises,bruises (41).jpg,bruises (41).jpg,g139,train
+Bruises,bruises (47).jpg,bruises (47).jpg,g145,train
+Bruises,bruises (16).jpg,bruises (16).jpg,g112,train
+Bruises,bruises (94).jpg,bruises (94).jpg,g197,train
+Bruises,mirrored_bruises (109).jpg,bruises (109).jpg,g93,train
+Bruises,bruises (91).jpg,bruises (91).jpg,g194,train
+Bruises,mirrored_bruises (85).jpg,bruises (85).jpg,g187,test
+Bruises,mirrored_bruises (3).jpg,bruises (3).jpg,g127,train
+Bruises,mirrored_bruises (34).jpg,bruises (34).jpg,g132,test
+Bruises,bruises (82).jpg,bruises (82).jpg,g184,train
+Bruises,bruises (61).jpg,bruises (61).jpg,g161,train
+Bruises,mirrored_bruises (45).jpg,bruises (45).jpg,g143,val
+Bruises,bruises (35).jpg,bruises (35).jpg,g133,train
+Bruises,mirrored_bruises (4).jpg,bruises (4).jpg,g137,train
+Bruises,mirrored_bruises (49).jpg,bruises (49).jpg,g147,train
+Bruises,mirrored_bruises (82).jpg,bruises (82).jpg,g184,train
+Bruises,bruises (39).jpg,bruises (39).jpg,g95,train
+Bruises,bruises (88).jpg,bruises (88).jpg,g190,train
+Bruises,mirrored_bruises (88).jpg,bruises (88).jpg,g190,train
+Bruises,mirrored_bruises (80).jpg,bruises (80).jpg,g182,train
+Bruises,bruises (50).jpg,bruises (50).jpg,g149,train
+Bruises,bruises (27).jpg,bruises (27).jpg,g124,test
+Bruises,mirrored_bruises (116).jpg,bruises (116).jpg,g101,train
+Bruises,mirrored_bruises (1).jpg,bruises (1).jpg,g82,train
+Bruises,mirrored_bruises (31).jpg,bruises (31).jpg,g129,train
+Bruises,mirrored_bruises (6).jpg,bruises (6).jpg,g159,train
+Bruises,bruises (18).jpg,bruises (18).jpg,g82,train
+Bruises,mirrored_bruises (58).jpg,bruises (58).jpg,g157,val
+Bruises,mirrored_bruises (112).jpg,bruises (112).jpg,g97,train
+Bruises,mirrored_bruises (56).jpg,bruises (56).jpg,g155,train
+Bruises,bruises (114).jpg,bruises (114).jpg,g99,val
+Bruises,mirrored_bruises (101).jpg,bruises (101).jpg,g85,train
+Bruises,mirrored_bruises (5).jpg,bruises (5).jpg,g148,val
+Bruises,bruises (118).jpg,bruises (118).jpg,g103,train
+Bruises,bruises (117).jpg,bruises (117).jpg,g102,test
+Bruises,mirrored_bruises (120).jpg,bruises (120).jpg,g106,train
+Bruises,mirrored_bruises (70).jpg,bruises (70).jpg,g171,train
+Bruises,bruises (111).jpg,bruises (111).jpg,g96,train
+Bruises,bruises (45).jpg,bruises (45).jpg,g143,val
+Bruises,bruises (60).jpg,bruises (60).jpg,g160,train
+Bruises,mirrored_bruises (67).jpg,bruises (67).jpg,g167,val
+Bruises,mirrored_bruises (72).jpg,bruises (72).jpg,g173,test
+Bruises,bruises (73).jpg,bruises (73).jpg,g167,val
+Bruises,bruises (14).jpg,bruises (14).jpg,g110,test
+Bruises,bruises (102).jpg,bruises (102).jpg,g86,test
+Bruises,mirrored_bruises (102).jpg,bruises (102).jpg,g86,test
+Bruises,bruises (64).jpg,bruises (64).jpg,g164,train
+Bruises,mirrored_bruises (18).jpg,bruises (18).jpg,g82,train
+Bruises,bruises (1).jpg,bruises (1).jpg,g82,train
+Bruises,mirrored_bruises (111).jpg,bruises (111).jpg,g96,train
+Bruises,mirrored_bruises (60).jpg,bruises (60).jpg,g160,train
+Bruises,mirrored_bruises (114).jpg,bruises (114).jpg,g99,val
+Bruises,bruises (26).jpg,bruises (26).jpg,g123,test
+Bruises,mirrored_bruises (98).jpg,bruises (98).jpg,g108,train
+Bruises,bruises (76).jpg,bruises (76).jpg,g177,val
+Bruises,bruises (24).jpg,bruises (24).jpg,g121,train
+Bruises,bruises (34).jpg,bruises (34).jpg,g132,test
+Bruises,mirrored_bruises (2).jpg,bruises (2).jpg,g116,val
+Bruises,mirrored_bruises (96).jpg,bruises (96).jpg,g199,val
+Bruises,mirrored_bruises (27).jpg,bruises (27).jpg,g124,test
+Bruises,mirrored_bruises (75).jpg,bruises (75).jpg,g176,train
+Bruises,bruises (59).jpg,bruises (59).jpg,g158,train
+Bruises,mirrored_bruises (24).jpg,bruises (24).jpg,g121,train
+Bruises,mirrored_bruises (81).jpg,bruises (81).jpg,g183,train
+Bruises,bruises (13).jpg,bruises (13).jpg,g109,val
+Bruises,mirrored_bruises (91).jpg,bruises (91).jpg,g194,train
+Bruises,mirrored_bruises (106).jpg,bruises (106).jpg,g90,val
+Bruises,bruises (3).jpg,bruises (3).jpg,g127,train
+Bruises,mirrored_bruises (57).jpg,bruises (57).jpg,g156,test
+Bruises,mirrored_bruises (105).jpg,bruises (105).jpg,g89,test
+Burns,burns (56).jpg,burns (56).jpg,g246,train
+Burns,burns (42).jpg,burns (42).jpg,g239,train
+Burns,mirrored_burns (40).jpg,burns (40).jpg,g237,val
+Burns,mirrored_burns (23).jpg,burns (23).jpg,g218,train
+Burns,mirrored_burns (5).jpg,burns (5).jpg,g241,test
+Burns,burns (35).jpg,burns (35).jpg,g231,train
+Burns,mirrored_burns (32).jpg,burns (32).jpg,g228,val
+Burns,burns (34).jpg,burns (34).jpg,g230,val
+Burns,mirrored_case6-burn-to-shoulder.jpg,case6-burn-to-shoulder.jpg,g268,test
+Burns,burns (5).jpg,burns (5).jpg,g241,test
+Burns,mirrored_burns (26).jpg,burns (26).jpg,g221,train
+Burns,burns (23).jpg,burns (23).jpg,g218,train
+Burns,mirrored_case4-burn-to-leg-treated-with-gel-2.jpg,case4-burn-to-leg-treated-with-gel-2.jpg,g266,test
+Burns,burns (6).jpg,burns (6).jpg,g247,val
+Burns,mirrored_case4-burn-to-leg-treated-with-gel-0.jpg,case4-burn-to-leg-treated-with-gel-0.jpg,g264,train
+Burns,burns (31).jpg,burns (31).jpg,g227,train
+Burns,burns (43).jpg,burns (43).jpg,g240,train
+Burns,burns (17).jpg,burns (17).jpg,g211,test
+Burns,mirrored_burns (9).jpg,burns (9).jpg,g250,train
+Burns,mirrored_burns (33).jpg,burns (33).jpg,g229,train
+Burns,case1-burns-to-hand-and-arm.jpg,case1-burns-to-hand-and-arm.jpg,g252,train
+Burns,mirrored_burns (15).jpg,burns (15).jpg,g209,train
+Burns,mirrored_burns (6).jpg,burns (6).jpg,g247,val
+Burns,mirrored_burns (19).jpg,burns (19).jpg,g213,test
+Burns,case3-burn-to-head-showing-healing-2.jpg,case3-burn-to-head-showing-healing-2.jpg,g262,train
+Burns,burns (19).jpg,burns (19).jpg,g213,test
+Burns,burns (53).jpg,burns (53).jpg,g243,train
+Burns,burns (30).jpg,burns (30).jpg,g226,train
+Burns,mirrored_burns (3).jpg,burns (3).jpg,g225,train
+Burns,case7-burn-to-thigh.jpg,case7-burn-to-thigh.jpg,g269,train
+Burns,mirrored_case3-burn-to-head-showing-healing-0.jpg,case3-burn-to-head-showing-healing-0.jpg,g260,train
+Burns,mirrored_case2-burns-to-arm-7.jpg,case2-burns-to-arm-7.jpg,g259,train
+Burns,burns (11).jpg,burns (11).jpg,g205,train
+Burns,mirrored_case2-burn-to-arm-2.jpg,case2-burn-to-arm-2.jpg,g254,train
+Burns,mirrored_case2-burn-to-arm-6.jpg,case2-burn-to-arm-6.jpg,g258,test
+Burns,mirrored_burns (31).jpg,burns (31).jpg,g227,train
+Burns,burns (16).jpg,burns (16).jpg,g210,train
+Burns,case2-burn-to-arm-2.jpg,case2-burn-to-arm-2.jpg,g254,train
+Burns,mirrored_burns (36).jpg,burns (36).jpg,g232,train
+Burns,mirrored_burns (10).jpg,burns (10).jpg,g204,train
+Burns,case6-burn-to-shoulder.jpg,case6-burn-to-shoulder.jpg,g268,test
+Burns,burns (39).jpg,burns (39).jpg,g235,train
+Burns,burns (54).jpg,burns (54).jpg,g244,train
+Burns,case3-burn-to-head-showing-healing-0.jpg,case3-burn-to-head-showing-healing-0.jpg,g260,train
+Burns,mirrored_burns (4).jpg,burns (4).jpg,g236,test
+Burns,mirrored_case3-burn-to-head-showing-healing-3.jpg,case3-burn-to-head-showing-healing-3.jpg,g263,test
+Burns,burns (25).jpg,burns (25).jpg,g220,train
+Burns,burns (29).jpg,burns (29).jpg,g224,train
+Burns,burns (32).jpg,burns (32).jpg,g228,val
+Burns,case4-burn-to-leg-treated-with-gel-0.jpg,case4-burn-to-leg-treated-with-gel-0.jpg,g264,train
+Burns,mirrored_burns (7).jpg,burns (7).jpg,g248,val
+Burns,mirrored_burns (42).jpg,burns (42).jpg,g239,train
+Burns,mirrored_case7-burn-to-thigh.jpg,case7-burn-to-thigh.jpg,g269,train
+Burns,case4-burn-to-leg-treated-with-gel-1.jpg,case4-burn-to-leg-treated-with-gel-1.jpg,g265,train
+Burns,case2-burn-to-arm-1.jpg,case2-burn-to-arm-1.jpg,g253,train
+Burns,case4-burn-to-leg-treated-with-gel-2.jpg,case4-burn-to-leg-treated-with-gel-2.jpg,g266,test
+Burns,mirrored_burns (2).jpg,burns (2).jpg,g214,train
+Burns,mirrored_burns (14).jpg,burns (14).jpg,g208,train
+Burns,burns (36).jpg,burns (36).jpg,g232,train
+Burns,case3-burn-to-head-showing-healing-1.jpg,case3-burn-to-head-showing-healing-1.jpg,g261,train
+Burns,mirrored_burns (55).jpg,burns (55).jpg,g245,train
+Burns,burns (20).jpg,burns (20).jpg,g215,val
+Burns,mirrored_burns (41).jpg,burns (41).jpg,g238,test
+Burns,case3-burn-to-head-showing-healing-3.jpg,case3-burn-to-head-showing-healing-3.jpg,g263,test
+Burns,mirrored_burns (37).jpg,burns (37).jpg,g233,train
+Burns,case1-burns-to-hand-and-arm-1.jpg,case1-burns-to-hand-and-arm-1.jpg,g251,val
+Burns,mirrored_burns (24).jpg,burns (24).jpg,g219,test
+Burns,mirrored_burns (18).jpg,burns (18).jpg,g212,train
+Burns,burns (40).jpg,burns (40).jpg,g237,val
+Burns,mirrored_burns (25).jpg,burns (25).jpg,g220,train
+Burns,mirrored_burns (35).jpg,burns (35).jpg,g231,train
+Burns,mirrored_case3-burn-to-head-showing-healing-2.jpg,case3-burn-to-head-showing-healing-2.jpg,g262,train
+Burns,mirrored_burns (17).jpg,burns (17).jpg,g211,test
+Burns,burns (12).jpg,burns (12).jpg,g206,train
+Burns,mirrored_burns (21).jpg,burns (21).jpg,g216,val
+Burns,burns (3).jpg,burns (3).jpg,g225,train
+Burns,mirrored_burns (56).jpg,burns (56).jpg,g246,train
+Burns,burns (37).jpg,burns (37).jpg,g233,train
+Burns,mirrored_burns (39).jpg,burns (39).jpg,g235,train
+Burns,mirrored_burns (20).jpg,burns (20).jpg,g215,val
+Burns,mirrored_case5-burn-to-foot.jpg,case5-burn-to-foot.jpg,g267,test
+Burns,mirrored_burns (43).jpg,burns (43).jpg,g240,train
+Burns,mirrored_burns (27).jpg,burns (27).jpg,g222,val
+Burns,burns (21).jpg,burns (21).jpg,g216,val
+Burns,burns (38).jpg,burns (38).jpg,g234,train
+Burns,burns (33).jpg,burns (33).jpg,g229,train
+Burns,burns (7).jpg,burns (7).jpg,g248,val
+Burns,mirrored_case2-burn-to-arm-3.jpg,case2-burn-to-arm-3.jpg,g255,train
+Burns,burns (8).jpg,burns (8).jpg,g249,val
+Burns,burns (51).jpg,burns (51).jpg,g242,train
+Burns,mirrored_case2-burn-to-arm-1.jpg,case2-burn-to-arm-1.jpg,g253,train
+Burns,mirrored_burns (8).jpg,burns (8).jpg,g249,val
+Burns,case2-burn-to-arm-6.jpg,case2-burn-to-arm-6.jpg,g258,test
+Burns,burns (26).jpg,burns (26).jpg,g221,train
+Burns,mirrored_burns (53).jpg,burns (53).jpg,g243,train
+Burns,mirrored_burns (16).jpg,burns (16).jpg,g210,train
+Burns,burns (9).jpg,burns (9).jpg,g250,train
+Burns,burns (13).jpg,burns (13).jpg,g207,train
+Burns,mirrored_burns (11).jpg,burns (11).jpg,g205,train
+Burns,burns (27).jpg,burns (27).jpg,g222,val
+Burns,mirrored_burns (29).jpg,burns (29).jpg,g224,train
+Burns,burns (18).jpg,burns (18).jpg,g212,train
+Burns,burns (22).jpg,burns (22).jpg,g217,train
+Burns,burns (10).jpg,burns (10).jpg,g204,train
+Burns,mirrored_burns (13).jpg,burns (13).jpg,g207,train
+Burns,mirrored_case2-burn-to-arm-4.jpg,case2-burn-to-arm-4.jpg,g256,train
+Burns,mirrored_burns (30).jpg,burns (30).jpg,g226,train
+Burns,mirrored_burns (12).jpg,burns (12).jpg,g206,train
+Burns,case2-burns-to-arm-7.jpg,case2-burns-to-arm-7.jpg,g259,train
+Burns,mirrored_burns (34).jpg,burns (34).jpg,g230,val
+Burns,burns (28).jpg,burns (28).jpg,g223,train
+Burns,burns (4).jpg,burns (4).jpg,g236,test
+Burns,mirrored_case2-burn-to-arm-5.jpg,case2-burn-to-arm-5.jpg,g257,train
+Burns,burns (24).jpg,burns (24).jpg,g219,test
+Burns,mirrored_burns (38).jpg,burns (38).jpg,g234,train
+Burns,burns (55).jpg,burns (55).jpg,g245,train
+Burns,burns (1).jpg,burns (1).jpg,g203,train
+Burns,burns (14).jpg,burns (14).jpg,g208,train
+Burns,burns (41).jpg,burns (41).jpg,g238,test
+Burns,mirrored_burns (51).jpg,burns (51).jpg,g242,train
+Burns,case2-burn-to-arm-5.jpg,case2-burn-to-arm-5.jpg,g257,train
+Burns,mirrored_burns (22).jpg,burns (22).jpg,g217,train
+Burns,burns (2).jpg,burns (2).jpg,g214,train
+Burns,burns (15).jpg,burns (15).jpg,g209,train
+Burns,mirrored_burns (54).jpg,burns (54).jpg,g244,train
+Burns,mirrored_case1-burns-to-hand-and-arm.jpg,case1-burns-to-hand-and-arm.jpg,g252,train
+Burns,mirrored_case1-burns-to-hand-and-arm-1.jpg,case1-burns-to-hand-and-arm-1.jpg,g251,val
+Burns,case5-burn-to-foot.jpg,case5-burn-to-foot.jpg,g267,test
+Burns,mirrored_case3-burn-to-head-showing-healing-1.jpg,case3-burn-to-head-showing-healing-1.jpg,g261,train
+Burns,mirrored_case4-burn-to-leg-treated-with-gel-1.jpg,case4-burn-to-leg-treated-with-gel-1.jpg,g265,train
+Burns,mirrored_burns (1).jpg,burns (1).jpg,g203,train
+Burns,case2-burn-to-arm-3.jpg,case2-burn-to-arm-3.jpg,g255,train
+Burns,mirrored_burns (28).jpg,burns (28).jpg,g223,train
+Burns,case2-burn-to-arm-4.jpg,case2-burn-to-arm-4.jpg,g256,train
+Cut,cut (7).jpg,cut (7).jpg,g317,train
+Cut,mirrored_cut (20).jpg,cut (20).jpg,g282,val
+Cut,cut (50).jpg,cut (50).jpg,g315,train
+Cut,mirrored_cut (17).jpg,cut (17).jpg,g278,val
+Cut,mirrored_cut (27).jpg,cut (27).jpg,g289,train
+Cut,mirrored_cut (26).jpg,cut (26).jpg,g288,train
+Cut,mirrored_cut (38).jpg,cut (38).jpg,g301,train
+Cut,mirrored_cut (2).jpg,cut (2).jpg,g281,train
+Cut,cut (40).jpg,cut (40).jpg,g304,train
+Cut,cut (5).jpg,cut (5).jpg,g314,test
+Cut,cut (17).jpg,cut (17).jpg,g278,val
+Cut,cut (2).jpg,cut (2).jpg,g281,train
+Cut,cut (4).jpg,cut (4).jpg,g284,train
+Cut,cut (28).jpg,cut (28).jpg,g290,train
+Cut,mirrored_cut (33).jpg,cut (33).jpg,g296,train
+Cut,mirrored_cut (7).jpg,cut (7).jpg,g317,train
+Cut,cut (26).jpg,cut (26).jpg,g288,train
+Cut,mirrored_cut (42).jpg,cut (42).jpg,g306,train
+Cut,cut (30).jpg,cut (30).jpg,g293,train
+Cut,cut (12).jpg,cut (12).jpg,g273,test
+Cut,cut (35).jpg,cut (35).jpg,g298,val
+Cut,cut (25).jpg,cut (25).jpg,g287,train
+Cut,mirrored_cut (30).jpg,cut (30).jpg,g293,train
+Cut,mirrored_cut (36).jpg,cut (36).jpg,g299,val
+Cut,mirrored_cut (44).jpg,cut (44).jpg,g308,train
+Cut,mirrored_cut (4).jpg,cut (4).jpg,g284,train
+Cut,cut (41).jpg,cut (41).jpg,g277,train
+Cut,mirrored_cut (16).jpg,cut (16).jpg,g277,train
+Cut,cut (16).jpg,cut (16).jpg,g277,train
+Cut,cut (21).jpg,cut (21).jpg,g283,train
+Cut,mirrored_cut (46).jpg,cut (46).jpg,g310,val
+Cut,cut (15).jpg,cut (15).jpg,g276,test
+Cut,mirrored_cut (34).jpg,cut (34).jpg,g280,train
+Cut,cut (9).jpg,cut (9).jpg,g319,test
+Cut,cut (6).jpg,cut (6).jpg,g316,test
+Cut,cut (32).jpg,cut (32).jpg,g295,test
+Cut,cut (38).jpg,cut (38).jpg,g301,train
+Cut,mirrored_cut (43).jpg,cut (43).jpg,g307,val
+Cut,mirrored_cut (1).jpg,cut (1).jpg,g270,train
+Cut,mirrored_cut (21).jpg,cut (21).jpg,g283,train
+Cut,mirrored_cut (24).jpg,cut (24).jpg,g286,train
+Cut,mirrored_cut (31).jpg,cut (31).jpg,g294,train
+Cut,cut (36).jpg,cut (36).jpg,g299,val
+Cut,cut (13).jpg,cut (13).jpg,g274,train
+Cut,mirrored_cut (29).jpg,cut (29).jpg,g291,test
+Cut,cut (37).jpg,cut (37).jpg,g300,train
+Cut,mirrored_cut (13).jpg,cut (13).jpg,g274,train
+Cut,cut (11).jpg,cut (11).jpg,g272,train
+Cut,cut (10).jpg,cut (10).jpg,g271,train
+Cut,cut (18).jpg,cut (18).jpg,g279,train
+Cut,cut (20).jpg,cut (20).jpg,g282,val
+Cut,cut (22).jpg,cut (22).jpg,g284,train
+Cut,cut (27).jpg,cut (27).jpg,g289,train
+Cut,cut (49).jpg,cut (49).jpg,g313,train
+Cut,cut (23).jpg,cut (23).jpg,g285,val
+Cut,mirrored_cut (40).jpg,cut (40).jpg,g304,train
+Cut,mirrored_cut (5).jpg,cut (5).jpg,g314,test
+Cut,cut (14).jpg,cut (14).jpg,g275,train
+Cut,mirrored_cut (25).jpg,cut (25).jpg,g287,train
+Cut,mirrored_cut (6).jpg,cut (6).jpg,g316,test
+Cut,cut (46).jpg,cut (46).jpg,g310,val
+Cut,cut (48).jpg,cut (48).jpg,g312,train
+Cut,cut (39).jpg,cut (39).jpg,g302,train
+Cut,mirrored_cut (32).jpg,cut (32).jpg,g295,test
+Cut,cut (19).jpg,cut (19).jpg,g280,train
+Cut,cut (29).jpg,cut (29).jpg,g291,test
+Cut,mirrored_cut (19).jpg,cut (19).jpg,g280,train
+Cut,mirrored_cut (23).jpg,cut (23).jpg,g285,val
+Cut,cut (34).jpg,cut (34).jpg,g280,train
+Cut,mirrored_cut (39).jpg,cut (39).jpg,g302,train
+Cut,mirrored_cut (15).jpg,cut (15).jpg,g276,test
+Cut,mirrored_cut (18).jpg,cut (18).jpg,g279,train
+Cut,mirrored_cut (49).jpg,cut (49).jpg,g313,train
+Cut,mirrored_cut (14).jpg,cut (14).jpg,g275,train
+Cut,cut (33).jpg,cut (33).jpg,g296,train
+Cut,cut (42).jpg,cut (42).jpg,g306,train
+Cut,mirrored_cut (37).jpg,cut (37).jpg,g300,train
+Cut,cut (1).jpg,cut (1).jpg,g270,train
+Cut,mirrored_cut (47).jpg,cut (47).jpg,g311,train
+Cut,mirrored_cut (9).jpg,cut (9).jpg,g319,test
+Cut,mirrored_cut (8).jpg,cut (8).jpg,g318,test
+Cut,mirrored_cut (3).jpg,cut (3).jpg,g292,train
+Cut,mirrored_cut (35).jpg,cut (35).jpg,g298,val
+Cut,cut (3).jpg,cut (3).jpg,g292,train
+Cut,cut (8).jpg,cut (8).jpg,g318,test
+Cut,mirrored_cut (50).jpg,cut (50).jpg,g315,train
+Cut,mirrored_cut (12).jpg,cut (12).jpg,g273,test
+Cut,cut (31).jpg,cut (31).jpg,g294,train
+Cut,cut (24).jpg,cut (24).jpg,g286,train
+Cut,mirrored_cut (28).jpg,cut (28).jpg,g290,train
+Cut,cut (43).jpg,cut (43).jpg,g307,val
+Cut,mirrored_cut (45).jpg,cut (45).jpg,g309,train
+Cut,mirrored_cut (10).jpg,cut (10).jpg,g271,train
+Cut,cut (47).jpg,cut (47).jpg,g311,train
+Cut,mirrored_cut (11).jpg,cut (11).jpg,g272,train
+Cut,mirrored_cut (41).jpg,cut (41).jpg,g277,train
+Cut,cut (45).jpg,cut (45).jpg,g309,train
+Cut,mirrored_cut (22).jpg,cut (22).jpg,g284,train
+Cut,cut (44).jpg,cut (44).jpg,g308,train
+Cut,mirrored_cut (48).jpg,cut (48).jpg,g312,train
+Diabetic Wounds,mirrored_foot-ulcer-0030.jpg,foot-ulcer-0030.jpg,g534,train
+Diabetic Wounds,mirrored_129_2.jpg,129_2.jpg,g354,train
+Diabetic Wounds,mirrored_foot-ulcer-0023.jpg,foot-ulcer-0023.jpg,g527,test
+Diabetic Wounds,mirrored_146_1.jpg,146_1.jpg,g381,val
+Diabetic Wounds,51_0.jpg,51_0.jpg,g437,val
+Diabetic Wounds,136_0.jpg,136_0.jpg,g366,train
+Diabetic Wounds,139_0.jpg,139_0.jpg,g370,train
+Diabetic Wounds,mirrored_57_0.jpg,57_0.jpg,g447,train
+Diabetic Wounds,mirrored_41_0.jpg,41_0.jpg,g425,train
+Diabetic Wounds,mirrored_140_0.jpg,140_0.jpg,g373,train
+Diabetic Wounds,foot-ulcer-0021.jpg,foot-ulcer-0021.jpg,g525,train
+Diabetic Wounds,foot-ulcer-0022.jpg,foot-ulcer-0022.jpg,g526,val
+Diabetic Wounds,foot-ulcer-0025.jpg,foot-ulcer-0025.jpg,g529,train
+Diabetic Wounds,mirrored_7_0.jpg,7_0.jpg,g477,train
+Diabetic Wounds,35_0.jpg,35_0.jpg,g418,train
+Diabetic Wounds,130_0.jpg,130_0.jpg,g357,train
+Diabetic Wounds,foot-ulcer-2-3.jpg,foot-ulcer-2-3.jpg,g538,train
+Diabetic Wounds,124_0.jpg,124_0.jpg,g347,train
+Diabetic Wounds,82_0.jpg,82_0.jpg,g482,train
+Diabetic Wounds,104_0.jpg,104_0.jpg,g324,train
+Diabetic Wounds,116_0.jpg,116_0.jpg,g337,test
+Diabetic Wounds,mirrored_21_0.jpg,21_0.jpg,g400,test
+Diabetic Wounds,150_0.jpg,150_0.jpg,g388,train
+Diabetic Wounds,101_0.jpg,101_0.jpg,g321,train
+Diabetic Wounds,mirrored_foot-ulcer-0022.jpg,foot-ulcer-0022.jpg,g526,val
+Diabetic Wounds,mirrored_32_0.jpg,32_0.jpg,g414,train
+Diabetic Wounds,33_0.jpg,33_0.jpg,g416,train
+Diabetic Wounds,122_0.jpg,122_0.jpg,g344,train
+Diabetic Wounds,45_1.jpg,45_1.jpg,g430,train
+Diabetic Wounds,mirrored_52_0.jpg,52_0.jpg,g438,train
+Diabetic Wounds,22_0.jpg,22_0.jpg,g401,train
+Diabetic Wounds,111_0.jpg,111_0.jpg,g332,test
+Diabetic Wounds,81_0.jpg,81_0.jpg,g480,train
+Diabetic Wounds,mirrored_4_0.jpg,4_0.jpg,g435,train
+Diabetic Wounds,2_0.jpg,2_0.jpg,g411,train
+Diabetic Wounds,53_0.jpg,53_0.jpg,g439,train
+Diabetic Wounds,mirrored_foot-ulcer-3-2.jpg,foot-ulcer-3-2.jpg,g540,val
+Diabetic Wounds,20_0.jpg,20_0.jpg,g399,train
+Diabetic Wounds,9_0.jpg,9_0.jpg,g502,val
+Diabetic Wounds,mirrored_foot-ulcer-0007.jpg,foot-ulcer-0007.jpg,g511,test
+Diabetic Wounds,138_0.jpg,138_0.jpg,g368,test
+Diabetic Wounds,mirrored_11_0.jpg,11_0.jpg,g341,train
+Diabetic Wounds,mirrored_foot-ulcer1-3.jpg,foot-ulcer1-3.jpg,g547,train
+Diabetic Wounds,36_0.jpg,36_0.jpg,g419,train
+Diabetic Wounds,mirrored_13_0.jpg,13_0.jpg,g372,val
+Diabetic Wounds,7_0.jpg,7_0.jpg,g477,train
+Diabetic Wounds,87_0.jpg,87_0.jpg,g488,val
+Diabetic Wounds,58_0.jpg,58_0.jpg,g448,test
+Diabetic Wounds,mirrored_foot-ulcer1-5.jpg,foot-ulcer1-5.jpg,g549,train
+Diabetic Wounds,43_0.jpg,43_0.jpg,g427,val
+Diabetic Wounds,mirrored_foot-ulcer-0011.jpg,foot-ulcer-0011.jpg,g515,train
+Diabetic Wounds,mirrored_59_0.jpg,59_0.jpg,g449,val
+Diabetic Wounds,mirrored_84_0.jpg,84_0.jpg,g485,val
+Diabetic Wounds,mirrored_139_1.jpg,139_1.jpg,g371,train
+Diabetic Wounds,mirrored_40_0.jpg,40_0.jpg,g424,train
+Diabetic Wounds,mirrored_9_2.jpg,9_2.jpg,g504,val
+Diabetic Wounds,mirrored_16_0.jpg,16_0.jpg,g394,train
+Diabetic Wounds,mirrored_72_0.jpg,72_0.jpg,g468,test
+Diabetic Wounds,mirrored_131_1.jpg,131_1.jpg,g359,test
+Diabetic Wounds,mirrored_77_0.jpg,77_0.jpg,g473,train
+Diabetic Wounds,foot-ulcer1-2.jpg,foot-ulcer1-2.jpg,g546,test
+Diabetic Wounds,153_0.jpg,153_0.jpg,g391,train
+Diabetic Wounds,83_0.jpg,83_0.jpg,g484,train
+Diabetic Wounds,foot-ulcer-0029.jpg,foot-ulcer-0029.jpg,g533,train
+Diabetic Wounds,mirrored_25_0.jpg,25_0.jpg,g405,train
+Diabetic Wounds,mirrored_74_0.jpg,74_0.jpg,g470,train
+Diabetic Wounds,121_0.jpg,121_0.jpg,g343,train
+Diabetic Wounds,mirrored_91_0.jpg,91_0.jpg,g493,train
+Diabetic Wounds,25_1.jpg,25_1.jpg,g406,train
+Diabetic Wounds,149_0.jpg,149_0.jpg,g386,val
+Diabetic Wounds,146_0.jpg,146_0.jpg,g380,test
+Diabetic Wounds,120_0.jpg,120_0.jpg,g342,train
+Diabetic Wounds,mirrored_37_0.jpg,37_0.jpg,g420,train
+Diabetic Wounds,mirrored_146_0.jpg,146_0.jpg,g380,test
+Diabetic Wounds,102_0.jpg,102_0.jpg,g322,val
+Diabetic Wounds,5_0.jpg,5_0.jpg,g450,test
+Diabetic Wounds,93_0.jpg,93_0.jpg,g495,train
+Diabetic Wounds,foot-ulcer-0014.jpg,foot-ulcer-0014.jpg,g518,train
+Diabetic Wounds,mirrored_54_1.jpg,54_1.jpg,g441,train
+Diabetic Wounds,foot-ulcer-0009.jpg,foot-ulcer-0009.jpg,g513,train
+Diabetic Wounds,mirrored_64_1.jpg,64_1.jpg,g456,train
+Diabetic Wounds,mirrored_foot-ulcer-0020.jpg,foot-ulcer-0020.jpg,g524,train
+Diabetic Wounds,foot-ulcer-3-2.jpg,foot-ulcer-3-2.jpg,g540,val
+Diabetic Wounds,mirrored_130_0.jpg,130_0.jpg,g357,train
+Diabetic Wounds,mirrored_137_0.jpg,137_0.jpg,g367,test
+Diabetic Wounds,mirrored_82_0.jpg,82_0.jpg,g482,train
+Diabetic Wounds,79_0.jpg,79_0.jpg,g476,train
+Diabetic Wounds,mirrored_45_0.jpg,45_0.jpg,g429,train
+Diabetic Wounds,mirrored_25_1.jpg,25_1.jpg,g406,train
+Diabetic Wounds,mirrored_9_0.jpg,9_0.jpg,g502,val
+Diabetic Wounds,75_0.jpg,75_0.jpg,g471,train
+Diabetic Wounds,139_1.jpg,139_1.jpg,g371,train
+Diabetic Wounds,28_0.jpg,28_0.jpg,g409,val
+Diabetic Wounds,mirrored_146_2.jpg,146_2.jpg,g382,train
+Diabetic Wounds,mirrored_126_0.jpg,126_0.jpg,g349,train
+Diabetic Wounds,mirrored_42_0.jpg,42_0.jpg,g426,train
+Diabetic Wounds,mirrored_foot-ulcer1-2.jpg,foot-ulcer1-2.jpg,g546,test
+Diabetic Wounds,mirrored_121_0.jpg,121_0.jpg,g343,train
+Diabetic Wounds,12_0.jpg,12_0.jpg,g356,train
+Diabetic Wounds,mirrored_60_0.jpg,60_0.jpg,g451,train
+Diabetic Wounds,32_1.jpg,32_1.jpg,g415,train
+Diabetic Wounds,77_0.jpg,77_0.jpg,g473,train
+Diabetic Wounds,mirrored_foot-ulcer-2-4.jpg,foot-ulcer-2-4.jpg,g539,test
+Diabetic Wounds,mirrored_114_0.jpg,114_0.jpg,g335,test
+Diabetic Wounds,mirrored_foot-ulcer-0014.jpg,foot-ulcer-0014.jpg,g518,train
+Diabetic Wounds,107_0.jpg,107_0.jpg,g327,train
+Diabetic Wounds,mirrored_58_0.jpg,58_0.jpg,g448,test
+Diabetic Wounds,57_0.jpg,57_0.jpg,g447,train
+Diabetic Wounds,mirrored_foot-ulcer-0010.jpg,foot-ulcer-0010.jpg,g514,train
+Diabetic Wounds,129_2.jpg,129_2.jpg,g354,train
+Diabetic Wounds,mirrored_88_0.jpg,88_0.jpg,g489,train
+Diabetic Wounds,23_0.jpg,23_0.jpg,g402,train
+Diabetic Wounds,125_0.jpg,125_0.jpg,g348,train
+Diabetic Wounds,mirrored_foot-ulcer-0006.jpg,foot-ulcer-0006.jpg,g510,train
+Diabetic Wounds,mirrored_92_0.jpg,92_0.jpg,g494,val
+Diabetic Wounds,73_0.jpg,73_0.jpg,g469,test
+Diabetic Wounds,91_0.jpg,91_0.jpg,g493,train
+Diabetic Wounds,mirrored_145_1.jpg,145_1.jpg,g379,train
+Diabetic Wounds,mirrored_7_1.jpg,7_1.jpg,g478,test
+Diabetic Wounds,mirrored_129_0.jpg,129_0.jpg,g352,train
+Diabetic Wounds,foot-ulcer1-4.jpg,foot-ulcer1-4.jpg,g548,train
+Diabetic Wounds,mirrored_2_0.jpg,2_0.jpg,g411,train
+Diabetic Wounds,37_0.jpg,37_0.jpg,g420,train
+Diabetic Wounds,129_1.jpg,129_1.jpg,g353,val
+Diabetic Wounds,mirrored_foot-ulcer-0024.jpg,foot-ulcer-0024.jpg,g528,test
+Diabetic Wounds,mirrored_96_0.jpg,96_0.jpg,g498,train
+Diabetic Wounds,9_1.jpg,9_1.jpg,g503,val
+Diabetic Wounds,mirrored_132_0.jpg,132_0.jpg,g360,test
+Diabetic Wounds,mirrored_6_0.jpg,6_0.jpg,g464,val
+Diabetic Wounds,foot-ulcer-0003.jpg,foot-ulcer-0003.jpg,g507,train
+Diabetic Wounds,15_0.jpg,15_0.jpg,g393,train
+Diabetic Wounds,mirrored_64_2.jpg,64_2.jpg,g457,val
+Diabetic Wounds,mirrored_123_0.jpg,123_0.jpg,g346,train
+Diabetic Wounds,foot-ulcer-3-6.jpg,foot-ulcer-3-6.jpg,g544,train
+Diabetic Wounds,foot-ulcer-0002.jpg,foot-ulcer-0002.jpg,g506,val
+Diabetic Wounds,mirrored_138_1.jpg,138_1.jpg,g369,train
+Diabetic Wounds,40_0.jpg,40_0.jpg,g424,train
+Diabetic Wounds,100_0.jpg,100_0.jpg,g320,train
+Diabetic Wounds,mirrored_31_0.jpg,31_0.jpg,g413,train
+Diabetic Wounds,118_0.jpg,118_0.jpg,g339,train
+Diabetic Wounds,mirrored_142_0.jpg,142_0.jpg,g375,test
+Diabetic Wounds,mirrored_24_0.jpg,24_0.jpg,g404,train
+Diabetic Wounds,132_0.jpg,132_0.jpg,g360,test
+Diabetic Wounds,mirrored_54_0.jpg,54_0.jpg,g440,train
+Diabetic Wounds,14_0.jpg,14_0.jpg,g387,val
+Diabetic Wounds,mirrored_153_0.jpg,153_0.jpg,g391,train
+Diabetic Wounds,140_0.jpg,140_0.jpg,g373,train
+Diabetic Wounds,foot-ulcer-0026.jpg,foot-ulcer-0026.jpg,g530,test
+Diabetic Wounds,mirrored_53_0.jpg,53_0.jpg,g439,train
+Diabetic Wounds,70_0.jpg,70_0.jpg,g465,test
+Diabetic Wounds,mirrored_103_0.jpg,103_0.jpg,g323,train
+Diabetic Wounds,mirrored_foot-ulcer-0019.jpg,foot-ulcer-0019.jpg,g523,train
+Diabetic Wounds,mirrored_15_0.jpg,15_0.jpg,g393,train
+Diabetic Wounds,18_0.jpg,18_0.jpg,g396,val
+Diabetic Wounds,48_0.jpg,48_0.jpg,g433,train
+Diabetic Wounds,4_0.jpg,4_0.jpg,g435,train
+Diabetic Wounds,mirrored_foot-ulcer1-1.jpg,foot-ulcer1-1.jpg,g545,test
+Diabetic Wounds,mirrored_67_0.jpg,67_0.jpg,g461,train
+Diabetic Wounds,144_0.jpg,144_0.jpg,g377,train
+Diabetic Wounds,7_1.jpg,7_1.jpg,g478,test
+Diabetic Wounds,mirrored_foot-ulcer-0012.jpg,foot-ulcer-0012.jpg,g516,train
+Diabetic Wounds,78_1.jpg,78_1.jpg,g475,train
+Diabetic Wounds,42_0.jpg,42_0.jpg,g426,train
+Diabetic Wounds,mirrored_141_0.jpg,141_0.jpg,g374,val
+Diabetic Wounds,foot-ulcer1-3.jpg,foot-ulcer1-3.jpg,g547,train
+Diabetic Wounds,147_0.jpg,147_0.jpg,g383,test
+Diabetic Wounds,mirrored_23_0.jpg,23_0.jpg,g402,train
+Diabetic Wounds,foot-ulcer-0020.jpg,foot-ulcer-0020.jpg,g524,train
+Diabetic Wounds,6_0.jpg,6_0.jpg,g464,val
+Diabetic Wounds,89_0.jpg,89_0.jpg,g490,train
+Diabetic Wounds,mirrored_29_0.jpg,29_0.jpg,g410,train
+Diabetic Wounds,foot-ulcer-0018.jpg,foot-ulcer-0018.jpg,g522,train
+Diabetic Wounds,81_1.jpg,81_1.jpg,g481,train
+Diabetic Wounds,71_0.jpg,71_0.jpg,g467,train
+Diabetic Wounds,117_0.jpg,117_0.jpg,g338,val
+Diabetic Wounds,foot-ulcer-0007.jpg,foot-ulcer-0007.jpg,g511,test
+Diabetic Wounds,mirrored_51_0.jpg,51_0.jpg,g437,val
+Diabetic Wounds,115_0.jpg,115_0.jpg,g336,train
+Diabetic Wounds,126_0.jpg,126_0.jpg,g349,train
+Diabetic Wounds,foot-ulcer-2-1.jpg,foot-ulcer-2-1.jpg,g536,train
+Diabetic Wounds,mirrored_102_0.jpg,102_0.jpg,g322,val
+Diabetic Wounds,foot-ulcer-0013.jpg,foot-ulcer-0013.jpg,g517,train
+Diabetic Wounds,mirrored_149_0.jpg,149_0.jpg,g386,val
+Diabetic Wounds,26_0.jpg,26_0.jpg,g407,train
+Diabetic Wounds,mirrored_89_0.jpg,89_0.jpg,g490,train
+Diabetic Wounds,mirrored_48_0.jpg,48_0.jpg,g433,train
+Diabetic Wounds,mirrored_foot-ulcer-2-1.jpg,foot-ulcer-2-1.jpg,g536,train
+Diabetic Wounds,foot-ulcer-0027.jpg,foot-ulcer-0027.jpg,g531,train
+Diabetic Wounds,mirrored_foot-ulcer-2-2.jpg,foot-ulcer-2-2.jpg,g537,val
+Diabetic Wounds,mirrored_30_0.jpg,30_0.jpg,g412,train
+Diabetic Wounds,mirrored_56_2.jpg,56_2.jpg,g446,train
+Diabetic Wounds,mirrored_143_0.jpg,143_0.jpg,g376,train
+Diabetic Wounds,mirrored_foot-ulcer-0029.jpg,foot-ulcer-0029.jpg,g533,train
+Diabetic Wounds,foot-ulcer-0016.jpg,foot-ulcer-0016.jpg,g520,train
+Diabetic Wounds,96_0.jpg,96_0.jpg,g498,train
+Diabetic Wounds,16_0.jpg,16_0.jpg,g394,train
+Diabetic Wounds,mirrored_113_0.jpg,113_0.jpg,g334,test
+Diabetic Wounds,mirrored_33_0.jpg,33_0.jpg,g416,train
+Diabetic Wounds,110_0.jpg,110_0.jpg,g331,train
+Diabetic Wounds,foot-ulcer-2-2.jpg,foot-ulcer-2-2.jpg,g537,val
+Diabetic Wounds,mirrored_foot-ulcer-0018.jpg,foot-ulcer-0018.jpg,g522,train
+Diabetic Wounds,64_1.jpg,64_1.jpg,g456,train
+Diabetic Wounds,mirrored_78_1.jpg,78_1.jpg,g475,train
+Diabetic Wounds,mirrored_9_1.jpg,9_1.jpg,g503,val
+Diabetic Wounds,mirrored_foot-ulcer-0025.jpg,foot-ulcer-0025.jpg,g529,train
+Diabetic Wounds,135_0.jpg,135_0.jpg,g365,train
+Diabetic Wounds,30_0.jpg,30_0.jpg,g412,train
+Diabetic Wounds,mirrored_55_1.jpg,55_1.jpg,g443,train
+Diabetic Wounds,17_0.jpg,17_0.jpg,g395,test
+Diabetic Wounds,mirrored_152_0.jpg,152_0.jpg,g390,train
+Diabetic Wounds,mirrored_68_0.jpg,68_0.jpg,g462,train
+Diabetic Wounds,154_0.jpg,154_0.jpg,g392,train
+Diabetic Wounds,mirrored_99_0.jpg,99_0.jpg,g501,train
+Diabetic Wounds,63_0.jpg,63_0.jpg,g454,train
+Diabetic Wounds,mirrored_139_0.jpg,139_0.jpg,g370,train
+Diabetic Wounds,mirrored_122_0.jpg,122_0.jpg,g344,train
+Diabetic Wounds,mirrored_151_0.jpg,151_0.jpg,g389,train
+Diabetic Wounds,mirrored_foot-ulcer-0026.jpg,foot-ulcer-0026.jpg,g530,test
+Diabetic Wounds,mirrored_127_0.jpg,127_0.jpg,g350,test
+Diabetic Wounds,mirrored_1_0.jpg,1_0.jpg,g398,train
+Diabetic Wounds,mirrored_71_0.jpg,71_0.jpg,g467,train
+Diabetic Wounds,mirrored_124_0.jpg,124_0.jpg,g347,train
+Diabetic Wounds,mirrored_122_1.jpg,122_1.jpg,g345,val
+Diabetic Wounds,94_0.jpg,94_0.jpg,g496,val
+Diabetic Wounds,foot-ulcer-0011.jpg,foot-ulcer-0011.jpg,g515,train
+Diabetic Wounds,mirrored_23_1.jpg,23_1.jpg,g403,train
+Diabetic Wounds,mirrored_10_0.jpg,10_0.jpg,g330,test
+Diabetic Wounds,mirrored_100_0.jpg,100_0.jpg,g320,train
+Diabetic Wounds,21_0.jpg,21_0.jpg,g400,test
+Diabetic Wounds,138_1.jpg,138_1.jpg,g369,train
+Diabetic Wounds,9_2.jpg,9_2.jpg,g504,val
+Diabetic Wounds,127_0.jpg,127_0.jpg,g350,test
+Diabetic Wounds,145_1.jpg,145_1.jpg,g379,train
+Diabetic Wounds,mirrored_47_0.jpg,47_0.jpg,g432,train
+Diabetic Wounds,mirrored_128_0.jpg,128_0.jpg,g351,train
+Diabetic Wounds,mirrored_93_0.jpg,93_0.jpg,g495,train
+Diabetic Wounds,50_0.jpg,50_0.jpg,g436,train
+Diabetic Wounds,mirrored_foot-ulcer-0005.jpg,foot-ulcer-0005.jpg,g509,val
+Diabetic Wounds,mirrored_34_0.jpg,34_0.jpg,g417,train
+Diabetic Wounds,mirrored_80_0.jpg,80_0.jpg,g479,val
+Diabetic Wounds,mirrored_foot-ulcer-3-3.jpg,foot-ulcer-3-3.jpg,g541,val
+Diabetic Wounds,foot-ulcer-0006.jpg,foot-ulcer-0006.jpg,g510,train
+Diabetic Wounds,mirrored_134_0.jpg,134_0.jpg,g363,train
+Diabetic Wounds,27_0.jpg,27_0.jpg,g408,train
+Diabetic Wounds,64_0.jpg,64_0.jpg,g455,test
+Diabetic Wounds,mirrored_131_0.jpg,131_0.jpg,g358,train
+Diabetic Wounds,54_1.jpg,54_1.jpg,g441,train
+Diabetic Wounds,32_0.jpg,32_0.jpg,g414,train
+Diabetic Wounds,72_0.jpg,72_0.jpg,g468,test
+Diabetic Wounds,mirrored_foot-ulcer1-8.jpg,foot-ulcer1-8.jpg,g550,train
+Diabetic Wounds,mirrored_14_0.jpg,14_0.jpg,g387,val
+Diabetic Wounds,146_2.jpg,146_2.jpg,g382,train
+Diabetic Wounds,mirrored_22_0.jpg,22_0.jpg,g401,train
+Diabetic Wounds,3_0.jpg,3_0.jpg,g423,test
+Diabetic Wounds,143_0.jpg,143_0.jpg,g376,train
+Diabetic Wounds,74_0.jpg,74_0.jpg,g470,train
+Diabetic Wounds,137_0.jpg,137_0.jpg,g367,test
+Diabetic Wounds,108_0.jpg,108_0.jpg,g328,train
+Diabetic Wounds,foot-ulcer1-5.jpg,foot-ulcer1-5.jpg,g549,train
+Diabetic Wounds,mirrored_119_0.jpg,119_0.jpg,g340,test
+Diabetic Wounds,mirrored_111_0.jpg,111_0.jpg,g332,test
+Diabetic Wounds,mirrored_147_1.jpg,147_1.jpg,g384,train
+Diabetic Wounds,mirrored_foot-ulcer-3-5.jpg,foot-ulcer-3-5.jpg,g543,train
+Diabetic Wounds,mirrored_foot-ulcer-0016.jpg,foot-ulcer-0016.jpg,g520,train
+Diabetic Wounds,55_1.jpg,55_1.jpg,g443,train
+Diabetic Wounds,134_0.jpg,134_0.jpg,g363,train
+Diabetic Wounds,34_0.jpg,34_0.jpg,g417,train
+Diabetic Wounds,mirrored_129_1.jpg,129_1.jpg,g353,val
+Diabetic Wounds,105_0.jpg,105_0.jpg,g325,train
+Diabetic Wounds,mirrored_foot-ulcer1-4.jpg,foot-ulcer1-4.jpg,g548,train
+Diabetic Wounds,69_0.jpg,69_0.jpg,g463,train
+Diabetic Wounds,mirrored_17_0.jpg,17_0.jpg,g395,test
+Diabetic Wounds,61_0.jpg,61_0.jpg,g452,train
+Diabetic Wounds,99_0.jpg,99_0.jpg,g501,train
+Diabetic Wounds,mirrored_65_0.jpg,65_0.jpg,g458,test
+Diabetic Wounds,mirrored_8_0.jpg,8_0.jpg,g491,val
+Diabetic Wounds,mirrored_69_0.jpg,69_0.jpg,g463,train
+Diabetic Wounds,85_0.jpg,85_0.jpg,g486,train
+Diabetic Wounds,mirrored_120_0.jpg,120_0.jpg,g342,train
+Diabetic Wounds,mirrored_85_0.jpg,85_0.jpg,g486,train
+Diabetic Wounds,mirrored_64_0.jpg,64_0.jpg,g455,test
+Diabetic Wounds,mirrored_foot-ulcer-2-3.jpg,foot-ulcer-2-3.jpg,g538,train
+Diabetic Wounds,mirrored_106_0.jpg,106_0.jpg,g326,train
+Diabetic Wounds,mirrored_27_0.jpg,27_0.jpg,g408,train
+Diabetic Wounds,foot-ulcer1-8.jpg,foot-ulcer1-8.jpg,g550,train
+Diabetic Wounds,mirrored_62_0.jpg,62_0.jpg,g453,val
+Diabetic Wounds,134_1.jpg,134_1.jpg,g364,train
+Diabetic Wounds,56_1.jpg,56_1.jpg,g445,train
+Diabetic Wounds,84_0.jpg,84_0.jpg,g485,val
+Diabetic Wounds,64_2.jpg,64_2.jpg,g457,val
+Diabetic Wounds,mirrored_87_0.jpg,87_0.jpg,g488,val
+Diabetic Wounds,mirrored_43_0.jpg,43_0.jpg,g427,val
+Diabetic Wounds,mirrored_115_0.jpg,115_0.jpg,g336,train
+Diabetic Wounds,mirrored_95_0.jpg,95_0.jpg,g497,train
+Diabetic Wounds,65_0.jpg,65_0.jpg,g458,test
+Diabetic Wounds,mirrored_12_0.jpg,12_0.jpg,g356,train
+Diabetic Wounds,29_0.jpg,29_0.jpg,g410,train
+Diabetic Wounds,foot-ulcer-3-4.jpg,foot-ulcer-3-4.jpg,g542,train
+Diabetic Wounds,mirrored_49_0.jpg,49_0.jpg,g434,train
+Diabetic Wounds,mirrored_104_0.jpg,104_0.jpg,g324,train
+Diabetic Wounds,foot-ulcer-0001.jpg,foot-ulcer-0001.jpg,g505,train
+Diabetic Wounds,foot-ulcer-3-3.jpg,foot-ulcer-3-3.jpg,g541,val
+Diabetic Wounds,141_0.jpg,141_0.jpg,g374,val
+Diabetic Wounds,mirrored_118_0.jpg,118_0.jpg,g339,train
+Diabetic Wounds,mirrored_61_0.jpg,61_0.jpg,g452,train
+Diabetic Wounds,106_0.jpg,106_0.jpg,g326,train
+Diabetic Wounds,92_0.jpg,92_0.jpg,g494,val
+Diabetic Wounds,mirrored_125_0.jpg,125_0.jpg,g348,train
+Diabetic Wounds,mirrored_55_0.jpg,55_0.jpg,g442,test
+Diabetic Wounds,foot-ulcer-0005.jpg,foot-ulcer-0005.jpg,g509,val
+Diabetic Wounds,mirrored_70_1.jpg,70_1.jpg,g466,train
+Diabetic Wounds,mirrored_132_1.jpg,132_1.jpg,g361,train
+Diabetic Wounds,95_0.jpg,95_0.jpg,g497,train
+Diabetic Wounds,11_0.jpg,11_0.jpg,g341,train
+Diabetic Wounds,mirrored_145_0.jpg,145_0.jpg,g378,train
+Diabetic Wounds,146_1.jpg,146_1.jpg,g381,val
+Diabetic Wounds,mirrored_18_0.jpg,18_0.jpg,g396,val
+Diabetic Wounds,78_0.jpg,78_0.jpg,g474,train
+Diabetic Wounds,13_0.jpg,13_0.jpg,g372,val
+Diabetic Wounds,56_0.jpg,56_0.jpg,g444,train
+Diabetic Wounds,mirrored_76_0.jpg,76_0.jpg,g472,test
+Diabetic Wounds,131_0.jpg,131_0.jpg,g358,train
+Diabetic Wounds,38_0.jpg,38_0.jpg,g421,val
+Diabetic Wounds,foot-ulcer-0019.jpg,foot-ulcer-0019.jpg,g523,train
+Diabetic Wounds,foot-ulcer-0008.jpg,foot-ulcer-0008.jpg,g512,train
+Diabetic Wounds,mirrored_foot-ulcer-0002.jpg,foot-ulcer-0002.jpg,g506,val
+Diabetic Wounds,mirrored_36_0.jpg,36_0.jpg,g419,train
+Diabetic Wounds,mirrored_73_0.jpg,73_0.jpg,g469,test
+Diabetic Wounds,mirrored_148_0.jpg,148_0.jpg,g385,train
+Diabetic Wounds,142_0.jpg,142_0.jpg,g375,test
+Diabetic Wounds,80_0.jpg,80_0.jpg,g479,val
+Diabetic Wounds,23_1.jpg,23_1.jpg,g403,train
+Diabetic Wounds,mirrored_45_1.jpg,45_1.jpg,g430,train
+Diabetic Wounds,mirrored_3_0.jpg,3_0.jpg,g423,test
+Diabetic Wounds,mirrored_20_0.jpg,20_0.jpg,g399,train
+Diabetic Wounds,25_0.jpg,25_0.jpg,g405,train
+Diabetic Wounds,foot-ulcer-0004.jpg,foot-ulcer-0004.jpg,g508,test
+Diabetic Wounds,60_0.jpg,60_0.jpg,g451,train
+Diabetic Wounds,mirrored_foot-ulcer-0013.jpg,foot-ulcer-0013.jpg,g517,train
+Diabetic Wounds,46_0.jpg,46_0.jpg,g431,train
+Diabetic Wounds,mirrored_94_0.jpg,94_0.jpg,g496,val
+Diabetic Wounds,145_0.jpg,145_0.jpg,g378,train
+Diabetic Wounds,mirrored_110_0.jpg,110_0.jpg,g331,train
+Diabetic Wounds,147_1.jpg,147_1.jpg,g384,train
+Diabetic Wounds,mirrored_foot-ulcer-3-4.jpg,foot-ulcer-3-4.jpg,g542,train
+Diabetic Wounds,mirrored_foot-ulcer-0021.jpg,foot-ulcer-0021.jpg,g525,train
+Diabetic Wounds,mirrored_79_0.jpg,79_0.jpg,g476,train
+Diabetic Wounds,mirrored_foot-ulcer-0004.jpg,foot-ulcer-0004.jpg,g508,test
+Diabetic Wounds,39_0.jpg,39_0.jpg,g422,train
+Diabetic Wounds,56_2.jpg,56_2.jpg,g446,train
+Diabetic Wounds,114_0.jpg,114_0.jpg,g335,test
+Diabetic Wounds,119_0.jpg,119_0.jpg,g340,test
+Diabetic Wounds,mirrored_39_0.jpg,39_0.jpg,g422,train
+Diabetic Wounds,129_3.jpg,129_3.jpg,g355,train
+Diabetic Wounds,mirrored_38_0.jpg,38_0.jpg,g421,val
+Diabetic Wounds,49_0.jpg,49_0.jpg,g434,train
+Diabetic Wounds,97_0.jpg,97_0.jpg,g499,train
+Diabetic Wounds,123_0.jpg,123_0.jpg,g346,train
+Diabetic Wounds,mirrored_foot-ulcer-0028.jpg,foot-ulcer-0028.jpg,g532,train
+Diabetic Wounds,109_0.jpg,109_0.jpg,g329,train
+Diabetic Wounds,mirrored_109_0.jpg,109_0.jpg,g329,train
+Diabetic Wounds,mirrored_foot-ulcer-0027.jpg,foot-ulcer-0027.jpg,g531,train
+Diabetic Wounds,59_0.jpg,59_0.jpg,g449,val
+Diabetic Wounds,mirrored_foot-ulcer-0009.jpg,foot-ulcer-0009.jpg,g513,train
+Diabetic Wounds,68_0.jpg,68_0.jpg,g462,train
+Diabetic Wounds,mirrored_66_0.jpg,66_0.jpg,g460,train
+Diabetic Wounds,mirrored_83_0.jpg,83_0.jpg,g484,train
+Diabetic Wounds,mirrored_foot-ulcer-0003.jpg,foot-ulcer-0003.jpg,g507,train
+Diabetic Wounds,mirrored_101_0.jpg,101_0.jpg,g321,train
+Diabetic Wounds,44_0.jpg,44_0.jpg,g428,train
+Diabetic Wounds,86_0.jpg,86_0.jpg,g487,train
+Diabetic Wounds,mirrored_foot-ulcer-0001.jpg,foot-ulcer-0001.jpg,g505,train
+Diabetic Wounds,62_0.jpg,62_0.jpg,g453,val
+Diabetic Wounds,122_1.jpg,122_1.jpg,g345,val
+Diabetic Wounds,31_0.jpg,31_0.jpg,g413,train
+Diabetic Wounds,mirrored_105_0.jpg,105_0.jpg,g325,train
+Diabetic Wounds,151_0.jpg,151_0.jpg,g389,train
+Diabetic Wounds,foot-ulcer-2-4.jpg,foot-ulcer-2-4.jpg,g539,test
+Diabetic Wounds,mirrored_35_0.jpg,35_0.jpg,g418,train
+Diabetic Wounds,133_0.jpg,133_0.jpg,g362,train
+Diabetic Wounds,mirrored_98_0.jpg,98_0.jpg,g500,val
+Diabetic Wounds,mirrored_44_0.jpg,44_0.jpg,g428,train
+Diabetic Wounds,mirrored_144_0.jpg,144_0.jpg,g377,train
+Diabetic Wounds,mirrored_154_0.jpg,154_0.jpg,g392,train
+Diabetic Wounds,foot-ulcer-0017.jpg,foot-ulcer-0017.jpg,g521,train
+Diabetic Wounds,112_0.jpg,112_0.jpg,g333,train
+Diabetic Wounds,mirrored_133_0.jpg,133_0.jpg,g362,train
+Diabetic Wounds,mirrored_26_0.jpg,26_0.jpg,g407,train
+Diabetic Wounds,148_0.jpg,148_0.jpg,g385,train
+Diabetic Wounds,mirrored_108_0.jpg,108_0.jpg,g328,train
+Diabetic Wounds,24_0.jpg,24_0.jpg,g404,train
+Diabetic Wounds,mirrored_65_1.jpg,65_1.jpg,g459,train
+Diabetic Wounds,foot-ulcer-0023.jpg,foot-ulcer-0023.jpg,g527,test
+Diabetic Wounds,mirrored_50_0.jpg,50_0.jpg,g436,train
+Diabetic Wounds,mirrored_46_0.jpg,46_0.jpg,g431,train
+Diabetic Wounds,90_0.jpg,90_0.jpg,g492,test
+Diabetic Wounds,mirrored_97_0.jpg,97_0.jpg,g499,train
+Diabetic Wounds,113_0.jpg,113_0.jpg,g334,test
+Diabetic Wounds,mirrored_foot-ulcer-3-6.jpg,foot-ulcer-3-6.jpg,g544,train
+Diabetic Wounds,foot-ulcer-3-5.jpg,foot-ulcer-3-5.jpg,g543,train
+Diabetic Wounds,mirrored_foot-ulcer-0032.jpg,foot-ulcer-0032.jpg,g535,train
+Diabetic Wounds,mirrored_90_0.jpg,90_0.jpg,g492,test
+Diabetic Wounds,mirrored_117_0.jpg,117_0.jpg,g338,val
+Diabetic Wounds,47_0.jpg,47_0.jpg,g432,train
+Diabetic Wounds,mirrored_19_0.jpg,19_0.jpg,g397,train
+Diabetic Wounds,mirrored_138_0.jpg,138_0.jpg,g368,test
+Diabetic Wounds,mirrored_70_0.jpg,70_0.jpg,g465,test
+Diabetic Wounds,mirrored_75_0.jpg,75_0.jpg,g471,train
+Diabetic Wounds,mirrored_134_1.jpg,134_1.jpg,g364,train
+Diabetic Wounds,foot-ulcer-0030.jpg,foot-ulcer-0030.jpg,g534,train
+Diabetic Wounds,mirrored_foot-ulcer-0008.jpg,foot-ulcer-0008.jpg,g512,train
+Diabetic Wounds,mirrored_78_0.jpg,78_0.jpg,g474,train
+Diabetic Wounds,76_0.jpg,76_0.jpg,g472,test
+Diabetic Wounds,98_0.jpg,98_0.jpg,g500,val
+Diabetic Wounds,103_0.jpg,103_0.jpg,g323,train
+Diabetic Wounds,mirrored_112_0.jpg,112_0.jpg,g333,train
+Diabetic Wounds,foot-ulcer-0010.jpg,foot-ulcer-0010.jpg,g514,train
+Diabetic Wounds,mirrored_147_0.jpg,147_0.jpg,g383,test
+Diabetic Wounds,mirrored_81_0.jpg,81_0.jpg,g480,train
+Diabetic Wounds,10_0.jpg,10_0.jpg,g330,test
+Diabetic Wounds,mirrored_56_1.jpg,56_1.jpg,g445,train
+Diabetic Wounds,mirrored_150_0.jpg,150_0.jpg,g388,train
+Diabetic Wounds,mirrored_82_1.jpg,82_1.jpg,g483,train
+Diabetic Wounds,foot-ulcer-0015.jpg,foot-ulcer-0015.jpg,g519,train
+Diabetic Wounds,foot-ulcer-0032.jpg,foot-ulcer-0032.jpg,g535,train
+Diabetic Wounds,41_0.jpg,41_0.jpg,g425,train
+Diabetic Wounds,128_0.jpg,128_0.jpg,g351,train
+Diabetic Wounds,mirrored_foot-ulcer-0017.jpg,foot-ulcer-0017.jpg,g521,train
+Diabetic Wounds,mirrored_107_0.jpg,107_0.jpg,g327,train
+Diabetic Wounds,mirrored_136_0.jpg,136_0.jpg,g366,train
+Diabetic Wounds,88_0.jpg,88_0.jpg,g489,train
+Diabetic Wounds,foot-ulcer-0024.jpg,foot-ulcer-0024.jpg,g528,test
+Diabetic Wounds,foot-ulcer-0028.jpg,foot-ulcer-0028.jpg,g532,train
+Diabetic Wounds,129_0.jpg,129_0.jpg,g352,train
+Diabetic Wounds,45_0.jpg,45_0.jpg,g429,train
+Diabetic Wounds,mirrored_5_0.jpg,5_0.jpg,g450,test
+Diabetic Wounds,1_0.jpg,1_0.jpg,g398,train
+Diabetic Wounds,mirrored_56_0.jpg,56_0.jpg,g444,train
+Diabetic Wounds,foot-ulcer-0012.jpg,foot-ulcer-0012.jpg,g516,train
+Diabetic Wounds,52_0.jpg,52_0.jpg,g438,train
+Diabetic Wounds,19_0.jpg,19_0.jpg,g397,train
+Diabetic Wounds,152_0.jpg,152_0.jpg,g390,train
+Diabetic Wounds,132_1.jpg,132_1.jpg,g361,train
+Diabetic Wounds,mirrored_135_0.jpg,135_0.jpg,g365,train
+Diabetic Wounds,82_1.jpg,82_1.jpg,g483,train
+Diabetic Wounds,8_0.jpg,8_0.jpg,g491,val
+Diabetic Wounds,65_1.jpg,65_1.jpg,g459,train
+Diabetic Wounds,54_0.jpg,54_0.jpg,g440,train
+Diabetic Wounds,70_1.jpg,70_1.jpg,g466,train
+Diabetic Wounds,mirrored_63_0.jpg,63_0.jpg,g454,train
+Diabetic Wounds,131_1.jpg,131_1.jpg,g359,test
+Diabetic Wounds,foot-ulcer1-1.jpg,foot-ulcer1-1.jpg,g545,test
+Diabetic Wounds,66_0.jpg,66_0.jpg,g460,train
+Diabetic Wounds,55_0.jpg,55_0.jpg,g442,test
+Diabetic Wounds,mirrored_28_0.jpg,28_0.jpg,g409,val
+Diabetic Wounds,mirrored_116_0.jpg,116_0.jpg,g337,test
+Diabetic Wounds,mirrored_129_3.jpg,129_3.jpg,g355,train
+Diabetic Wounds,mirrored_86_0.jpg,86_0.jpg,g487,train
+Diabetic Wounds,mirrored_81_1.jpg,81_1.jpg,g481,train
+Diabetic Wounds,67_0.jpg,67_0.jpg,g461,train
+Diabetic Wounds,mirrored_32_1.jpg,32_1.jpg,g415,train
+Diabetic Wounds,mirrored_foot-ulcer-0015.jpg,foot-ulcer-0015.jpg,g519,train
+Laseration,laseration (3).jpg,laseration (3).jpg,g573,train
+Laseration,laseration (30).jpg,laseration (30).jpg,g574,train
+Laseration,mirrored_laseration (6).jpg,laseration (6).jpg,g606,train
+Laseration,laseration (6).jpg,laseration (6).jpg,g606,train
+Laseration,mirrored_laseration (27).jpg,laseration (27).jpg,g570,test
+Laseration,laseration (52).jpg,laseration (52).jpg,g598,test
+Laseration,mirrored_laseration (38).jpg,laseration (38).jpg,g582,train
+Laseration,laseration (19).jpg,laseration (19).jpg,g561,train
+Laseration,mirrored_laseration (14).jpg,laseration (14).jpg,g556,train
+Laseration,laseration (45).jpg,laseration (45).jpg,g590,test
+Laseration,mirrored_laseration (8).jpg,laseration (8).jpg,g610,train
+Laseration,laseration (20).jpg,laseration (20).jpg,g563,train
+Laseration,laseration (51).jpg,laseration (51).jpg,g597,train
+Laseration,mirrored_laseration (39).jpg,laseration (39).jpg,g583,train
+Laseration,laseration (2).jpg,laseration (2).jpg,g562,test
+Laseration,mirrored_laseration (35).jpg,laseration (35).jpg,g579,train
+Laseration,laseration (22).jpg,laseration (22).jpg,g565,train
+Laseration,mirrored_laseration (48).jpg,laseration (48).jpg,g593,test
+Laseration,laseration (12).jpg,laseration (12).jpg,g554,train
+Laseration,laseration (21).jpg,laseration (21).jpg,g564,val
+Laseration,mirrored_laseration (26).jpg,laseration (26).jpg,g569,val
+Laseration,mirrored_laseration (4).jpg,laseration (4).jpg,g584,train
+Laseration,mirrored_laseration (31).jpg,laseration (31).jpg,g575,test
+Laseration,mirrored_laseration (43).jpg,laseration (43).jpg,g588,val
+Laseration,laseration (59).jpg,laseration (59).jpg,g605,train
+Laseration,laseration (16).jpg,laseration (16).jpg,g558,train
+Laseration,laseration (60).jpg,laseration (60).jpg,g607,train
+Laseration,mirrored_laseration (3).jpg,laseration (3).jpg,g573,train
+Laseration,laseration (10).jpg,laseration (10).jpg,g552,train
+Laseration,mirrored_laseration (42).jpg,laseration (42).jpg,g587,test
+Laseration,laseration (34).jpg,laseration (34).jpg,g578,val
+Laseration,mirrored_laseration (7).jpg,laseration (7).jpg,g609,train
+Laseration,laseration (28).jpg,laseration (28).jpg,g571,val
+Laseration,mirrored_laseration (2).jpg,laseration (2).jpg,g562,test
+Laseration,mirrored_laseration (59).jpg,laseration (59).jpg,g605,train
+Laseration,mirrored_laseration (34).jpg,laseration (34).jpg,g578,val
+Laseration,mirrored_laseration (15).jpg,laseration (15).jpg,g557,train
+Laseration,laseration (32).jpg,laseration (32).jpg,g576,test
+Laseration,mirrored_laseration (44).jpg,laseration (44).jpg,g589,val
+Laseration,laseration (24).jpg,laseration (24).jpg,g567,train
+Laseration,mirrored_laseration (19).jpg,laseration (19).jpg,g561,train
+Laseration,laseration (13).jpg,laseration (13).jpg,g555,train
+Laseration,laseration (50).jpg,laseration (50).jpg,g596,train
+Laseration,laseration (8).jpg,laseration (8).jpg,g610,train
+Laseration,laseration (33).jpg,laseration (33).jpg,g577,train
+Laseration,mirrored_laseration (32).jpg,laseration (32).jpg,g576,test
+Laseration,mirrored_laseration (56).jpg,laseration (56).jpg,g602,train
+Laseration,mirrored_laseration (45).jpg,laseration (45).jpg,g590,test
+Laseration,laseration (4).jpg,laseration (4).jpg,g584,train
+Laseration,laseration (56).jpg,laseration (56).jpg,g602,train
+Laseration,laseration (35).jpg,laseration (35).jpg,g579,train
+Laseration,laseration (15).jpg,laseration (15).jpg,g557,train
+Laseration,laseration (29).jpg,laseration (29).jpg,g572,train
+Laseration,mirrored_laseration (58).jpg,laseration (58).jpg,g604,val
+Laseration,laseration (39).jpg,laseration (39).jpg,g583,train
+Laseration,mirrored_laseration (41).jpg,laseration (41).jpg,g586,test
+Laseration,laseration (11).jpg,laseration (11).jpg,g553,train
+Laseration,mirrored_laseration (53).jpg,laseration (53).jpg,g599,train
+Laseration,laseration (18).jpg,laseration (18).jpg,g560,train
+Laseration,mirrored_laseration (20).jpg,laseration (20).jpg,g563,train
+Laseration,mirrored_laseration (28).jpg,laseration (28).jpg,g571,val
+Laseration,laseration (55).jpg,laseration (55).jpg,g601,train
+Laseration,mirrored_laseration (25).jpg,laseration (25).jpg,g568,train
+Laseration,mirrored_laseration (24).jpg,laseration (24).jpg,g567,train
+Laseration,mirrored_laseration (33).jpg,laseration (33).jpg,g577,train
+Laseration,mirrored_laseration (51).jpg,laseration (51).jpg,g597,train
+Laseration,laseration (46).jpg,laseration (46).jpg,g591,train
+Laseration,laseration (14).jpg,laseration (14).jpg,g556,train
+Laseration,laseration (57).jpg,laseration (57).jpg,g603,train
+Laseration,laseration (36).jpg,laseration (36).jpg,g580,train
+Laseration,mirrored_laseration (47).jpg,laseration (47).jpg,g592,val
+Laseration,laseration (37).jpg,laseration (37).jpg,g581,train
+Laseration,mirrored_laseration (46).jpg,laseration (46).jpg,g591,train
+Laseration,laseration (47).jpg,laseration (47).jpg,g592,val
+Laseration,mirrored_laseration (5).jpg,laseration (5).jpg,g595,train
+Laseration,laseration (53).jpg,laseration (53).jpg,g599,train
+Laseration,mirrored_laseration (17).jpg,laseration (17).jpg,g559,train
+Laseration,mirrored_laseration (49).jpg,laseration (49).jpg,g594,test
+Laseration,laseration (48).jpg,laseration (48).jpg,g593,test
+Laseration,laseration (5).jpg,laseration (5).jpg,g595,train
+Laseration,mirrored_laseration (52).jpg,laseration (52).jpg,g598,test
+Laseration,mirrored_laseration (16).jpg,laseration (16).jpg,g558,train
+Laseration,laseration (61).jpg,laseration (61).jpg,g608,train
+Laseration,mirrored_laseration (60).jpg,laseration (60).jpg,g607,train
+Laseration,mirrored_laseration (10).jpg,laseration (10).jpg,g552,train
+Laseration,mirrored_laseration (30).jpg,laseration (30).jpg,g574,train
+Laseration,mirrored_laseration (21).jpg,laseration (21).jpg,g564,val
+Laseration,mirrored_laseration (22).jpg,laseration (22).jpg,g565,train
+Laseration,laseration (44).jpg,laseration (44).jpg,g589,val
+Laseration,laseration (42).jpg,laseration (42).jpg,g587,test
+Laseration,laseration (1).jpg,laseration (1).jpg,g551,val
+Laseration,mirrored_laseration (55).jpg,laseration (55).jpg,g601,train
+Laseration,mirrored_laseration (12).jpg,laseration (12).jpg,g554,train
+Laseration,laseration (49).jpg,laseration (49).jpg,g594,test
+Laseration,mirrored_laseration (54).jpg,laseration (54).jpg,g600,train
+Laseration,laseration (41).jpg,laseration (41).jpg,g586,test
+Laseration,laseration (17).jpg,laseration (17).jpg,g559,train
+Laseration,laseration (25).jpg,laseration (25).jpg,g568,train
+Laseration,mirrored_laseration (40).jpg,laseration (40).jpg,g585,train
+Laseration,mirrored_laseration (57).jpg,laseration (57).jpg,g603,train
+Laseration,mirrored_laseration (23).jpg,laseration (23).jpg,g566,train
+Laseration,laseration (31).jpg,laseration (31).jpg,g575,test
+Laseration,laseration (54).jpg,laseration (54).jpg,g600,train
+Laseration,laseration (26).jpg,laseration (26).jpg,g569,val
+Laseration,mirrored_laseration (18).jpg,laseration (18).jpg,g560,train
+Laseration,laseration (7).jpg,laseration (7).jpg,g609,train
+Laseration,laseration (38).jpg,laseration (38).jpg,g582,train
+Laseration,laseration (9).jpg,laseration (9).jpg,g611,train
+Laseration,mirrored_laseration (1).jpg,laseration (1).jpg,g551,val
+Laseration,mirrored_laseration (61).jpg,laseration (61).jpg,g608,train
+Laseration,laseration (58).jpg,laseration (58).jpg,g604,val
+Laseration,laseration (40).jpg,laseration (40).jpg,g585,train
+Laseration,mirrored_laseration (36).jpg,laseration (36).jpg,g580,train
+Laseration,mirrored_laseration (13).jpg,laseration (13).jpg,g555,train
+Laseration,laseration (43).jpg,laseration (43).jpg,g588,val
+Laseration,mirrored_laseration (37).jpg,laseration (37).jpg,g581,train
+Laseration,mirrored_laseration (11).jpg,laseration (11).jpg,g553,train
+Laseration,laseration (27).jpg,laseration (27).jpg,g570,test
+Laseration,mirrored_laseration (50).jpg,laseration (50).jpg,g596,train
+Laseration,mirrored_laseration (29).jpg,laseration (29).jpg,g572,train
+Laseration,laseration (23).jpg,laseration (23).jpg,g566,train
+Laseration,mirrored_laseration (9).jpg,laseration (9).jpg,g611,train
+Normal,mirrored_22.jpg,22.jpg,g627,test
+Normal,15.jpg,15.jpg,g619,train
+Normal,55.jpg,55.jpg,g663,train
+Normal,mirrored_87.jpg,87.jpg,g698,train
+Normal,mirrored_79.jpg,79.jpg,g689,train
+Normal,mirrored_77.jpg,77.jpg,g687,train
+Normal,69.jpg,69.jpg,g678,test
+Normal,86.jpg,86.jpg,g697,test
+Normal,mirrored_73.jpg,73.jpg,g683,test
+Normal,mirrored_30.jpg,30.jpg,g636,train
+Normal,mirrored_62.jpg,62.jpg,g671,test
+Normal,mirrored_34.jpg,34.jpg,g640,train
+Normal,60.jpg,60.jpg,g669,val
+Normal,26.jpg,26.jpg,g631,train
+Normal,36.jpg,36.jpg,g642,train
+Normal,mirrored_41.jpg,41.jpg,g648,train
+Normal,mirrored_31.jpg,31.jpg,g637,train
+Normal,1.jpg,1.jpg,g612,train
+Normal,mirrored_32.jpg,32.jpg,g638,train
+Normal,mirrored_81.jpg,81.jpg,g692,train
+Normal,mirrored_85.jpg,85.jpg,g696,train
+Normal,mirrored_7.jpg,7.jpg,g679,test
+Normal,58.jpg,58.jpg,g666,val
+Normal,88.jpg,88.jpg,g699,train
+Normal,mirrored_93.jpg,93.jpg,g705,val
+Normal,mirrored_59.jpg,59.jpg,g667,train
+Normal,8.jpg,8.jpg,g690,val
+Normal,mirrored_94.jpg,94.jpg,g706,test
+Normal,mirrored_88.jpg,88.jpg,g699,train
+Normal,mirrored_38.jpg,38.jpg,g644,train
+Normal,mirrored_21.jpg,21.jpg,g626,train
+Normal,mirrored_15.jpg,15.jpg,g619,train
+Normal,53.jpg,53.jpg,g661,train
+Normal,mirrored_19.jpg,19.jpg,g623,train
+Normal,mirrored_43.jpg,43.jpg,g650,train
+Normal,85.jpg,85.jpg,g696,train
+Normal,81.jpg,81.jpg,g692,train
+Normal,59.jpg,59.jpg,g667,train
+Normal,mirrored_52.jpg,52.jpg,g660,train
+Normal,9.jpg,9.jpg,g701,test
+Normal,5.jpg,5.jpg,g657,train
+Normal,44.jpg,44.jpg,g651,train
+Normal,37.jpg,37.jpg,g643,test
+Normal,65.jpg,65.jpg,g674,val
+Normal,mirrored_35.jpg,35.jpg,g641,train
+Normal,mirrored_64.jpg,64.jpg,g673,train
+Normal,mirrored_18.jpg,18.jpg,g622,train
+Normal,94.jpg,94.jpg,g706,test
+Normal,57.jpg,57.jpg,g665,train
+Normal,mirrored_17.jpg,17.jpg,g621,train
+Normal,32.jpg,32.jpg,g638,train
+Normal,74.jpg,74.jpg,g684,train
+Normal,mirrored_95.jpg,95.jpg,g707,train
+Normal,83.jpg,83.jpg,g694,val
+Normal,47.jpg,47.jpg,g654,train
+Normal,mirrored_36.jpg,36.jpg,g642,train
+Normal,mirrored_40.jpg,40.jpg,g647,val
+Normal,mirrored_42.jpg,42.jpg,g649,train
+Normal,mirrored_58.jpg,58.jpg,g666,val
+Normal,mirrored_82.jpg,82.jpg,g693,train
+Normal,mirrored_46.jpg,46.jpg,g653,train
+Normal,mirrored_80.jpg,80.jpg,g691,train
+Normal,14.jpg,14.jpg,g618,test
+Normal,mirrored_29.jpg,29.jpg,g634,test
+Normal,66.jpg,66.jpg,g675,train
+Normal,mirrored_70.jpg,70.jpg,g680,train
+Normal,12.jpg,12.jpg,g616,train
+Normal,mirrored_55.jpg,55.jpg,g663,train
+Normal,24.jpg,24.jpg,g629,test
+Normal,mirrored_28.jpg,28.jpg,g633,train
+Normal,56.jpg,56.jpg,g664,train
+Normal,43.jpg,43.jpg,g650,train
+Normal,mirrored_12.jpg,12.jpg,g616,train
+Normal,mirrored_39.jpg,39.jpg,g645,val
+Normal,mirrored_63.jpg,63.jpg,g672,val
+Normal,46.jpg,46.jpg,g653,train
+Normal,mirrored_69.jpg,69.jpg,g678,test
+Normal,11.jpg,11.jpg,g615,train
+Normal,mirrored_91.jpg,91.jpg,g703,train
+Normal,35.jpg,35.jpg,g641,train
+Normal,20.jpg,20.jpg,g625,train
+Normal,mirrored_60.jpg,60.jpg,g669,val
+Normal,82.jpg,82.jpg,g693,train
+Normal,mirrored_45.jpg,45.jpg,g652,val
+Normal,76.jpg,76.jpg,g686,train
+Normal,mirrored_47.jpg,47.jpg,g654,train
+Normal,51.jpg,51.jpg,g659,train
+Normal,mirrored_48.jpg,48.jpg,g655,train
+Normal,22.jpg,22.jpg,g627,test
+Normal,70.jpg,70.jpg,g680,train
+Normal,mirrored_37.jpg,37.jpg,g643,test
+Normal,10.jpg,10.jpg,g613,train
+Normal,mirrored_71.jpg,71.jpg,g681,train
+Normal,19.jpg,19.jpg,g623,train
+Normal,mirrored_27.jpg,27.jpg,g632,val
+Normal,73.jpg,73.jpg,g683,test
+Normal,mirrored_65.jpg,65.jpg,g674,val
+Normal,99.jpg,99.jpg,g711,train
+Normal,92.jpg,92.jpg,g704,train
+Normal,87.jpg,87.jpg,g698,train
+Normal,34.jpg,34.jpg,g640,train
+Normal,96.jpg,96.jpg,g708,test
+Normal,mirrored_74.jpg,74.jpg,g684,train
+Normal,17.jpg,17.jpg,g621,train
+Normal,mirrored_86.jpg,86.jpg,g697,test
+Normal,21.jpg,21.jpg,g626,train
+Normal,mirrored_100.jpg,100.jpg,g614,train
+Normal,mirrored_96.jpg,96.jpg,g708,test
+Normal,95.jpg,95.jpg,g707,train
+Normal,42.jpg,42.jpg,g649,train
+Normal,mirrored_11.jpg,11.jpg,g615,train
+Normal,mirrored_9.jpg,9.jpg,g701,test
+Normal,mirrored_13.jpg,13.jpg,g617,train
+Normal,38.jpg,38.jpg,g644,train
+Normal,28.jpg,28.jpg,g633,train
+Normal,mirrored_5.jpg,5.jpg,g657,train
+Normal,4.jpg,4.jpg,g646,train
+Normal,mirrored_67.jpg,67.jpg,g676,val
+Normal,mirrored_90.jpg,90.jpg,g702,train
+Normal,7.jpg,7.jpg,g679,test
+Normal,mirrored_97.jpg,97.jpg,g709,val
+Normal,mirrored_4.jpg,4.jpg,g646,train
+Normal,71.jpg,71.jpg,g681,train
+Normal,mirrored_1.jpg,1.jpg,g612,train
+Normal,23.jpg,23.jpg,g628,train
+Normal,31.jpg,31.jpg,g637,train
+Normal,29.jpg,29.jpg,g634,test
+Normal,mirrored_14.jpg,14.jpg,g618,test
+Normal,84.jpg,84.jpg,g695,train
+Normal,mirrored_56.jpg,56.jpg,g664,train
+Normal,3.jpg,3.jpg,g635,train
+Normal,39.jpg,39.jpg,g645,val
+Normal,93.jpg,93.jpg,g705,val
+Normal,16.jpg,16.jpg,g620,train
+Normal,mirrored_2.jpg,2.jpg,g624,train
+Normal,80.jpg,80.jpg,g691,train
+Normal,18.jpg,18.jpg,g622,train
+Normal,30.jpg,30.jpg,g636,train
+Normal,40.jpg,40.jpg,g647,val
+Normal,mirrored_68.jpg,68.jpg,g677,train
+Normal,52.jpg,52.jpg,g660,train
+Normal,6.jpg,6.jpg,g668,val
+Normal,90.jpg,90.jpg,g702,train
+Normal,61.jpg,61.jpg,g670,test
+Normal,mirrored_78.jpg,78.jpg,g688,test
+Normal,mirrored_89.jpg,89.jpg,g700,train
+Normal,2.jpg,2.jpg,g624,train
+Normal,mirrored_99.jpg,99.jpg,g711,train
+Normal,mirrored_8.jpg,8.jpg,g690,val
+Normal,72.jpg,72.jpg,g682,val
+Normal,mirrored_10.jpg,10.jpg,g613,train
+Normal,13.jpg,13.jpg,g617,train
+Normal,mirrored_57.jpg,57.jpg,g665,train
+Normal,77.jpg,77.jpg,g687,train
+Normal,mirrored_51.jpg,51.jpg,g659,train
+Normal,91.jpg,91.jpg,g703,train
+Normal,mirrored_50.jpg,50.jpg,g658,train
+Normal,mirrored_92.jpg,92.jpg,g704,train
+Normal,63.jpg,63.jpg,g672,val
+Normal,33.jpg,33.jpg,g639,train
+Normal,mirrored_3.jpg,3.jpg,g635,train
+Normal,98.jpg,98.jpg,g710,train
+Normal,54.jpg,54.jpg,g662,train
+Normal,79.jpg,79.jpg,g689,train
+Normal,mirrored_23.jpg,23.jpg,g628,train
+Normal,67.jpg,67.jpg,g676,val
+Normal,mirrored_16.jpg,16.jpg,g620,train
+Normal,mirrored_84.jpg,84.jpg,g695,train
+Normal,78.jpg,78.jpg,g688,test
+Normal,mirrored_54.jpg,54.jpg,g662,train
+Normal,89.jpg,89.jpg,g700,train
+Normal,mirrored_20.jpg,20.jpg,g625,train
+Normal,25.jpg,25.jpg,g630,train
+Normal,45.jpg,45.jpg,g652,val
+Normal,mirrored_44.jpg,44.jpg,g651,train
+Normal,mirrored_75.jpg,75.jpg,g685,train
+Normal,75.jpg,75.jpg,g685,train
+Normal,mirrored_26.jpg,26.jpg,g631,train
+Normal,100.jpg,100.jpg,g614,train
+Normal,mirrored_72.jpg,72.jpg,g682,val
+Normal,mirrored_83.jpg,83.jpg,g694,val
+Normal,mirrored_24.jpg,24.jpg,g629,test
+Normal,68.jpg,68.jpg,g677,train
+Normal,mirrored_66.jpg,66.jpg,g675,train
+Normal,mirrored_25.jpg,25.jpg,g630,train
+Normal,62.jpg,62.jpg,g671,test
+Normal,41.jpg,41.jpg,g648,train
+Normal,mirrored_53.jpg,53.jpg,g661,train
+Normal,mirrored_33.jpg,33.jpg,g639,train
+Normal,64.jpg,64.jpg,g673,train
+Normal,mirrored_98.jpg,98.jpg,g710,train
+Normal,mirrored_61.jpg,61.jpg,g670,test
+Normal,97.jpg,97.jpg,g709,val
+Normal,mirrored_6.jpg,6.jpg,g668,val
+Normal,27.jpg,27.jpg,g632,val
+Normal,49.jpg,49.jpg,g656,train
+Normal,48.jpg,48.jpg,g655,train
+Normal,50.jpg,50.jpg,g658,train
+Normal,mirrored_76.jpg,76.jpg,g686,train
+Normal,mirrored_49.jpg,49.jpg,g656,train
+Pressure Wounds,treating--pressure-ulcers011.jpg,treating--pressure-ulcers011.jpg,g992,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0022.jpg,pressure-ulcer-on-foot-0022.jpg,g903,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0005.jpg,healing-pressure-ulcer-0005.jpg,g849,train
+Pressure Wounds,superficial-pressure-ulcer0023.jpg,superficial-pressure-ulcer0023.jpg,g984,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0007.jpg,necrotic-pressure-ulcer-0007.jpg,g879,test
+Pressure Wounds,mirrored_20_0.jpg,20_0.jpg,g732,test
+Pressure Wounds,mirrored_pressure-ulcer-on-neck-001.jpg,pressure-ulcer-on-neck-001.jpg,g926,train
+Pressure Wounds,11_2.jpg,11_2.jpg,g719,train
+Pressure Wounds,necrotic-pressure-ulcer-0021.jpg,necrotic-pressure-ulcer-0021.jpg,g890,val
+Pressure Wounds,mirrored_sloughy-presure-ulcer-0036.jpg,sloughy-presure-ulcer-0036.jpg,g963,train
+Pressure Wounds,mirrored_59_0.jpg,59_0.jpg,g787,train
+Pressure Wounds,40_0.jpg,40_0.jpg,g760,train
+Pressure Wounds,superficial-pressure-ulcer0021.jpg,superficial-pressure-ulcer0021.jpg,g982,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0028.jpg,sloughy-pressure-ulcer-0028.jpg,g953,val
+Pressure Wounds,mirrored_95_0.jpg,95_0.jpg,g840,train
+Pressure Wounds,78_0.jpg,78_0.jpg,g814,test
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0026.jpg,sloughy-pressure-ulcer-0026.jpg,g951,train
+Pressure Wounds,mirrored_48_1.jpg,48_1.jpg,g770,test
+Pressure Wounds,mirrored_76_0.jpg,76_0.jpg,g812,train
+Pressure Wounds,mirrored_100_0.jpg,100_0.jpg,g712,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0049.jpg,pressure-ulcer-on-foot-0049.jpg,g920,train
+Pressure Wounds,pressure-ulcer-on-foot-0028.jpg,pressure-ulcer-on-foot-0028.jpg,g909,val
+Pressure Wounds,mirrored_16_0.jpg,16_0.jpg,g726,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0005.jpg,necrotic-pressure-ulcer-0005.jpg,g877,val
+Pressure Wounds,mirrored_59_1.jpg,59_1.jpg,g788,train
+Pressure Wounds,mirrored_61_0.jpg,61_0.jpg,g791,train
+Pressure Wounds,mirrored_37_0.jpg,37_0.jpg,g755,train
+Pressure Wounds,59_1.jpg,59_1.jpg,g788,train
+Pressure Wounds,mirrored_81_3.jpg,81_3.jpg,g822,val
+Pressure Wounds,sloughy-pressure-ulcer-0004.jpg,sloughy-pressure-ulcer-0004.jpg,g931,test
+Pressure Wounds,pressure-ulcer-on-foot-0003.jpg,pressure-ulcer-on-foot-0003.jpg,g892,train
+Pressure Wounds,mirrored_69_1.jpg,69_1.jpg,g800,val
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0030.jpg,sloughy-pressure-ulcer-0030.jpg,g955,train
+Pressure Wounds,mirrored_43_0.jpg,43_0.jpg,g764,train
+Pressure Wounds,mirrored_64_0.jpg,64_0.jpg,g794,train
+Pressure Wounds,79_0.jpg,79_0.jpg,g815,train
+Pressure Wounds,superficial-pressure-ulcer0011.jpg,superficial-pressure-ulcer0011.jpg,g974,train
+Pressure Wounds,mirrored_77_0.jpg,77_0.jpg,g813,val
+Pressure Wounds,superficial-pressure-ulcer0006.jpg,superficial-pressure-ulcer0006.jpg,g969,train
+Pressure Wounds,healing-pressure-ulcer-0005.jpg,healing-pressure-ulcer-0005.jpg,g849,train
+Pressure Wounds,mirrored_69_0.jpg,69_0.jpg,g799,val
+Pressure Wounds,22_0.jpg,22_0.jpg,g734,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0033.jpg,sloughy-pressure-ulcer-0033.jpg,g958,train
+Pressure Wounds,undermining0006.jpg,undermining0006.jpg,g999,train
+Pressure Wounds,81_2.jpg,81_2.jpg,g821,val
+Pressure Wounds,pressure-ulcer-on-foot-0050.jpg,pressure-ulcer-on-foot-0050.jpg,g921,train
+Pressure Wounds,necrotic-pressure-ulcer-0006.jpg,necrotic-pressure-ulcer-0006.jpg,g878,train
+Pressure Wounds,treating--pressure-ulcers0007.jpg,treating--pressure-ulcers0007.jpg,g989,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0003.jpg,superficial-pressure-ulcer0003.jpg,g966,train
+Pressure Wounds,mirrored_6_1.jpg,6_1.jpg,g802,train
+Pressure Wounds,10_0.jpg,10_0.jpg,g713,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0026.jpg,pressure-ulcer-on-foot-0026.jpg,g907,train
+Pressure Wounds,mirrored_healing-presure-ulcer-0012.jpg,healing-presure-ulcer-0012.jpg,g871,test
+Pressure Wounds,mirrored_29_0.jpg,29_0.jpg,g746,train
+Pressure Wounds,pressure-ulcer-on-foot-0032.jpg,pressure-ulcer-on-foot-0032.jpg,g912,val
+Pressure Wounds,mirrored_healing-pressure-ulcer-0011.jpg,healing-pressure-ulcer-0011.jpg,g853,train
+Pressure Wounds,mirrored_pressure-ulcer-on-head-006.jpg,pressure-ulcer-on-head-006.jpg,g924,val
+Pressure Wounds,80_0.jpg,80_0.jpg,g818,train
+Pressure Wounds,mirrored_25_3.jpg,25_3.jpg,g740,train
+Pressure Wounds,mirrored_1_0.jpg,1_0.jpg,g731,val
+Pressure Wounds,11_0.jpg,11_0.jpg,g717,train
+Pressure Wounds,superficial-pressure-ulcer0015.jpg,superficial-pressure-ulcer0015.jpg,g977,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0002.jpg,superficial-pressure-ulcer0002.jpg,g965,train
+Pressure Wounds,mirrored_24_0.jpg,24_0.jpg,g736,train
+Pressure Wounds,healing0038.jpg,healing0038.jpg,g874,val
+Pressure Wounds,55_0.jpg,55_0.jpg,g783,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0016.jpg,pressure-ulcer-on-foot-0016.jpg,g898,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0002.jpg,healing-pressure-ulcer-0002.jpg,g847,train
+Pressure Wounds,mirrored_30_0.jpg,30_0.jpg,g748,train
+Pressure Wounds,sloughy-pressure-ulcer-0002.jpg,sloughy-pressure-ulcer-0002.jpg,g930,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0024.jpg,pressure-ulcer-on-foot-0024.jpg,g905,train
+Pressure Wounds,undermining0001.jpg,undermining0001.jpg,g994,train
+Pressure Wounds,treating--pressure-ulcers008.jpg,treating--pressure-ulcers008.jpg,g991,val
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0038.jpg,sloughy-pressure-ulcer-0038.jpg,g961,train
+Pressure Wounds,sloughy-pressure-ulcer-0011.jpg,sloughy-pressure-ulcer-0011.jpg,g937,train
+Pressure Wounds,49_2.jpg,49_2.jpg,g775,train
+Pressure Wounds,mirrored_21_0.jpg,21_0.jpg,g733,train
+Pressure Wounds,12_0.jpg,12_0.jpg,g720,train
+Pressure Wounds,undermining0007.jpg,undermining0007.jpg,g1000,train
+Pressure Wounds,mirrored_7_0.jpg,7_0.jpg,g816,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0032.jpg,pressure-ulcer-on-foot-0032.jpg,g912,val
+Pressure Wounds,pressure-ulcer-on-neck-003.jpg,pressure-ulcer-on-neck-003.jpg,g927,test
+Pressure Wounds,mirrored_undermining0007.jpg,undermining0007.jpg,g1000,train
+Pressure Wounds,mirrored_60_0.jpg,60_0.jpg,g790,test
+Pressure Wounds,89_0.jpg,89_0.jpg,g833,train
+Pressure Wounds,mirrored_13_0.jpg,13_0.jpg,g721,test
+Pressure Wounds,necrotic-pressure-ulcer-0009.jpg,necrotic-pressure-ulcer-0009.jpg,g881,val
+Pressure Wounds,mirrored_31_0.jpg,31_0.jpg,g749,train
+Pressure Wounds,superficial-pressure-ulcer0003.jpg,superficial-pressure-ulcer0003.jpg,g966,train
+Pressure Wounds,mirrored_82_2.jpg,82_2.jpg,g825,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0014.jpg,sloughy-pressure-ulcer-0014.jpg,g940,train
+Pressure Wounds,mirrored_undermining0002.jpg,undermining0002.jpg,g995,train
+Pressure Wounds,25_2.jpg,25_2.jpg,g739,val
+Pressure Wounds,mirrored_superficial-pressure-ulcer0008.jpg,superficial-pressure-ulcer0008.jpg,g971,train
+Pressure Wounds,10_1.jpg,10_1.jpg,g714,train
+Pressure Wounds,87_0.jpg,87_0.jpg,g831,train
+Pressure Wounds,100_0.jpg,100_0.jpg,g712,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0028.jpg,healing-pressure-ulcer-0028.jpg,g866,train
+Pressure Wounds,mirrored_27_0.jpg,27_0.jpg,g744,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0018.jpg,sloughy-pressure-ulcer-0018.jpg,g944,test
+Pressure Wounds,mirrored_healing-pressure-ulcer-0025.jpg,healing-pressure-ulcer-0025.jpg,g864,train
+Pressure Wounds,mirrored_83_0.jpg,83_0.jpg,g827,train
+Pressure Wounds,mirrored_66_0.jpg,66_0.jpg,g796,train
+Pressure Wounds,healing-pressure-ulcer-0027.jpg,healing-pressure-ulcer-0027.jpg,g865,val
+Pressure Wounds,mirrored_undermining0014.jpg,undermining0014.jpg,g1006,train
+Pressure Wounds,pressure-ulcer-on-foot-0025.jpg,pressure-ulcer-on-foot-0025.jpg,g906,test
+Pressure Wounds,mirrored_35_0.jpg,35_0.jpg,g753,test
+Pressure Wounds,18_1.jpg,18_1.jpg,g729,val
+Pressure Wounds,19_0.jpg,19_0.jpg,g730,train
+Pressure Wounds,sloughy-pressure-ulcer-0016.jpg,sloughy-pressure-ulcer-0016.jpg,g942,train
+Pressure Wounds,mirrored_undermining0017.jpg,undermining0017.jpg,g1009,train
+Pressure Wounds,65_0.jpg,65_0.jpg,g795,test
+Pressure Wounds,71_0.jpg,71_0.jpg,g803,train
+Pressure Wounds,superficial-pressure-ulcer0004.jpg,superficial-pressure-ulcer0004.jpg,g967,train
+Pressure Wounds,14_0.jpg,14_0.jpg,g724,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0027.jpg,sloughy-pressure-ulcer-0027.jpg,g952,test
+Pressure Wounds,mirrored_superficial-pressure-ulcer0001.jpg,superficial-pressure-ulcer0001.jpg,g964,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0004.jpg,healing-pressure-ulcer-0004.jpg,g848,val
+Pressure Wounds,8_0.jpg,8_0.jpg,g834,test
+Pressure Wounds,necrotic-pressure-ulcer-0011.jpg,necrotic-pressure-ulcer-0011.jpg,g883,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0041.jpg,pressure-ulcer-on-foot-0041.jpg,g914,train
+Pressure Wounds,26_0.jpg,26_0.jpg,g742,val
+Pressure Wounds,3_0.jpg,3_0.jpg,g759,train
+Pressure Wounds,healing-pressure-ulcer-0018.jpg,healing-pressure-ulcer-0018.jpg,g859,val
+Pressure Wounds,41_1.jpg,41_1.jpg,g762,val
+Pressure Wounds,94_0.jpg,94_0.jpg,g839,train
+Pressure Wounds,pressure-ulcer-on-foot-0045.jpg,pressure-ulcer-on-foot-0045.jpg,g918,val
+Pressure Wounds,11_1.jpg,11_1.jpg,g718,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0018.jpg,pressure-ulcer-on-foot-0018.jpg,g900,test
+Pressure Wounds,mirrored_healing-pressure-ulcer-0007.jpg,healing-pressure-ulcer-0007.jpg,g851,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0035.jpg,sloughy-pressure-ulcer-0035.jpg,g959,train
+Pressure Wounds,mirrored_3_0.jpg,3_0.jpg,g759,train
+Pressure Wounds,treating--pressure-ulcers0001.jpg,treating--pressure-ulcers0001.jpg,g986,train
+Pressure Wounds,necrotic-pressure-ulcer-0018.jpg,necrotic-pressure-ulcer-0018.jpg,g887,val
+Pressure Wounds,mirrored_healing-presure-ulcer-0008.jpg,healing-presure-ulcer-0008.jpg,g870,train
+Pressure Wounds,pressure-ulcer-on-foot-0018.jpg,pressure-ulcer-on-foot-0018.jpg,g900,test
+Pressure Wounds,53_0.jpg,53_0.jpg,g781,test
+Pressure Wounds,healing-pressure-ulcer-0022.jpg,healing-pressure-ulcer-0022.jpg,g862,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0023.jpg,superficial-pressure-ulcer0023.jpg,g984,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0006.jpg,pressure-ulcer-on-foot-0006.jpg,g893,train
+Pressure Wounds,mirrored_82_1.jpg,82_1.jpg,g824,train
+Pressure Wounds,99_0.jpg,99_0.jpg,g844,train
+Pressure Wounds,mirrored_73_0.jpg,73_0.jpg,g806,val
+Pressure Wounds,healing-pressure-ulcer-0011.jpg,healing-pressure-ulcer-0011.jpg,g853,train
+Pressure Wounds,sloughy-pressure-ulcer-0008.jpg,sloughy-pressure-ulcer-0008.jpg,g934,train
+Pressure Wounds,90_0.jpg,90_0.jpg,g835,train
+Pressure Wounds,necrotic-pressure-ulcer-0019.jpg,necrotic-pressure-ulcer-0019.jpg,g888,val
+Pressure Wounds,mirrored_superficial-pressure-ulcer0007.jpg,superficial-pressure-ulcer0007.jpg,g970,test
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0001.jpg,sloughy-pressure-ulcer-0001.jpg,g929,val
+Pressure Wounds,42_0.jpg,42_0.jpg,g763,train
+Pressure Wounds,pressure-ulcer-on-neck-0002.jpg,pressure-ulcer-on-neck-0002.jpg,g925,train
+Pressure Wounds,81_0.jpg,81_0.jpg,g819,val
+Pressure Wounds,healing-pressure-ulcer-0002.jpg,healing-pressure-ulcer-0002.jpg,g847,train
+Pressure Wounds,95_0.jpg,95_0.jpg,g840,train
+Pressure Wounds,sloughy-pressure-ulcer-0019.jpg,sloughy-pressure-ulcer-0019.jpg,g945,train
+Pressure Wounds,mirrored_63_0.jpg,63_0.jpg,g793,train
+Pressure Wounds,86_0.jpg,86_0.jpg,g830,train
+Pressure Wounds,mirrored_treating--pressure-ulcers011.jpg,treating--pressure-ulcers011.jpg,g992,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0017.jpg,healing-pressure-ulcer-0017.jpg,g858,train
+Pressure Wounds,73_0.jpg,73_0.jpg,g806,val
+Pressure Wounds,mirrored_75_1.jpg,75_1.jpg,g809,train
+Pressure Wounds,sloughy-presure-ulcer-0036.jpg,sloughy-presure-ulcer-0036.jpg,g963,train
+Pressure Wounds,sloughy-pressure-ulcer-0014.jpg,sloughy-pressure-ulcer-0014.jpg,g940,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0010.jpg,sloughy-pressure-ulcer-0010.jpg,g936,train
+Pressure Wounds,necrotic-pressure-ulcer-0010.jpg,necrotic-pressure-ulcer-0010.jpg,g882,train
+Pressure Wounds,48_2.jpg,48_2.jpg,g771,train
+Pressure Wounds,pressure-ulcer-on-foot-0031.jpg,pressure-ulcer-on-foot-0031.jpg,g911,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0029.jpg,sloughy-pressure-ulcer-0029.jpg,g954,test
+Pressure Wounds,sloughy-pressure-ulcer-0013.jpg,sloughy-pressure-ulcer-0013.jpg,g939,train
+Pressure Wounds,sloughy-pressure-ulcer-0033.jpg,sloughy-pressure-ulcer-0033.jpg,g958,train
+Pressure Wounds,48_3.jpg,48_3.jpg,g772,train
+Pressure Wounds,treating--pressure-ulcers0002.jpg,treating--pressure-ulcers0002.jpg,g987,train
+Pressure Wounds,7_1.jpg,7_1.jpg,g817,train
+Pressure Wounds,13_2.jpg,13_2.jpg,g723,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0024.jpg,sloughy-pressure-ulcer-0024.jpg,g949,train
+Pressure Wounds,36_0.jpg,36_0.jpg,g754,test
+Pressure Wounds,sloughy-pressure-ulcer-0028.jpg,sloughy-pressure-ulcer-0028.jpg,g953,val
+Pressure Wounds,mirrored_32_0.jpg,32_0.jpg,g750,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0012.jpg,superficial-pressure-ulcer0012.jpg,g975,train
+Pressure Wounds,mirrored_26_0.jpg,26_0.jpg,g742,val
+Pressure Wounds,mirrored_48_2.jpg,48_2.jpg,g771,train
+Pressure Wounds,mirrored_49_3.jpg,49_3.jpg,g776,test
+Pressure Wounds,mirrored_4_0.jpg,4_0.jpg,g777,train
+Pressure Wounds,pressure-ulcer-on-foot-0044.jpg,pressure-ulcer-on-foot-0044.jpg,g917,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0012.jpg,necrotic-pressure-ulcer-0012.jpg,g884,test
+Pressure Wounds,mirrored_82_0.jpg,82_0.jpg,g823,test
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0044.jpg,pressure-ulcer-on-foot-0044.jpg,g917,train
+Pressure Wounds,mirrored_40_0.jpg,40_0.jpg,g760,train
+Pressure Wounds,healing-pressure-ulcer-0006.jpg,healing-pressure-ulcer-0006.jpg,g850,train
+Pressure Wounds,superficial-pressure-ulcer0002.jpg,superficial-pressure-ulcer0002.jpg,g965,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0015.jpg,superficial-pressure-ulcer0015.jpg,g977,train
+Pressure Wounds,mirrored_healing0038.jpg,healing0038.jpg,g874,val
+Pressure Wounds,mirrored_96_0.jpg,96_0.jpg,g841,test
+Pressure Wounds,mirrored_healing-pressure-ulcer-0021.jpg,healing-pressure-ulcer-0021.jpg,g861,train
+Pressure Wounds,mirrored_undermining0012.jpg,undermining0012.jpg,g1004,test
+Pressure Wounds,48_0.jpg,48_0.jpg,g769,train
+Pressure Wounds,41_0.jpg,41_0.jpg,g761,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0009.jpg,pressure-ulcer-on-foot-0009.jpg,g895,val
+Pressure Wounds,necrotic-pressure-ulcer-0020.jpg,necrotic-pressure-ulcer-0020.jpg,g889,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0020.jpg,pressure-ulcer-on-foot-0020.jpg,g902,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0031.jpg,sloughy-pressure-ulcer-0031.jpg,g956,train
+Pressure Wounds,sloughy-pressure-ulcer-0012.jpg,sloughy-pressure-ulcer-0012.jpg,g938,train
+Pressure Wounds,mirrored_78_0.jpg,78_0.jpg,g814,test
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0003.jpg,pressure-ulcer-on-foot-0003.jpg,g892,train
+Pressure Wounds,10_3.jpg,10_3.jpg,g716,train
+Pressure Wounds,mirrored_undermining0018.jpg,undermining0018.jpg,g1010,train
+Pressure Wounds,necrotic-pressure-ulcer-0005.jpg,necrotic-pressure-ulcer-0005.jpg,g877,val
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0016.jpg,sloughy-pressure-ulcer-0016.jpg,g942,train
+Pressure Wounds,mirrored_44_0.jpg,44_0.jpg,g765,train
+Pressure Wounds,pressure-ulcer-on-foot-0006.jpg,pressure-ulcer-on-foot-0006.jpg,g893,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0025.jpg,sloughy-pressure-ulcer-0025.jpg,g950,test
+Pressure Wounds,undermining0012.jpg,undermining0012.jpg,g1004,test
+Pressure Wounds,mirrored_undermining0010.jpg,undermining0010.jpg,g1002,val
+Pressure Wounds,mirrored_treating--pressure-ulcers0014.jpg,treating--pressure-ulcers0014.jpg,g990,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0004.jpg,superficial-pressure-ulcer0004.jpg,g967,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0001.jpg,necrotic-pressure-ulcer-0001.jpg,g875,train
+Pressure Wounds,mirrored_82_3.jpg,82_3.jpg,g826,test
+Pressure Wounds,27_0.jpg,27_0.jpg,g744,train
+Pressure Wounds,mirrored_38_1.jpg,38_1.jpg,g757,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0008.jpg,sloughy-pressure-ulcer-0008.jpg,g934,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0020.jpg,necrotic-pressure-ulcer-0020.jpg,g889,train
+Pressure Wounds,mirrored_84_0.jpg,84_0.jpg,g828,train
+Pressure Wounds,mirrored_85_0.jpg,85_0.jpg,g829,train
+Pressure Wounds,healing-pressure-ulcer-0014.jpg,healing-pressure-ulcer-0014.jpg,g855,train
+Pressure Wounds,sloughy-pressure-ulcer-0026.jpg,sloughy-pressure-ulcer-0026.jpg,g951,train
+Pressure Wounds,mirrored_87_0.jpg,87_0.jpg,g831,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0051.jpg,pressure-ulcer-on-foot-0051.jpg,g922,val
+Pressure Wounds,healing-pressure-ulcer-0025.jpg,healing-pressure-ulcer-0025.jpg,g864,train
+Pressure Wounds,mirrored_72_0.jpg,72_0.jpg,g804,val
+Pressure Wounds,76_0.jpg,76_0.jpg,g812,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0022.jpg,healing-pressure-ulcer-0022.jpg,g862,train
+Pressure Wounds,mirrored_pressure-ulcer-on-neck-003.jpg,pressure-ulcer-on-neck-003.jpg,g927,test
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0011.jpg,sloughy-pressure-ulcer-0011.jpg,g937,train
+Pressure Wounds,pressure-ulcer-on-foot-0013.jpg,pressure-ulcer-on-foot-0013.jpg,g897,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0006.jpg,sloughy-pressure-ulcer-0006.jpg,g933,train
+Pressure Wounds,mirrored_55_0.jpg,55_0.jpg,g783,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0050.jpg,pressure-ulcer-on-foot-0050.jpg,g921,train
+Pressure Wounds,mirrored_11_1.jpg,11_1.jpg,g718,train
+Pressure Wounds,healing-pressure-ulcer-0021.jpg,healing-pressure-ulcer-0021.jpg,g861,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0052.jpg,pressure-ulcer-on-foot-0052.jpg,g923,train
+Pressure Wounds,67_0.jpg,67_0.jpg,g797,test
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0019.jpg,pressure-ulcer-on-foot-0019.jpg,g901,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0013.jpg,superficial-pressure-ulcer0013.jpg,g976,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0017.jpg,sloughy-pressure-ulcer-0017.jpg,g943,train
+Pressure Wounds,mirrored_treating--pressure-ulcers012.jpg,treating--pressure-ulcers012.jpg,g993,train
+Pressure Wounds,mirrored_11_0.jpg,11_0.jpg,g717,train
+Pressure Wounds,mirrored_46_0.jpg,46_0.jpg,g767,test
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0017.jpg,pressure-ulcer-on-foot-0017.jpg,g899,train
+Pressure Wounds,49_3.jpg,49_3.jpg,g776,test
+Pressure Wounds,superficial-pressure-ulcer0008.jpg,superficial-pressure-ulcer0008.jpg,g971,train
+Pressure Wounds,sloughy-pressure-ulcer-0005.jpg,sloughy-pressure-ulcer-0005.jpg,g932,train
+Pressure Wounds,mirrored_81_0.jpg,81_0.jpg,g819,val
+Pressure Wounds,pressure-ulcer-on-foot-0020.jpg,pressure-ulcer-on-foot-0020.jpg,g902,train
+Pressure Wounds,24_0.jpg,24_0.jpg,g736,train
+Pressure Wounds,66_0.jpg,66_0.jpg,g796,train
+Pressure Wounds,28_0.jpg,28_0.jpg,g745,train
+Pressure Wounds,mirrored_12_0.jpg,12_0.jpg,g720,train
+Pressure Wounds,pressure-ulcer-on-foot-0029.jpg,pressure-ulcer-on-foot-0029.jpg,g910,train
+Pressure Wounds,sloughy-pressure-ulcer-0025.jpg,sloughy-pressure-ulcer-0025.jpg,g950,test
+Pressure Wounds,mirrored_39_0.jpg,39_0.jpg,g758,train
+Pressure Wounds,mirrored_2_0.jpg,2_0.jpg,g747,test
+Pressure Wounds,healing-pressure-ulcer-0015.jpg,healing-pressure-ulcer-0015.jpg,g856,val
+Pressure Wounds,mirrored_25_2.jpg,25_2.jpg,g739,val
+Pressure Wounds,mirrored_23_0.jpg,23_0.jpg,g735,train
+Pressure Wounds,63_0.jpg,63_0.jpg,g793,train
+Pressure Wounds,mirrored_79_0.jpg,79_0.jpg,g815,train
+Pressure Wounds,mirrored_49_0.jpg,49_0.jpg,g773,train
+Pressure Wounds,93_0.jpg,93_0.jpg,g838,test
+Pressure Wounds,20_0.jpg,20_0.jpg,g732,test
+Pressure Wounds,mirrored_healing-pressure-ulcer-0030.jpg,healing-pressure-ulcer-0030.jpg,g868,train
+Pressure Wounds,mirrored_74_0.jpg,74_0.jpg,g807,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0022.jpg,superficial-pressure-ulcer0022.jpg,g983,val
+Pressure Wounds,mirrored_14_0.jpg,14_0.jpg,g724,train
+Pressure Wounds,mirrored_healing-presure-ulcer-0026.jpg,healing-presure-ulcer-0026.jpg,g872,val
+Pressure Wounds,undermining0017.jpg,undermining0017.jpg,g1009,train
+Pressure Wounds,superficial-pressure-ulcer0017.jpg,superficial-pressure-ulcer0017.jpg,g978,test
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0022.jpg,sloughy-pressure-ulcer-0022.jpg,g947,train
+Pressure Wounds,mirrored_pressure-ulcer-on-neck-0002.jpg,pressure-ulcer-on-neck-0002.jpg,g925,train
+Pressure Wounds,undermining0009.jpg,undermining0009.jpg,g1001,train
+Pressure Wounds,mirrored_10_0.jpg,10_0.jpg,g713,train
+Pressure Wounds,75_0.jpg,75_0.jpg,g808,val
+Pressure Wounds,mirrored_51_0.jpg,51_0.jpg,g779,train
+Pressure Wounds,treating--pressure-ulcers0004.jpg,treating--pressure-ulcers0004.jpg,g988,test
+Pressure Wounds,undermining0020.jpg,undermining0020.jpg,g1012,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0039.jpg,pressure-ulcer-on-foot-0039.jpg,g913,train
+Pressure Wounds,mirrored_28_0.jpg,28_0.jpg,g745,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0001.jpg,healing-pressure-ulcer-0001.jpg,g846,train
+Pressure Wounds,mirrored_undermining0006.jpg,undermining0006.jpg,g999,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0011.jpg,necrotic-pressure-ulcer-0011.jpg,g883,train
+Pressure Wounds,healing-pressure-ulcer-0017.jpg,healing-pressure-ulcer-0017.jpg,g858,train
+Pressure Wounds,pressure-ulcer-on-foot-0024.jpg,pressure-ulcer-on-foot-0024.jpg,g905,train
+Pressure Wounds,25_4.jpg,25_4.jpg,g741,train
+Pressure Wounds,1_0.jpg,1_0.jpg,g731,val
+Pressure Wounds,mirrored_52_0.jpg,52_0.jpg,g780,train
+Pressure Wounds,mirrored_57_0.jpg,57_0.jpg,g785,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0019.jpg,necrotic-pressure-ulcer-0019.jpg,g888,val
+Pressure Wounds,31_0.jpg,31_0.jpg,g749,train
+Pressure Wounds,pressure-ulcer-on-foot-0043.jpg,pressure-ulcer-on-foot-0043.jpg,g916,train
+Pressure Wounds,pressure-ulcer-on-foot-0046.jpg,pressure-ulcer-on-foot-0046.jpg,g919,train
+Pressure Wounds,sloughy-pressure-ulcer-0017.jpg,sloughy-pressure-ulcer-0017.jpg,g943,train
+Pressure Wounds,healing-pressure-ulcer-0009.jpg,healing-pressure-ulcer-0009.jpg,g852,train
+Pressure Wounds,healing-pressure-ulcer-0029.jpg,healing-pressure-ulcer-0029.jpg,g867,train
+Pressure Wounds,pressure-ulcer-on-foot-0008.jpg,pressure-ulcer-on-foot-0008.jpg,g894,train
+Pressure Wounds,mirrored_5_0.jpg,5_0.jpg,g789,val
+Pressure Wounds,29_0.jpg,29_0.jpg,g746,train
+Pressure Wounds,mirrored_49_1.jpg,49_1.jpg,g774,val
+Pressure Wounds,5_0.jpg,5_0.jpg,g789,val
+Pressure Wounds,healing0037.jpg,healing0037.jpg,g873,train
+Pressure Wounds,mirrored_10_1.jpg,10_1.jpg,g714,train
+Pressure Wounds,mirrored_undermining0015.jpg,undermining0015.jpg,g1007,train
+Pressure Wounds,mirrored_50_0.jpg,50_0.jpg,g778,train
+Pressure Wounds,mirrored_9_0.jpg,9_0.jpg,g845,test
+Pressure Wounds,mirrored_92_0.jpg,92_0.jpg,g837,val
+Pressure Wounds,mirrored_58_0.jpg,58_0.jpg,g786,train
+Pressure Wounds,mirrored_6_0.jpg,6_0.jpg,g801,train
+Pressure Wounds,6_1.jpg,6_1.jpg,g802,train
+Pressure Wounds,32_0.jpg,32_0.jpg,g750,train
+Pressure Wounds,60_0.jpg,60_0.jpg,g790,test
+Pressure Wounds,superficial-pressure-ulcer0019.jpg,superficial-pressure-ulcer0019.jpg,g980,train
+Pressure Wounds,69_1.jpg,69_1.jpg,g800,val
+Pressure Wounds,sloughy-pressure-ulcer-0031.jpg,sloughy-pressure-ulcer-0031.jpg,g956,train
+Pressure Wounds,98_0.jpg,98_0.jpg,g843,test
+Pressure Wounds,58_0.jpg,58_0.jpg,g786,train
+Pressure Wounds,pressure-ulcer-on-foot-0052.jpg,pressure-ulcer-on-foot-0052.jpg,g923,train
+Pressure Wounds,88_0.jpg,88_0.jpg,g832,train
+Pressure Wounds,superficial-pressure-ulcer0007.jpg,superficial-pressure-ulcer0007.jpg,g970,test
+Pressure Wounds,mirrored_undermining0020.jpg,undermining0020.jpg,g1012,train
+Pressure Wounds,undermining0005.jpg,undermining0005.jpg,g998,train
+Pressure Wounds,75_3.jpg,75_3.jpg,g811,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0010.jpg,necrotic-pressure-ulcer-0010.jpg,g882,train
+Pressure Wounds,mirrored_undermining0004.jpg,undermining0004.jpg,g997,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0025.jpg,pressure-ulcer-on-foot-0025.jpg,g906,test
+Pressure Wounds,mirrored_undermining0009.jpg,undermining0009.jpg,g1001,train
+Pressure Wounds,sloughy-pressure-ulcer-0015.jpg,sloughy-pressure-ulcer-0015.jpg,g941,train
+Pressure Wounds,undermining0010.jpg,undermining0010.jpg,g1002,val
+Pressure Wounds,68_0.jpg,68_0.jpg,g798,train
+Pressure Wounds,mirrored_11_2.jpg,11_2.jpg,g719,train
+Pressure Wounds,82_2.jpg,82_2.jpg,g825,train
+Pressure Wounds,sloughy-pressure-ulcer-0023.jpg,sloughy-pressure-ulcer-0023.jpg,g948,test
+Pressure Wounds,necrotic-pressure-ulcer-0002.jpg,necrotic-pressure-ulcer-0002.jpg,g876,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0023.jpg,sloughy-pressure-ulcer-0023.jpg,g948,test
+Pressure Wounds,34_0.jpg,34_0.jpg,g752,train
+Pressure Wounds,mirrored_7_1.jpg,7_1.jpg,g817,train
+Pressure Wounds,mirrored_undermining0013.jpg,undermining0013.jpg,g1005,test
+Pressure Wounds,sloughy-pressure-ulcer-0037.jpg,sloughy-pressure-ulcer-0037.jpg,g960,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0013.jpg,pressure-ulcer-on-foot-0013.jpg,g897,train
+Pressure Wounds,91_0.jpg,91_0.jpg,g836,train
+Pressure Wounds,45_0.jpg,45_0.jpg,g766,train
+Pressure Wounds,mirrored_treating--pressure-ulcers0004.jpg,treating--pressure-ulcers0004.jpg,g988,test
+Pressure Wounds,38_1.jpg,38_1.jpg,g757,train
+Pressure Wounds,mirrored_22_0.jpg,22_0.jpg,g734,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0043.jpg,pressure-ulcer-on-foot-0043.jpg,g916,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0017.jpg,superficial-pressure-ulcer0017.jpg,g978,test
+Pressure Wounds,sloughy-pressure-ulcer-0009.jpg,sloughy-pressure-ulcer-0009.jpg,g935,train
+Pressure Wounds,mirrored_treating--pressure-ulcers0002.jpg,treating--pressure-ulcers0002.jpg,g987,train
+Pressure Wounds,13_1.jpg,13_1.jpg,g722,test
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0029.jpg,pressure-ulcer-on-foot-0029.jpg,g910,train
+Pressure Wounds,pressure-ulcer-on-foot-0017.jpg,pressure-ulcer-on-foot-0017.jpg,g899,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0012.jpg,sloughy-pressure-ulcer-0012.jpg,g938,train
+Pressure Wounds,mirrored_41_1.jpg,41_1.jpg,g762,val
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0002.jpg,necrotic-pressure-ulcer-0002.jpg,g876,train
+Pressure Wounds,mirrored_38_0.jpg,38_0.jpg,g756,train
+Pressure Wounds,superficial-pressure-ulcer0013.jpg,superficial-pressure-ulcer0013.jpg,g976,train
+Pressure Wounds,treating--pressure-ulcers0014.jpg,treating--pressure-ulcers0014.jpg,g990,train
+Pressure Wounds,pressure-ulcer-on-foot-0051.jpg,pressure-ulcer-on-foot-0051.jpg,g922,val
+Pressure Wounds,healing-presure-ulcer-0026.jpg,healing-presure-ulcer-0026.jpg,g872,val
+Pressure Wounds,33_0.jpg,33_0.jpg,g751,train
+Pressure Wounds,mirrored_56_0.jpg,56_0.jpg,g784,train
+Pressure Wounds,13_0.jpg,13_0.jpg,g721,test
+Pressure Wounds,mirrored_48_3.jpg,48_3.jpg,g772,train
+Pressure Wounds,21_0.jpg,21_0.jpg,g733,train
+Pressure Wounds,mirrored_34_0.jpg,34_0.jpg,g752,train
+Pressure Wounds,30_0.jpg,30_0.jpg,g748,train
+Pressure Wounds,mirrored_19_0.jpg,19_0.jpg,g730,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0022.jpg,necrotic-pressure-ulcer-0022.jpg,g891,test
+Pressure Wounds,mirrored_90_0.jpg,90_0.jpg,g835,train
+Pressure Wounds,undermining0016.jpg,undermining0016.jpg,g1008,train
+Pressure Wounds,sloughy-pressure-ulcer-0030.jpg,sloughy-pressure-ulcer-0030.jpg,g955,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0028.jpg,pressure-ulcer-on-foot-0028.jpg,g909,val
+Pressure Wounds,mirrored_81_2.jpg,81_2.jpg,g821,val
+Pressure Wounds,mirrored_26_1.jpg,26_1.jpg,g743,train
+Pressure Wounds,50_0.jpg,50_0.jpg,g778,train
+Pressure Wounds,6_0.jpg,6_0.jpg,g801,train
+Pressure Wounds,superficial-pressure-ulcer0012.jpg,superficial-pressure-ulcer0012.jpg,g975,train
+Pressure Wounds,mirrored_undermining0005.jpg,undermining0005.jpg,g998,train
+Pressure Wounds,mirrored_71_0.jpg,71_0.jpg,g803,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0019.jpg,sloughy-pressure-ulcer-0019.jpg,g945,train
+Pressure Wounds,sloughy-pressure-ulcer-0001.jpg,sloughy-pressure-ulcer-0001.jpg,g929,val
+Pressure Wounds,mirrored_10_3.jpg,10_3.jpg,g716,train
+Pressure Wounds,undermining0019.jpg,undermining0019.jpg,g1011,train
+Pressure Wounds,97_0.jpg,97_0.jpg,g842,train
+Pressure Wounds,54_0.jpg,54_0.jpg,g782,train
+Pressure Wounds,pressure-ulcer-on-foot-0009.jpg,pressure-ulcer-on-foot-0009.jpg,g895,val
+Pressure Wounds,pressure-ulcer-on-foot-0042.jpg,pressure-ulcer-on-foot-0042.jpg,g915,val
+Pressure Wounds,healing-pressure-ulcer-0028.jpg,healing-pressure-ulcer-0028.jpg,g866,train
+Pressure Wounds,7_0.jpg,7_0.jpg,g816,train
+Pressure Wounds,sloughy-pressure-ulcer-0027.jpg,sloughy-pressure-ulcer-0027.jpg,g952,test
+Pressure Wounds,25_3.jpg,25_3.jpg,g740,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0014.jpg,healing-pressure-ulcer-0014.jpg,g855,train
+Pressure Wounds,mirrored_33_0.jpg,33_0.jpg,g751,train
+Pressure Wounds,undermining0014.jpg,undermining0014.jpg,g1006,train
+Pressure Wounds,23_0.jpg,23_0.jpg,g735,train
+Pressure Wounds,healing-pressure-ulcer-0031.jpg,healing-pressure-ulcer-0031.jpg,g869,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0021.jpg,necrotic-pressure-ulcer-0021.jpg,g890,val
+Pressure Wounds,mirrored_80_0.jpg,80_0.jpg,g818,train
+Pressure Wounds,mirrored_68_0.jpg,68_0.jpg,g798,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0009.jpg,healing-pressure-ulcer-0009.jpg,g852,train
+Pressure Wounds,sloughy-pressure-ulcer-0022.jpg,sloughy-pressure-ulcer-0022.jpg,g947,train
+Pressure Wounds,treating--pressure-ulcers012.jpg,treating--pressure-ulcers012.jpg,g993,train
+Pressure Wounds,healing-pressure-ulcer-0016.jpg,healing-pressure-ulcer-0016.jpg,g857,train
+Pressure Wounds,47_0.jpg,47_0.jpg,g768,train
+Pressure Wounds,sloughy-pressure-ulcer-0038.jpg,sloughy-pressure-ulcer-0038.jpg,g961,train
+Pressure Wounds,mirrored_15_0.jpg,15_0.jpg,g725,test
+Pressure Wounds,pressure-ulcer-on-foot-0023.jpg,pressure-ulcer-on-foot-0023.jpg,g904,train
+Pressure Wounds,mirrored_75_3.jpg,75_3.jpg,g811,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0018.jpg,superficial-pressure-ulcer0018.jpg,g979,train
+Pressure Wounds,mirrored_undermining0003.jpg,undermining0003.jpg,g996,val
+Pressure Wounds,sloughy-pressure-ulcer-0021.jpg,sloughy-pressure-ulcer-0021.jpg,g946,train
+Pressure Wounds,mirrored_41_0.jpg,41_0.jpg,g761,train
+Pressure Wounds,necrotic-pressure-ulcer-0012.jpg,necrotic-pressure-ulcer-0012.jpg,g884,test
+Pressure Wounds,mirrored_healing-pressure-ulcer-0018.jpg,healing-pressure-ulcer-0018.jpg,g859,val
+Pressure Wounds,mirrored_67_0.jpg,67_0.jpg,g797,test
+Pressure Wounds,mirrored_45_0.jpg,45_0.jpg,g766,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0018.jpg,necrotic-pressure-ulcer-0018.jpg,g887,val
+Pressure Wounds,superficial-pressure-ulcer0022.jpg,superficial-pressure-ulcer0022.jpg,g983,val
+Pressure Wounds,necrotic-pressure-ulcer-0007.jpg,necrotic-pressure-ulcer-0007.jpg,g879,test
+Pressure Wounds,35_0.jpg,35_0.jpg,g753,test
+Pressure Wounds,necrotic-pressure-ulcer-0022.jpg,necrotic-pressure-ulcer-0022.jpg,g891,test
+Pressure Wounds,25_0.jpg,25_0.jpg,g737,test
+Pressure Wounds,mirrored_healing-pressure-ulcer-0027.jpg,healing-pressure-ulcer-0027.jpg,g865,val
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0009.jpg,sloughy-pressure-ulcer-0009.jpg,g935,train
+Pressure Wounds,sloughy-pressure-ulcer-0006.jpg,sloughy-pressure-ulcer-0006.jpg,g933,train
+Pressure Wounds,pressure-ulcer-on-foot-0041.jpg,pressure-ulcer-on-foot-0041.jpg,g914,train
+Pressure Wounds,undermining0013.jpg,undermining0013.jpg,g1005,test
+Pressure Wounds,37_0.jpg,37_0.jpg,g755,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0013.jpg,healing-pressure-ulcer-0013.jpg,g854,test
+Pressure Wounds,mirrored_94_0.jpg,94_0.jpg,g839,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0021.jpg,sloughy-pressure-ulcer-0021.jpg,g946,train
+Pressure Wounds,mirrored_10_2.jpg,10_2.jpg,g715,val
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0045.jpg,pressure-ulcer-on-foot-0045.jpg,g918,val
+Pressure Wounds,pressure-ulcer-on-foot-0049.jpg,pressure-ulcer-on-foot-0049.jpg,g920,train
+Pressure Wounds,mirrored_25_1.jpg,25_1.jpg,g738,test
+Pressure Wounds,62_0.jpg,62_0.jpg,g792,train
+Pressure Wounds,mirrored_13_2.jpg,13_2.jpg,g723,train
+Pressure Wounds,mirrored_53_0.jpg,53_0.jpg,g781,test
+Pressure Wounds,mirrored_42_0.jpg,42_0.jpg,g763,train
+Pressure Wounds,mirrored_25_4.jpg,25_4.jpg,g741,train
+Pressure Wounds,superficial-pressure-ulcer0010.jpg,superficial-pressure-ulcer0010.jpg,g973,train
+Pressure Wounds,undermining0004.jpg,undermining0004.jpg,g997,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0004.jpg,sloughy-pressure-ulcer-0004.jpg,g931,test
+Pressure Wounds,39_0.jpg,39_0.jpg,g758,train
+Pressure Wounds,undermining0011.jpg,undermining0011.jpg,g1003,train
+Pressure Wounds,mirrored_healing0037.jpg,healing0037.jpg,g873,train
+Pressure Wounds,mirrored_pressure-ulcer-on-neck-004.jpg,pressure-ulcer-on-neck-004.jpg,g928,train
+Pressure Wounds,56_0.jpg,56_0.jpg,g784,train
+Pressure Wounds,2_0.jpg,2_0.jpg,g747,test
+Pressure Wounds,mirrored_36_0.jpg,36_0.jpg,g754,test
+Pressure Wounds,necrotic-pressure-ulcer-0015.jpg,necrotic-pressure-ulcer-0015.jpg,g885,val
+Pressure Wounds,mirrored_93_0.jpg,93_0.jpg,g838,test
+Pressure Wounds,57_0.jpg,57_0.jpg,g785,train
+Pressure Wounds,mirrored_undermining0001.jpg,undermining0001.jpg,g994,train
+Pressure Wounds,superficial-pressure-ulcer0018.jpg,superficial-pressure-ulcer0018.jpg,g979,train
+Pressure Wounds,10_2.jpg,10_2.jpg,g715,val
+Pressure Wounds,pressure-ulcer-on-foot-0027.jpg,pressure-ulcer-on-foot-0027.jpg,g908,train
+Pressure Wounds,mirrored_13_1.jpg,13_1.jpg,g722,test
+Pressure Wounds,healing-presure-ulcer-0008.jpg,healing-presure-ulcer-0008.jpg,g870,train
+Pressure Wounds,pressure-ulcer-on-foot-0022.jpg,pressure-ulcer-on-foot-0022.jpg,g903,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0027.jpg,pressure-ulcer-on-foot-0027.jpg,g908,train
+Pressure Wounds,healing-pressure-ulcer-0007.jpg,healing-pressure-ulcer-0007.jpg,g851,train
+Pressure Wounds,72_0.jpg,72_0.jpg,g804,val
+Pressure Wounds,16_0.jpg,16_0.jpg,g726,train
+Pressure Wounds,healing-pressure-ulcer-0004.jpg,healing-pressure-ulcer-0004.jpg,g848,val
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0023.jpg,pressure-ulcer-on-foot-0023.jpg,g904,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0010.jpg,superficial-pressure-ulcer0010.jpg,g973,train
+Pressure Wounds,superficial-pressure-ulcer0009.jpg,superficial-pressure-ulcer0009.jpg,g972,train
+Pressure Wounds,necrotic-pressure-ulcer-0016.jpg,necrotic-pressure-ulcer-0016.jpg,g886,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0019.jpg,healing-pressure-ulcer-0019.jpg,g860,train
+Pressure Wounds,15_0.jpg,15_0.jpg,g725,test
+Pressure Wounds,mirrored_8_0.jpg,8_0.jpg,g834,test
+Pressure Wounds,superficial-pressure-ulcer0005.jpg,superficial-pressure-ulcer0005.jpg,g968,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0008.jpg,pressure-ulcer-on-foot-0008.jpg,g894,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0023.jpg,healing-pressure-ulcer-0023.jpg,g863,val
+Pressure Wounds,mirrored_healing-pressure-ulcer-0029.jpg,healing-pressure-ulcer-0029.jpg,g867,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0005.jpg,superficial-pressure-ulcer0005.jpg,g968,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0015.jpg,sloughy-pressure-ulcer-0015.jpg,g941,train
+Pressure Wounds,mirrored_91_0.jpg,91_0.jpg,g836,train
+Pressure Wounds,pressure-ulcer-on-foot-0026.jpg,pressure-ulcer-on-foot-0026.jpg,g907,train
+Pressure Wounds,mirrored_47_0.jpg,47_0.jpg,g768,train
+Pressure Wounds,mirrored_sloughy-presure-ulcer-0020.jpg,sloughy-presure-ulcer-0020.jpg,g962,train
+Pressure Wounds,83_0.jpg,83_0.jpg,g827,train
+Pressure Wounds,mirrored_97_0.jpg,97_0.jpg,g842,train
+Pressure Wounds,healing-pressure-ulcer-0013.jpg,healing-pressure-ulcer-0013.jpg,g854,test
+Pressure Wounds,sloughy-presure-ulcer-0020.jpg,sloughy-presure-ulcer-0020.jpg,g962,train
+Pressure Wounds,48_1.jpg,48_1.jpg,g770,test
+Pressure Wounds,mirrored_25_0.jpg,25_0.jpg,g737,test
+Pressure Wounds,mirrored_89_0.jpg,89_0.jpg,g833,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0020.jpg,superficial-pressure-ulcer0020.jpg,g981,train
+Pressure Wounds,mirrored_18_0.jpg,18_0.jpg,g728,train
+Pressure Wounds,46_0.jpg,46_0.jpg,g767,test
+Pressure Wounds,pressure-ulcer-on-head-006.jpg,pressure-ulcer-on-head-006.jpg,g924,val
+Pressure Wounds,82_3.jpg,82_3.jpg,g826,test
+Pressure Wounds,mirrored_65_0.jpg,65_0.jpg,g795,test
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0015.jpg,necrotic-pressure-ulcer-0015.jpg,g885,val
+Pressure Wounds,61_0.jpg,61_0.jpg,g791,train
+Pressure Wounds,81_1.jpg,81_1.jpg,g820,test
+Pressure Wounds,mirrored_75_0.jpg,75_0.jpg,g808,val
+Pressure Wounds,mirrored_99_0.jpg,99_0.jpg,g844,train
+Pressure Wounds,undermining0003.jpg,undermining0003.jpg,g996,val
+Pressure Wounds,mirrored_18_1.jpg,18_1.jpg,g729,val
+Pressure Wounds,healing-presure-ulcer-0012.jpg,healing-presure-ulcer-0012.jpg,g871,test
+Pressure Wounds,mirrored_healing-pressure-ulcer-0015.jpg,healing-pressure-ulcer-0015.jpg,g856,val
+Pressure Wounds,mirrored_98_0.jpg,98_0.jpg,g843,test
+Pressure Wounds,43_0.jpg,43_0.jpg,g764,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0021.jpg,superficial-pressure-ulcer0021.jpg,g982,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0031.jpg,pressure-ulcer-on-foot-0031.jpg,g911,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0006.jpg,superficial-pressure-ulcer0006.jpg,g969,train
+Pressure Wounds,92_0.jpg,92_0.jpg,g837,val
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0016.jpg,necrotic-pressure-ulcer-0016.jpg,g886,train
+Pressure Wounds,49_0.jpg,49_0.jpg,g773,train
+Pressure Wounds,undermining0018.jpg,undermining0018.jpg,g1010,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0002.jpg,sloughy-pressure-ulcer-0002.jpg,g930,train
+Pressure Wounds,75_2.jpg,75_2.jpg,g810,train
+Pressure Wounds,mirrored_treating--pressure-ulcers008.jpg,treating--pressure-ulcers008.jpg,g991,val
+Pressure Wounds,74_0.jpg,74_0.jpg,g807,train
+Pressure Wounds,69_0.jpg,69_0.jpg,g799,val
+Pressure Wounds,72_1.jpg,72_1.jpg,g805,test
+Pressure Wounds,52_0.jpg,52_0.jpg,g780,train
+Pressure Wounds,pressure-ulcer-on-foot-0011.jpg,pressure-ulcer-on-foot-0011.jpg,g896,train
+Pressure Wounds,healing-pressure-ulcer-0030.jpg,healing-pressure-ulcer-0030.jpg,g868,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0005.jpg,sloughy-pressure-ulcer-0005.jpg,g932,train
+Pressure Wounds,mirrored_75_2.jpg,75_2.jpg,g810,train
+Pressure Wounds,superficial-pressure-ulcer0020.jpg,superficial-pressure-ulcer0020.jpg,g981,train
+Pressure Wounds,mirrored_treating--pressure-ulcers0001.jpg,treating--pressure-ulcers0001.jpg,g986,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0031.jpg,healing-pressure-ulcer-0031.jpg,g869,train
+Pressure Wounds,75_1.jpg,75_1.jpg,g809,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0011.jpg,superficial-pressure-ulcer0011.jpg,g974,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0032.jpg,sloughy-pressure-ulcer-0032.jpg,g957,val
+Pressure Wounds,sloughy-pressure-ulcer-0035.jpg,sloughy-pressure-ulcer-0035.jpg,g959,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0011.jpg,pressure-ulcer-on-foot-0011.jpg,g896,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0009.jpg,superficial-pressure-ulcer0009.jpg,g972,train
+Pressure Wounds,mirrored_54_0.jpg,54_0.jpg,g782,train
+Pressure Wounds,superficial-pressure-ulcer0024.jpg,superficial-pressure-ulcer0024.jpg,g985,train
+Pressure Wounds,sloughy-pressure-ulcer-0032.jpg,sloughy-pressure-ulcer-0032.jpg,g957,val
+Pressure Wounds,mirrored_48_0.jpg,48_0.jpg,g769,train
+Pressure Wounds,85_0.jpg,85_0.jpg,g829,train
+Pressure Wounds,77_0.jpg,77_0.jpg,g813,val
+Pressure Wounds,mirrored_treating--pressure-ulcers0007.jpg,treating--pressure-ulcers0007.jpg,g989,train
+Pressure Wounds,pressure-ulcer-on-neck-004.jpg,pressure-ulcer-on-neck-004.jpg,g928,train
+Pressure Wounds,necrotic-pressure-ulcer-0001.jpg,necrotic-pressure-ulcer-0001.jpg,g875,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0006.jpg,healing-pressure-ulcer-0006.jpg,g850,train
+Pressure Wounds,sloughy-pressure-ulcer-0029.jpg,sloughy-pressure-ulcer-0029.jpg,g954,test
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0013.jpg,sloughy-pressure-ulcer-0013.jpg,g939,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0009.jpg,necrotic-pressure-ulcer-0009.jpg,g881,val
+Pressure Wounds,mirrored_86_0.jpg,86_0.jpg,g830,train
+Pressure Wounds,undermining0002.jpg,undermining0002.jpg,g995,train
+Pressure Wounds,51_0.jpg,51_0.jpg,g779,train
+Pressure Wounds,healing-pressure-ulcer-0023.jpg,healing-pressure-ulcer-0023.jpg,g863,val
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0006.jpg,necrotic-pressure-ulcer-0006.jpg,g878,train
+Pressure Wounds,64_0.jpg,64_0.jpg,g794,train
+Pressure Wounds,59_0.jpg,59_0.jpg,g787,train
+Pressure Wounds,mirrored_undermining0011.jpg,undermining0011.jpg,g1003,train
+Pressure Wounds,pressure-ulcer-on-foot-0039.jpg,pressure-ulcer-on-foot-0039.jpg,g913,train
+Pressure Wounds,81_3.jpg,81_3.jpg,g822,val
+Pressure Wounds,mirrored_superficial-pressure-ulcer0024.jpg,superficial-pressure-ulcer0024.jpg,g985,train
+Pressure Wounds,mirrored_sloughy-pressure-ulcer-0037.jpg,sloughy-pressure-ulcer-0037.jpg,g960,train
+Pressure Wounds,pressure-ulcer-on-foot-0019.jpg,pressure-ulcer-on-foot-0019.jpg,g901,train
+Pressure Wounds,49_1.jpg,49_1.jpg,g774,val
+Pressure Wounds,26_1.jpg,26_1.jpg,g743,train
+Pressure Wounds,necrotic-pressure-ulcer-0008.jpg,necrotic-pressure-ulcer-0008.jpg,g880,train
+Pressure Wounds,mirrored_healing-pressure-ulcer-0016.jpg,healing-pressure-ulcer-0016.jpg,g857,train
+Pressure Wounds,sloughy-pressure-ulcer-0018.jpg,sloughy-pressure-ulcer-0018.jpg,g944,test
+Pressure Wounds,38_0.jpg,38_0.jpg,g756,train
+Pressure Wounds,mirrored_49_2.jpg,49_2.jpg,g775,train
+Pressure Wounds,pressure-ulcer-on-neck-001.jpg,pressure-ulcer-on-neck-001.jpg,g926,train
+Pressure Wounds,mirrored_undermining0019.jpg,undermining0019.jpg,g1011,train
+Pressure Wounds,82_0.jpg,82_0.jpg,g823,test
+Pressure Wounds,sloughy-pressure-ulcer-0010.jpg,sloughy-pressure-ulcer-0010.jpg,g936,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0046.jpg,pressure-ulcer-on-foot-0046.jpg,g919,train
+Pressure Wounds,mirrored_undermining0016.jpg,undermining0016.jpg,g1008,train
+Pressure Wounds,pressure-ulcer-on-foot-0016.jpg,pressure-ulcer-on-foot-0016.jpg,g898,train
+Pressure Wounds,4_0.jpg,4_0.jpg,g777,train
+Pressure Wounds,84_0.jpg,84_0.jpg,g828,train
+Pressure Wounds,sloughy-pressure-ulcer-0024.jpg,sloughy-pressure-ulcer-0024.jpg,g949,train
+Pressure Wounds,mirrored_superficial-pressure-ulcer0019.jpg,superficial-pressure-ulcer0019.jpg,g980,train
+Pressure Wounds,96_0.jpg,96_0.jpg,g841,test
+Pressure Wounds,44_0.jpg,44_0.jpg,g765,train
+Pressure Wounds,mirrored_81_1.jpg,81_1.jpg,g820,test
+Pressure Wounds,undermining0015.jpg,undermining0015.jpg,g1007,train
+Pressure Wounds,18_0.jpg,18_0.jpg,g728,train
+Pressure Wounds,mirrored_necrotic-pressure-ulcer-0008.jpg,necrotic-pressure-ulcer-0008.jpg,g880,train
+Pressure Wounds,mirrored_62_0.jpg,62_0.jpg,g792,train
+Pressure Wounds,mirrored_pressure-ulcer-on-foot-0042.jpg,pressure-ulcer-on-foot-0042.jpg,g915,val
+Pressure Wounds,17_0.jpg,17_0.jpg,g727,test
+Pressure Wounds,healing-pressure-ulcer-0001.jpg,healing-pressure-ulcer-0001.jpg,g846,train
+Pressure Wounds,25_1.jpg,25_1.jpg,g738,test
+Pressure Wounds,82_1.jpg,82_1.jpg,g824,train
+Pressure Wounds,mirrored_17_0.jpg,17_0.jpg,g727,test
+Pressure Wounds,mirrored_72_1.jpg,72_1.jpg,g805,test
+Pressure Wounds,superficial-pressure-ulcer0001.jpg,superficial-pressure-ulcer0001.jpg,g964,train
+Pressure Wounds,9_0.jpg,9_0.jpg,g845,test
+Pressure Wounds,healing-pressure-ulcer-0019.jpg,healing-pressure-ulcer-0019.jpg,g860,train
+Pressure Wounds,mirrored_88_0.jpg,88_0.jpg,g832,train
+Surgical Wounds,orthopaedic-wound-1-5.jpg,orthopaedic-wound-1-5.jpg,g1186,train
+Surgical Wounds,77_0.jpg,77_0.jpg,g1148,train
+Surgical Wounds,mirrored_10_0.jpg,10_0.jpg,g1023,test
+Surgical Wounds,mirrored_orthopaedic-wound-4.jpg,orthopaedic-wound-4.jpg,g1214,train
+Surgical Wounds,mirrored_20_1.jpg,20_1.jpg,g1063,train
+Surgical Wounds,orthopaedic-wound-5.jpg,orthopaedic-wound-5.jpg,g1215,test
+Surgical Wounds,18_0.jpg,18_0.jpg,g1058,train
+Surgical Wounds,mirrored_17_1.jpg,17_1.jpg,g1057,test
+Surgical Wounds,mirrored_123_0.jpg,123_0.jpg,g1042,val
+Surgical Wounds,orthopaedic-wound-13-3.jpg,orthopaedic-wound-13-3.jpg,g1197,val
+Surgical Wounds,mirrored_orthopaedic-wound-7.jpg,orthopaedic-wound-7.jpg,g1217,train
+Surgical Wounds,mirrored_79_0.jpg,79_0.jpg,g1151,train
+Surgical Wounds,mirrored_55_0.jpg,55_0.jpg,g1110,train
+Surgical Wounds,mirrored_77_1.jpg,77_1.jpg,g1149,train
+Surgical Wounds,108_0.jpg,108_0.jpg,g1021,train
+Surgical Wounds,orthopaedic-wound-1-12.jpg,orthopaedic-wound-1-12.jpg,g1180,train
+Surgical Wounds,26_1.jpg,26_1.jpg,g1072,train
+Surgical Wounds,24_1.jpg,24_1.jpg,g1069,train
+Surgical Wounds,orthopaedic-wound-1-7.jpg,orthopaedic-wound-1-7.jpg,g1188,train
+Surgical Wounds,mirrored_orthopaedic-wound-17-1.jpg,orthopaedic-wound-17-1.jpg,g1201,train
+Surgical Wounds,23_1.jpg,23_1.jpg,g1067,train
+Surgical Wounds,57_0.jpg,57_0.jpg,g1112,train
+Surgical Wounds,mirrored_76_6.jpg,76_6.jpg,g1147,train
+Surgical Wounds,orthopaedic-wound-13-2.jpg,orthopaedic-wound-13-2.jpg,g1196,train
+Surgical Wounds,119_0.jpg,119_0.jpg,g1035,val
+Surgical Wounds,mirrored_106_0.jpg,106_0.jpg,g1019,test
+Surgical Wounds,mirrored_51_1.jpg,51_1.jpg,g1105,train
+Surgical Wounds,mirrored_74_0.jpg,74_0.jpg,g1138,train
+Surgical Wounds,orthopaedic-wound-13-1.jpg,orthopaedic-wound-13-1.jpg,g1195,train
+Surgical Wounds,mirrored_46_0.jpg,46_0.jpg,g1096,test
+Surgical Wounds,100_0.jpg,100_0.jpg,g1013,val
+Surgical Wounds,54_0.jpg,54_0.jpg,g1109,train
+Surgical Wounds,60_0.jpg,60_0.jpg,g1118,val
+Surgical Wounds,mirrored_33_0.jpg,33_0.jpg,g1081,test
+Surgical Wounds,mirrored_36_0.jpg,36_0.jpg,g1084,test
+Surgical Wounds,62_0.jpg,62_0.jpg,g1121,train
+Surgical Wounds,73_0.jpg,73_0.jpg,g1137,train
+Surgical Wounds,mirrored_116_0.jpg,116_0.jpg,g1032,train
+Surgical Wounds,orthopaedic-wound-1-2.jpg,orthopaedic-wound-1-2.jpg,g1184,train
+Surgical Wounds,mirrored_108_0.jpg,108_0.jpg,g1021,train
+Surgical Wounds,mirrored_57_0.jpg,57_0.jpg,g1112,train
+Surgical Wounds,103_0.jpg,103_0.jpg,g1016,train
+Surgical Wounds,111_1.jpg,111_1.jpg,g1027,train
+Surgical Wounds,mirrored_91_0.jpg,91_0.jpg,g1167,test
+Surgical Wounds,8_1.jpg,8_1.jpg,g1165,train
+Surgical Wounds,mirrored_12_0.jpg,12_0.jpg,g1048,train
+Surgical Wounds,5_2.jpg,5_2.jpg,g1117,val
+Surgical Wounds,124_0.jpg,124_0.jpg,g1043,train
+Surgical Wounds,mirrored_65_0.jpg,65_0.jpg,g1125,val
+Surgical Wounds,78_0.jpg,78_0.jpg,g1150,train
+Surgical Wounds,mirrored_76_3.jpg,76_3.jpg,g1144,train
+Surgical Wounds,mirrored_6_1.jpg,6_1.jpg,g1133,train
+Surgical Wounds,51_0.jpg,51_0.jpg,g1104,train
+Surgical Wounds,mirrored_122_0.jpg,122_0.jpg,g1041,train
+Surgical Wounds,mirrored_121_0.jpg,121_0.jpg,g1040,train
+Surgical Wounds,orthopaedic-wound-9-3.jpg,orthopaedic-wound-9-3.jpg,g1222,train
+Surgical Wounds,120_0.jpg,120_0.jpg,g1039,val
+Surgical Wounds,mirrored_14_0.jpg,14_0.jpg,g1051,train
+Surgical Wounds,mirrored_1_0.jpg,1_0.jpg,g1061,train
+Surgical Wounds,orthopaedic-wound-1-10.jpg,orthopaedic-wound-1-10.jpg,g1178,val
+Surgical Wounds,mirrored_48_0.jpg,48_0.jpg,g1098,val
+Surgical Wounds,101_0.jpg,101_0.jpg,g1014,train
+Surgical Wounds,mirrored_50_0.jpg,50_0.jpg,g1102,train
+Surgical Wounds,59_0.jpg,59_0.jpg,g1114,train
+Surgical Wounds,mirrored_87_1.jpg,87_1.jpg,g1161,test
+Surgical Wounds,mirrored_124_0.jpg,124_0.jpg,g1043,train
+Surgical Wounds,39_0.jpg,39_0.jpg,g1088,train
+Surgical Wounds,orthopaedic-wound-4.jpg,orthopaedic-wound-4.jpg,g1214,train
+Surgical Wounds,71_0.jpg,71_0.jpg,g1135,train
+Surgical Wounds,orthopaedic-wound-1-4.jpg,orthopaedic-wound-1-4.jpg,g1185,train
+Surgical Wounds,mirrored_orthopaedic-wound-8.jpg,orthopaedic-wound-8.jpg,g1218,train
+Surgical Wounds,orthopaedic-wound-15.jpg,orthopaedic-wound-15.jpg,g1199,train
+Surgical Wounds,88_0.jpg,88_0.jpg,g1162,train
+Surgical Wounds,16_0.jpg,16_0.jpg,g1054,val
+Surgical Wounds,orthopaedic-wound-3-2.jpg,orthopaedic-wound-3-2.jpg,g1213,train
+Surgical Wounds,mirrored_orthopaedic-wound-9-0.jpg,orthopaedic-wound-9-0.jpg,g1219,val
+Surgical Wounds,116_0.jpg,116_0.jpg,g1032,train
+Surgical Wounds,mirrored_orthopaedic-wound-1-10.jpg,orthopaedic-wound-1-10.jpg,g1178,val
+Surgical Wounds,mirrored_5_2.jpg,5_2.jpg,g1117,val
+Surgical Wounds,mirrored_95_0.jpg,95_0.jpg,g1171,train
+Surgical Wounds,orthopaedic-wound-18.jpg,orthopaedic-wound-18.jpg,g1203,test
+Surgical Wounds,74_0.jpg,74_0.jpg,g1138,train
+Surgical Wounds,104_0.jpg,104_0.jpg,g1017,train
+Surgical Wounds,mirrored_orthopaedic-wound-3-0-.jpg,orthopaedic-wound-3-0-.jpg,g1211,train
+Surgical Wounds,79_0.jpg,79_0.jpg,g1151,train
+Surgical Wounds,orthopaedic-wound-6.jpg,orthopaedic-wound-6.jpg,g1216,train
+Surgical Wounds,mirrored_orthopaedic-wound-1-8.jpg,orthopaedic-wound-1-8.jpg,g1189,train
+Surgical Wounds,mirrored_5_0.jpg,5_0.jpg,g1115,train
+Surgical Wounds,mirrored_orthopaedic-wound-3-2.jpg,orthopaedic-wound-3-2.jpg,g1213,train
+Surgical Wounds,11_2.jpg,11_2.jpg,g1038,train
+Surgical Wounds,mirrored_orthopaedic-wound-1-9.jpg,orthopaedic-wound-1-9.jpg,g1190,train
+Surgical Wounds,64_1.jpg,64_1.jpg,g1124,test
+Surgical Wounds,66_0.jpg,66_0.jpg,g1126,test
+Surgical Wounds,mirrored_29_0.jpg,29_0.jpg,g1075,train
+Surgical Wounds,19_1.jpg,19_1.jpg,g1060,train
+Surgical Wounds,mirrored_49_0.jpg,49_0.jpg,g1099,val
+Surgical Wounds,mirrored_93_0.jpg,93_0.jpg,g1169,train
+Surgical Wounds,mirrored_orthopaedic-wound-13-0.jpg,orthopaedic-wound-13-0.jpg,g1194,train
+Surgical Wounds,mirrored_orthopaedic-wound-1-16.jpg,orthopaedic-wound-1-16.jpg,g1183,train
+Surgical Wounds,mirrored_24_0.jpg,24_0.jpg,g1068,train
+Surgical Wounds,mirrored_orthopaedic-wound-9-3.jpg,orthopaedic-wound-9-3.jpg,g1222,train
+Surgical Wounds,42_0.jpg,42_0.jpg,g1092,train
+Surgical Wounds,12_0.jpg,12_0.jpg,g1048,train
+Surgical Wounds,64_0.jpg,64_0.jpg,g1123,train
+Surgical Wounds,76_2.jpg,76_2.jpg,g1143,train
+Surgical Wounds,mirrored_orthopaedic-wound-13-1.jpg,orthopaedic-wound-13-1.jpg,g1195,train
+Surgical Wounds,mirrored_42_0.jpg,42_0.jpg,g1092,train
+Surgical Wounds,20_0.jpg,20_0.jpg,g1062,train
+Surgical Wounds,109_0.jpg,109_0.jpg,g1022,val
+Surgical Wounds,98_0.jpg,98_0.jpg,g1174,train
+Surgical Wounds,orthopaedic-wound-2-3.jpg,orthopaedic-wound-2-3.jpg,g1207,train
+Surgical Wounds,mirrored_115_0.jpg,115_0.jpg,g1031,train
+Surgical Wounds,mirrored_13_0.jpg,13_0.jpg,g1049,train
+Surgical Wounds,mirrored_76_0.jpg,76_0.jpg,g1141,train
+Surgical Wounds,mirrored_47_0.jpg,47_0.jpg,g1097,train
+Surgical Wounds,106_0.jpg,106_0.jpg,g1019,test
+Surgical Wounds,mirrored_16_1.jpg,16_1.jpg,g1055,train
+Surgical Wounds,mirrored_orthopaedic-wound-1-12.jpg,orthopaedic-wound-1-12.jpg,g1180,train
+Surgical Wounds,mirrored_75_1.jpg,75_1.jpg,g1140,test
+Surgical Wounds,21_0.jpg,21_0.jpg,g1064,train
+Surgical Wounds,55_0.jpg,55_0.jpg,g1110,train
+Surgical Wounds,19_0.jpg,19_0.jpg,g1059,test
+Surgical Wounds,mirrored_98_0.jpg,98_0.jpg,g1174,train
+Surgical Wounds,orthopaedic-wound-3-0-.jpg,orthopaedic-wound-3-0-.jpg,g1211,train
+Surgical Wounds,mirrored_76_5.jpg,76_5.jpg,g1146,test
+Surgical Wounds,orthopaedic-wound-2-4.jpg,orthopaedic-wound-2-4.jpg,g1208,val
+Surgical Wounds,mirrored_35_0.jpg,35_0.jpg,g1083,train
+Surgical Wounds,orthopaedic-wound-9-2.jpg,orthopaedic-wound-9-2.jpg,g1221,train
+Surgical Wounds,102_0.jpg,102_0.jpg,g1015,train
+Surgical Wounds,mirrored_orthopaedic-wound-2-3.jpg,orthopaedic-wound-2-3.jpg,g1207,train
+Surgical Wounds,mirrored_orthopaedic-wound-16.jpg,orthopaedic-wound-16.jpg,g1200,train
+Surgical Wounds,75_0.jpg,75_0.jpg,g1139,val
+Surgical Wounds,mirrored_45_0.jpg,45_0.jpg,g1095,train
+Surgical Wounds,mirrored_94_0.jpg,94_0.jpg,g1170,train
+Surgical Wounds,mirrored_orthopaedic-wound-19.jpg,orthopaedic-wound-19.jpg,g1204,train
+Surgical Wounds,50_1.jpg,50_1.jpg,g1103,val
+Surgical Wounds,24_0.jpg,24_0.jpg,g1068,train
+Surgical Wounds,orthopaedic-wound-10.jpg,orthopaedic-wound-10.jpg,g1191,train
+Surgical Wounds,68_1.jpg,68_1.jpg,g1130,val
+Surgical Wounds,76_1.jpg,76_1.jpg,g1142,test
+Surgical Wounds,58_0.jpg,58_0.jpg,g1113,train
+Surgical Wounds,mirrored_34_0.jpg,34_0.jpg,g1082,test
+Surgical Wounds,105_0.jpg,105_0.jpg,g1018,test
+Surgical Wounds,85_0.jpg,85_0.jpg,g1158,train
+Surgical Wounds,mirrored_53_0.jpg,53_0.jpg,g1108,train
+Surgical Wounds,mirrored_92_0.jpg,92_0.jpg,g1168,test
+Surgical Wounds,mirrored_64_1.jpg,64_1.jpg,g1124,test
+Surgical Wounds,mirrored_107_0.jpg,107_0.jpg,g1020,train
+Surgical Wounds,mirrored_13_1.jpg,13_1.jpg,g1050,train
+Surgical Wounds,mirrored_orthopaedic-wound-9-1.jpg,orthopaedic-wound-9-1.jpg,g1220,val
+Surgical Wounds,1_0.jpg,1_0.jpg,g1061,train
+Surgical Wounds,mirrored_81_0.jpg,81_0.jpg,g1154,val
+Surgical Wounds,orthopaedic-wound-17-1.jpg,orthopaedic-wound-17-1.jpg,g1201,train
+Surgical Wounds,46_0.jpg,46_0.jpg,g1096,test
+Surgical Wounds,mirrored_orthopaedic-wound-3-1.jpg,orthopaedic-wound-3-1.jpg,g1212,val
+Surgical Wounds,mirrored_40_0.jpg,40_0.jpg,g1090,train
+Surgical Wounds,61_0.jpg,61_0.jpg,g1120,train
+Surgical Wounds,56_0.jpg,56_0.jpg,g1111,train
+Surgical Wounds,mirrored_97_0.jpg,97_0.jpg,g1173,train
+Surgical Wounds,110_1.jpg,110_1.jpg,g1025,train
+Surgical Wounds,11_1.jpg,11_1.jpg,g1037,train
+Surgical Wounds,mirrored_111_1.jpg,111_1.jpg,g1027,train
+Surgical Wounds,mirrored_76_4.jpg,76_4.jpg,g1145,val
+Surgical Wounds,67_1.jpg,67_1.jpg,g1128,train
+Surgical Wounds,33_0.jpg,33_0.jpg,g1081,test
+Surgical Wounds,125_0.jpg,125_0.jpg,g1044,train
+Surgical Wounds,6_0.jpg,6_0.jpg,g1132,val
+Surgical Wounds,28_0.jpg,28_0.jpg,g1074,train
+Surgical Wounds,mirrored_71_0.jpg,71_0.jpg,g1135,train
+Surgical Wounds,121_0.jpg,121_0.jpg,g1040,train
+Surgical Wounds,83_0.jpg,83_0.jpg,g1156,train
+Surgical Wounds,76_3.jpg,76_3.jpg,g1144,train
+Surgical Wounds,52_1.jpg,52_1.jpg,g1107,train
+Surgical Wounds,mirrored_7_0.jpg,7_0.jpg,g1152,test
+Surgical Wounds,mirrored_orthopaedic-wound-1-5.jpg,orthopaedic-wound-1-5.jpg,g1186,train
+Surgical Wounds,mirrored_8_0.jpg,8_0.jpg,g1164,test
+Surgical Wounds,mirrored_orthopaedic-wound-20.jpg,orthopaedic-wound-20.jpg,g1209,train
+Surgical Wounds,mirrored_77_0.jpg,77_0.jpg,g1148,train
+Surgical Wounds,13_0.jpg,13_0.jpg,g1049,train
+Surgical Wounds,mirrored_52_1.jpg,52_1.jpg,g1107,train
+Surgical Wounds,49_1.jpg,49_1.jpg,g1100,train
+Surgical Wounds,orthopaedic-wound-12.jpg,orthopaedic-wound-12.jpg,g1193,train
+Surgical Wounds,69_0.jpg,69_0.jpg,g1131,train
+Surgical Wounds,mirrored_125_0.jpg,125_0.jpg,g1044,train
+Surgical Wounds,mirrored_16_0.jpg,16_0.jpg,g1054,val
+Surgical Wounds,65_0.jpg,65_0.jpg,g1125,val
+Surgical Wounds,orthopaedic-wound-11.jpg,orthopaedic-wound-11.jpg,g1192,train
+Surgical Wounds,mirrored_orthopaedic-wound-2-4.jpg,orthopaedic-wound-2-4.jpg,g1208,val
+Surgical Wounds,mirrored_5_1.jpg,5_1.jpg,g1116,val
+Surgical Wounds,115_0.jpg,115_0.jpg,g1031,train
+Surgical Wounds,68_0.jpg,68_0.jpg,g1129,train
+Surgical Wounds,3_0.jpg,3_0.jpg,g1089,train
+Surgical Wounds,5_1.jpg,5_1.jpg,g1116,val
+Surgical Wounds,mirrored_110_0.jpg,110_0.jpg,g1024,train
+Surgical Wounds,mirrored_76_2.jpg,76_2.jpg,g1143,train
+Surgical Wounds,72_0.jpg,72_0.jpg,g1136,train
+Surgical Wounds,mirrored_37_0.jpg,37_0.jpg,g1085,train
+Surgical Wounds,mirrored_20_0.jpg,20_0.jpg,g1062,train
+Surgical Wounds,38_0.jpg,38_0.jpg,g1087,val
+Surgical Wounds,orthopaedic-wound-9-1.jpg,orthopaedic-wound-9-1.jpg,g1220,val
+Surgical Wounds,mirrored_37_1.jpg,37_1.jpg,g1085,train
+Surgical Wounds,mirrored_orthopaedic-wound-15.jpg,orthopaedic-wound-15.jpg,g1199,train
+Surgical Wounds,mirrored_67_0.jpg,67_0.jpg,g1127,test
+Surgical Wounds,mirrored_82_0.jpg,82_0.jpg,g1155,train
+Surgical Wounds,mirrored_68_0.jpg,68_0.jpg,g1129,train
+Surgical Wounds,60_1.jpg,60_1.jpg,g1119,val
+Surgical Wounds,mirrored_8_1.jpg,8_1.jpg,g1165,train
+Surgical Wounds,mirrored_orthopaedic-wound-2-1.jpg,orthopaedic-wound-2-1.jpg,g1205,test
+Surgical Wounds,23_0.jpg,23_0.jpg,g1066,train
+Surgical Wounds,mirrored_102_0.jpg,102_0.jpg,g1015,train
+Surgical Wounds,32_0.jpg,32_0.jpg,g1080,train
+Surgical Wounds,87_0.jpg,87_0.jpg,g1160,train
+Surgical Wounds,orthopaedic-wound-8.jpg,orthopaedic-wound-8.jpg,g1218,train
+Surgical Wounds,mirrored_86_0.jpg,86_0.jpg,g1159,train
+Surgical Wounds,110_0.jpg,110_0.jpg,g1024,train
+Surgical Wounds,mirrored_43_0.jpg,43_0.jpg,g1093,train
+Surgical Wounds,107_0.jpg,107_0.jpg,g1020,train
+Surgical Wounds,mirrored_19_1.jpg,19_1.jpg,g1060,train
+Surgical Wounds,10_0.jpg,10_0.jpg,g1023,test
+Surgical Wounds,84_0.jpg,84_0.jpg,g1157,train
+Surgical Wounds,mirrored_21_0.jpg,21_0.jpg,g1064,train
+Surgical Wounds,49_0.jpg,49_0.jpg,g1099,val
+Surgical Wounds,91_0.jpg,91_0.jpg,g1167,test
+Surgical Wounds,mirrored_73_0.jpg,73_0.jpg,g1137,train
+Surgical Wounds,96_0.jpg,96_0.jpg,g1172,train
+Surgical Wounds,mirrored_104_0.jpg,104_0.jpg,g1017,train
+Surgical Wounds,mirrored_60_1.jpg,60_1.jpg,g1119,val
+Surgical Wounds,orthopaedic-wound-1-9.jpg,orthopaedic-wound-1-9.jpg,g1190,train
+Surgical Wounds,mirrored_78_0.jpg,78_0.jpg,g1150,train
+Surgical Wounds,orthopaedic-wound-1-8.jpg,orthopaedic-wound-1-8.jpg,g1189,train
+Surgical Wounds,17_0.jpg,17_0.jpg,g1056,train
+Surgical Wounds,orthopaedic-wound-13-0.jpg,orthopaedic-wound-13-0.jpg,g1194,train
+Surgical Wounds,76_0.jpg,76_0.jpg,g1141,train
+Surgical Wounds,11_0.jpg,11_0.jpg,g1036,test
+Surgical Wounds,orthopaedic-wound-19.jpg,orthopaedic-wound-19.jpg,g1204,train
+Surgical Wounds,94_0.jpg,94_0.jpg,g1170,train
+Surgical Wounds,40_0.jpg,40_0.jpg,g1090,train
+Surgical Wounds,mirrored_orthopaedic-wound-1-13.jpg,orthopaedic-wound-1-13.jpg,g1181,test
+Surgical Wounds,126_0.jpg,126_0.jpg,g1045,train
+Surgical Wounds,mirrored_orthopaedic-wound-1-4.jpg,orthopaedic-wound-1-4.jpg,g1185,train
+Surgical Wounds,81_0.jpg,81_0.jpg,g1154,val
+Surgical Wounds,mirrored_62_0.jpg,62_0.jpg,g1121,train
+Surgical Wounds,20_1.jpg,20_1.jpg,g1063,train
+Surgical Wounds,mirrored_63_0.jpg,63_0.jpg,g1122,train
+Surgical Wounds,117_0.jpg,117_0.jpg,g1033,test
+Surgical Wounds,mirrored_22_0.jpg,22_0.jpg,g1065,train
+Surgical Wounds,37_0.jpg,37_0.jpg,g1085,train
+Surgical Wounds,mirrored_30_0.jpg,30_0.jpg,g1078,train
+Surgical Wounds,76_4.jpg,76_4.jpg,g1145,val
+Surgical Wounds,mirrored_3_0.jpg,3_0.jpg,g1089,train
+Surgical Wounds,mirrored_41_0.jpg,41_0.jpg,g1091,train
+Surgical Wounds,mirrored_orthopaedic-wound-12.jpg,orthopaedic-wound-12.jpg,g1193,train
+Surgical Wounds,25_0.jpg,25_0.jpg,g1070,train
+Surgical Wounds,mirrored_114_0.jpg,114_0.jpg,g1030,train
+Surgical Wounds,mirrored_70_0.jpg,70_0.jpg,g1134,test
+Surgical Wounds,mirrored_101_0.jpg,101_0.jpg,g1014,train
+Surgical Wounds,45_0.jpg,45_0.jpg,g1095,train
+Surgical Wounds,47_0.jpg,47_0.jpg,g1097,train
+Surgical Wounds,92_0.jpg,92_0.jpg,g1168,test
+Surgical Wounds,mirrored_orthopaedic-wound-5.jpg,orthopaedic-wound-5.jpg,g1215,test
+Surgical Wounds,orthopaedic-wound-9-0.jpg,orthopaedic-wound-9-0.jpg,g1219,val
+Surgical Wounds,122_0.jpg,122_0.jpg,g1041,train
+Surgical Wounds,mirrored_52_0.jpg,52_0.jpg,g1106,train
+Surgical Wounds,mirrored_25_0.jpg,25_0.jpg,g1070,train
+Surgical Wounds,mirrored_96_0.jpg,96_0.jpg,g1172,train
+Surgical Wounds,52_0.jpg,52_0.jpg,g1106,train
+Surgical Wounds,30_0.jpg,30_0.jpg,g1078,train
+Surgical Wounds,mirrored_110_1.jpg,110_1.jpg,g1025,train
+Surgical Wounds,mirrored_58_0.jpg,58_0.jpg,g1113,train
+Surgical Wounds,mirrored_38_0.jpg,38_0.jpg,g1087,val
+Surgical Wounds,mirrored_orthopaedic-wound-10.jpg,orthopaedic-wound-10.jpg,g1191,train
+Surgical Wounds,mirrored_64_0.jpg,64_0.jpg,g1123,train
+Surgical Wounds,99_0.jpg,99_0.jpg,g1023,test
+Surgical Wounds,orthopaedic-wound-1-15.jpg,orthopaedic-wound-1-15.jpg,g1182,val
+Surgical Wounds,mirrored_orthopaedic-wound-2-2.jpg,orthopaedic-wound-2-2.jpg,g1206,test
+Surgical Wounds,mirrored_18_0.jpg,18_0.jpg,g1058,train
+Surgical Wounds,mirrored_19_0.jpg,19_0.jpg,g1059,test
+Surgical Wounds,mirrored_60_0.jpg,60_0.jpg,g1118,val
+Surgical Wounds,mirrored_44_0.jpg,44_0.jpg,g1094,val
+Surgical Wounds,mirrored_orthopaedic-wound-1-15.jpg,orthopaedic-wound-1-15.jpg,g1182,val
+Surgical Wounds,95_0.jpg,95_0.jpg,g1171,train
+Surgical Wounds,mirrored_80_0.jpg,80_0.jpg,g1153,train
+Surgical Wounds,mirrored_83_0.jpg,83_0.jpg,g1156,train
+Surgical Wounds,31_0.jpg,31_0.jpg,g1079,train
+Surgical Wounds,mirrored_69_0.jpg,69_0.jpg,g1131,train
+Surgical Wounds,mirrored_39_0.jpg,39_0.jpg,g1088,train
+Surgical Wounds,orthopaedic-wound-2-2.jpg,orthopaedic-wound-2-2.jpg,g1206,test
+Surgical Wounds,mirrored_6_0.jpg,6_0.jpg,g1132,val
+Surgical Wounds,mirrored_117_0.jpg,117_0.jpg,g1033,test
+Surgical Wounds,mirrored_orthopaedic-wound-1-1.jpg,orthopaedic-wound-1-1.jpg,g1177,val
+Surgical Wounds,mirrored_4_0.jpg,4_0.jpg,g1101,train
+Surgical Wounds,70_0.jpg,70_0.jpg,g1134,test
+Surgical Wounds,36_0.jpg,36_0.jpg,g1084,test
+Surgical Wounds,orthopaedic-wound-1-1.jpg,orthopaedic-wound-1-1.jpg,g1177,val
+Surgical Wounds,mirrored_90_0.jpg,90_0.jpg,g1166,train
+Surgical Wounds,67_0.jpg,67_0.jpg,g1127,test
+Surgical Wounds,mirrored_54_0.jpg,54_0.jpg,g1109,train
+Surgical Wounds,mirrored_orthopaedic-wound-13-3.jpg,orthopaedic-wound-13-3.jpg,g1197,val
+Surgical Wounds,50_0.jpg,50_0.jpg,g1102,train
+Surgical Wounds,43_0.jpg,43_0.jpg,g1093,train
+Surgical Wounds,90_0.jpg,90_0.jpg,g1166,train
+Surgical Wounds,87_1.jpg,87_1.jpg,g1161,test
+Surgical Wounds,mirrored_66_0.jpg,66_0.jpg,g1126,test
+Surgical Wounds,mirrored_68_1.jpg,68_1.jpg,g1130,val
+Surgical Wounds,127_0.jpg,127_0.jpg,g1046,train
+Surgical Wounds,mirrored_111_0.jpg,111_0.jpg,g1026,val
+Surgical Wounds,9_0.jpg,9_0.jpg,g1176,train
+Surgical Wounds,17_1.jpg,17_1.jpg,g1057,test
+Surgical Wounds,mirrored_orthopaedic-wound-1-7.jpg,orthopaedic-wound-1-7.jpg,g1188,train
+Surgical Wounds,4_0.jpg,4_0.jpg,g1101,train
+Surgical Wounds,mirrored_32_0.jpg,32_0.jpg,g1080,train
+Surgical Wounds,13_1.jpg,13_1.jpg,g1050,train
+Surgical Wounds,34_0.jpg,34_0.jpg,g1082,test
+Surgical Wounds,29_0.jpg,29_0.jpg,g1075,train
+Surgical Wounds,5_0.jpg,5_0.jpg,g1115,train
+Surgical Wounds,mirrored_49_1.jpg,49_1.jpg,g1100,train
+Surgical Wounds,86_0.jpg,86_0.jpg,g1159,train
+Surgical Wounds,mirrored_88_0.jpg,88_0.jpg,g1162,train
+Surgical Wounds,63_0.jpg,63_0.jpg,g1122,train
+Surgical Wounds,orthopaedic-wound-1-11.jpg,orthopaedic-wound-1-11.jpg,g1179,train
+Surgical Wounds,76_5.jpg,76_5.jpg,g1146,test
+Surgical Wounds,76_6.jpg,76_6.jpg,g1147,train
+Surgical Wounds,27_0.jpg,27_0.jpg,g1073,train
+Surgical Wounds,mirrored_72_0.jpg,72_0.jpg,g1136,train
+Surgical Wounds,mirrored_128_0.jpg,128_0.jpg,g1047,train
+Surgical Wounds,orthopaedic-wound-2-1.jpg,orthopaedic-wound-2-1.jpg,g1205,test
+Surgical Wounds,mirrored_51_0.jpg,51_0.jpg,g1104,train
+Surgical Wounds,orthopaedic-wound-21.jpg,orthopaedic-wound-21.jpg,g1210,val
+Surgical Wounds,111_0.jpg,111_0.jpg,g1026,val
+Surgical Wounds,26_0.jpg,26_0.jpg,g1071,test
+Surgical Wounds,75_1.jpg,75_1.jpg,g1140,test
+Surgical Wounds,82_0.jpg,82_0.jpg,g1155,train
+Surgical Wounds,97_0.jpg,97_0.jpg,g1173,train
+Surgical Wounds,mirrored_15_0.jpg,15_0.jpg,g1052,train
+Surgical Wounds,mirrored_orthopaedic-wound-14.jpg,orthopaedic-wound-14.jpg,g1198,train
+Surgical Wounds,mirrored_61_0.jpg,61_0.jpg,g1120,train
+Surgical Wounds,35_0.jpg,35_0.jpg,g1083,train
+Surgical Wounds,mirrored_76_1.jpg,76_1.jpg,g1142,test
+Surgical Wounds,15_0.jpg,15_0.jpg,g1052,train
+Surgical Wounds,orthopaedic-wound-1-13.jpg,orthopaedic-wound-1-13.jpg,g1181,test
+Surgical Wounds,mirrored_120_0.jpg,120_0.jpg,g1039,val
+Surgical Wounds,mirrored_11_2.jpg,11_2.jpg,g1038,train
+Surgical Wounds,mirrored_31_0.jpg,31_0.jpg,g1079,train
+Surgical Wounds,41_0.jpg,41_0.jpg,g1091,train
+Surgical Wounds,mirrored_85_0.jpg,85_0.jpg,g1158,train
+Surgical Wounds,113_0.jpg,113_0.jpg,g1029,train
+Surgical Wounds,mirrored_75_0.jpg,75_0.jpg,g1139,val
+Surgical Wounds,mirrored_126_0.jpg,126_0.jpg,g1045,train
+Surgical Wounds,mirrored_118_0.jpg,118_0.jpg,g1034,train
+Surgical Wounds,mirrored_11_0.jpg,11_0.jpg,g1036,test
+Surgical Wounds,mirrored_orthopaedic-wound-1-11.jpg,orthopaedic-wound-1-11.jpg,g1179,train
+Surgical Wounds,6_1.jpg,6_1.jpg,g1133,train
+Surgical Wounds,128_0.jpg,128_0.jpg,g1047,train
+Surgical Wounds,2_0.jpg,2_0.jpg,g1077,test
+Surgical Wounds,114_0.jpg,114_0.jpg,g1030,train
+Surgical Wounds,mirrored_27_0.jpg,27_0.jpg,g1073,train
+Surgical Wounds,mirrored_orthopaedic-wound-21.jpg,orthopaedic-wound-21.jpg,g1210,val
+Surgical Wounds,mirrored_87_0.jpg,87_0.jpg,g1160,train
+Surgical Wounds,37_1.jpg,37_1.jpg,g1085,train
+Surgical Wounds,112_0.jpg,112_0.jpg,g1028,train
+Surgical Wounds,44_0.jpg,44_0.jpg,g1094,val
+Surgical Wounds,mirrored_orthopaedic-wound-13-2.jpg,orthopaedic-wound-13-2.jpg,g1196,train
+Surgical Wounds,mirrored_56_0.jpg,56_0.jpg,g1111,train
+Surgical Wounds,mirrored_119_0.jpg,119_0.jpg,g1035,val
+Surgical Wounds,mirrored_17_0.jpg,17_0.jpg,g1056,train
+Surgical Wounds,mirrored_99_0.jpg,99_0.jpg,g1023,test
+Surgical Wounds,mirrored_orthopaedic-wound-11.jpg,orthopaedic-wound-11.jpg,g1192,train
+Surgical Wounds,14_0.jpg,14_0.jpg,g1051,train
+Surgical Wounds,123_0.jpg,123_0.jpg,g1042,val
+Surgical Wounds,mirrored_9_0.jpg,9_0.jpg,g1176,train
+Surgical Wounds,80_0.jpg,80_0.jpg,g1153,train
+Surgical Wounds,mirrored_26_0.jpg,26_0.jpg,g1071,test
+Surgical Wounds,mirrored_89_0.jpg,89_0.jpg,g1163,test
+Surgical Wounds,mirrored_113_0.jpg,113_0.jpg,g1029,train
+Surgical Wounds,orthopaedic-wound-17-2.jpg,orthopaedic-wound-17-2.jpg,g1202,train
+Surgical Wounds,118_0.jpg,118_0.jpg,g1034,train
+Surgical Wounds,orthopaedic-wound-1-6.jpg,orthopaedic-wound-1-6.jpg,g1187,test
+Surgical Wounds,mirrored_112_0.jpg,112_0.jpg,g1028,train
+Surgical Wounds,mirrored_29_1.jpg,29_1.jpg,g1076,train
+Surgical Wounds,mirrored_orthopaedic-wound-17-2.jpg,orthopaedic-wound-17-2.jpg,g1202,train
+Surgical Wounds,48_0.jpg,48_0.jpg,g1098,val
+Surgical Wounds,mirrored_23_1.jpg,23_1.jpg,g1067,train
+Surgical Wounds,mirrored_orthopaedic-wound-6.jpg,orthopaedic-wound-6.jpg,g1216,train
+Surgical Wounds,orthopaedic-wound-14.jpg,orthopaedic-wound-14.jpg,g1198,train
+Surgical Wounds,mirrored_2_0.jpg,2_0.jpg,g1077,test
+Surgical Wounds,93_0.jpg,93_0.jpg,g1169,train
+Surgical Wounds,8_0.jpg,8_0.jpg,g1164,test
+Surgical Wounds,mirrored_orthopaedic-wound-1-6.jpg,orthopaedic-wound-1-6.jpg,g1187,test
+Surgical Wounds,mirrored_103_0.jpg,103_0.jpg,g1016,train
+Surgical Wounds,orthopaedic-wound-16.jpg,orthopaedic-wound-16.jpg,g1200,train
+Surgical Wounds,22_0.jpg,22_0.jpg,g1065,train
+Surgical Wounds,mirrored_100_0.jpg,100_0.jpg,g1013,val
+Surgical Wounds,89_0.jpg,89_0.jpg,g1163,test
+Surgical Wounds,mirrored_67_1.jpg,67_1.jpg,g1128,train
+Surgical Wounds,51_1.jpg,51_1.jpg,g1105,train
+Surgical Wounds,mirrored_84_0.jpg,84_0.jpg,g1157,train
+Surgical Wounds,mirrored_24_1.jpg,24_1.jpg,g1069,train
+Surgical Wounds,15_1.jpg,15_1.jpg,g1053,train
+Surgical Wounds,mirrored_23_0.jpg,23_0.jpg,g1066,train
+Surgical Wounds,mirrored_orthopaedic-wound-9-2.jpg,orthopaedic-wound-9-2.jpg,g1221,train
+Surgical Wounds,16_1.jpg,16_1.jpg,g1055,train
+Surgical Wounds,77_1.jpg,77_1.jpg,g1149,train
+Surgical Wounds,mirrored_59_0.jpg,59_0.jpg,g1114,train
+Surgical Wounds,orthopaedic-wound-7.jpg,orthopaedic-wound-7.jpg,g1217,train
+Surgical Wounds,orthopaedic-wound-20.jpg,orthopaedic-wound-20.jpg,g1209,train
+Surgical Wounds,mirrored_orthopaedic-wound-18.jpg,orthopaedic-wound-18.jpg,g1203,test
+Surgical Wounds,mirrored_50_1.jpg,50_1.jpg,g1103,val
+Surgical Wounds,53_0.jpg,53_0.jpg,g1108,train
+Surgical Wounds,mirrored_109_0.jpg,109_0.jpg,g1022,val
+Surgical Wounds,mirrored_127_0.jpg,127_0.jpg,g1046,train
+Surgical Wounds,mirrored_28_0.jpg,28_0.jpg,g1074,train
+Surgical Wounds,orthopaedic-wound-1-16.jpg,orthopaedic-wound-1-16.jpg,g1183,train
+Surgical Wounds,mirrored_15_1.jpg,15_1.jpg,g1053,train
+Surgical Wounds,mirrored_26_1.jpg,26_1.jpg,g1072,train
+Surgical Wounds,mirrored_11_1.jpg,11_1.jpg,g1037,train
+Surgical Wounds,orthopaedic-wound-3-1.jpg,orthopaedic-wound-3-1.jpg,g1212,val
+Surgical Wounds,29_1.jpg,29_1.jpg,g1076,train
+Surgical Wounds,7_0.jpg,7_0.jpg,g1152,test
+Surgical Wounds,mirrored_105_0.jpg,105_0.jpg,g1018,test
+Surgical Wounds,mirrored_orthopaedic-wound-1-2.jpg,orthopaedic-wound-1-2.jpg,g1184,train
+Venous Wounds,mirrored_67_0.jpg,67_0.jpg,g1414,train
+Venous Wounds,154_0.jpg,154_0.jpg,g1314,val
+Venous Wounds,113_0.jpg,113_0.jpg,g1245,train
+Venous Wounds,9_0.jpg,9_0.jpg,g1469,val
+Venous Wounds,30_0.jpg,30_0.jpg,g1339,val
+Venous Wounds,60_1.jpg,60_1.jpg,g1405,train
+Venous Wounds,108_1.jpg,108_1.jpg,g1236,train
+Venous Wounds,mirrored_56_0.jpg,56_0.jpg,g1397,test
+Venous Wounds,mirrored_64_0.jpg,64_0.jpg,g1410,train
+Venous Wounds,mirrored_71_0.jpg,71_0.jpg,g1424,train
+Venous Wounds,mirrored_131_0.jpg,131_0.jpg,g1278,train
+Venous Wounds,3_0.jpg,3_0.jpg,g1355,train
+Venous Wounds,mirrored_5_0.jpg,5_0.jpg,g1402,val
+Venous Wounds,mirrored_125_0.jpg,125_0.jpg,g1272,train
+Venous Wounds,45_0.jpg,45_0.jpg,g1373,test
+Venous Wounds,138_1.jpg,138_1.jpg,g1287,val
+Venous Wounds,37_1.jpg,37_1.jpg,g1348,train
+Venous Wounds,mirrored_40_1.jpg,40_1.jpg,g1357,train
+Venous Wounds,36_0.jpg,36_0.jpg,g1346,val
+Venous Wounds,129_0.jpg,129_0.jpg,g1276,train
+Venous Wounds,mirrored_82_0.jpg,82_0.jpg,g1441,train
+Venous Wounds,mirrored_134_1.jpg,134_1.jpg,g1282,test
+Venous Wounds,mirrored_37_3.jpg,37_3.jpg,g1350,test
+Venous Wounds,143_0.jpg,143_0.jpg,g1295,train
+Venous Wounds,mirrored_61_0.jpg,61_0.jpg,g1406,train
+Venous Wounds,mirrored_78_1.jpg,78_1.jpg,g1433,train
+Venous Wounds,mirrored_138_1.jpg,138_1.jpg,g1287,val
+Venous Wounds,56_1.jpg,56_1.jpg,g1398,val
+Venous Wounds,mirrored_138_0.jpg,138_0.jpg,g1286,train
+Venous Wounds,75_1.jpg,75_1.jpg,g1429,train
+Venous Wounds,mirrored_73_0.jpg,73_0.jpg,g1426,train
+Venous Wounds,6_3.jpg,6_3.jpg,g1422,train
+Venous Wounds,mirrored_111_0.jpg,111_0.jpg,g1243,test
+Venous Wounds,66_0.jpg,66_0.jpg,g1413,train
+Venous Wounds,mirrored_47_2.jpg,47_2.jpg,g1380,train
+Venous Wounds,7_0.jpg,7_0.jpg,g1437,train
+Venous Wounds,122_0.jpg,122_0.jpg,g1266,test
+Venous Wounds,mirrored_53_4.jpg,53_4.jpg,g1393,test
+Venous Wounds,mirrored_11_1.jpg,11_1.jpg,g1259,test
+Venous Wounds,mirrored_149_0.jpg,149_0.jpg,g1305,train
+Venous Wounds,71_0.jpg,71_0.jpg,g1424,train
+Venous Wounds,151_1.jpg,151_1.jpg,g1310,train
+Venous Wounds,47_1.jpg,47_1.jpg,g1379,test
+Venous Wounds,mirrored_76_0.jpg,76_0.jpg,g1430,train
+Venous Wounds,13_0.jpg,13_0.jpg,g1289,train
+Venous Wounds,mirrored_38_1.jpg,38_1.jpg,g1352,train
+Venous Wounds,mirrored_40_6.jpg,40_6.jpg,g1362,test
+Venous Wounds,141_0.jpg,141_0.jpg,g1292,train
+Venous Wounds,146_0.jpg,146_0.jpg,g1302,train
+Venous Wounds,mirrored_6_3.jpg,6_3.jpg,g1422,train
+Venous Wounds,mirrored_108_0.jpg,108_0.jpg,g1235,val
+Venous Wounds,mirrored_133_0.jpg,133_0.jpg,g1280,train
+Venous Wounds,110_0.jpg,110_0.jpg,g1239,train
+Venous Wounds,85_0.jpg,85_0.jpg,g1444,train
+Venous Wounds,1_0.jpg,1_0.jpg,g1324,val
+Venous Wounds,60_0.jpg,60_0.jpg,g1404,train
+Venous Wounds,38_1.jpg,38_1.jpg,g1352,train
+Venous Wounds,mirrored_38_0.jpg,38_0.jpg,g1351,train
+Venous Wounds,mirrored_29_0.jpg,29_0.jpg,g1337,train
+Venous Wounds,mirrored_53_0.jpg,53_0.jpg,g1389,train
+Venous Wounds,mirrored_122_1.jpg,122_1.jpg,g1267,test
+Venous Wounds,89_0.jpg,89_0.jpg,g1452,train
+Venous Wounds,mirrored_67_1.jpg,67_1.jpg,g1415,val
+Venous Wounds,mirrored_123_0.jpg,123_0.jpg,g1270,train
+Venous Wounds,mirrored_74_0.jpg,74_0.jpg,g1427,train
+Venous Wounds,4_0.jpg,4_0.jpg,g1383,train
+Venous Wounds,mirrored_46_3.jpg,46_3.jpg,g1377,train
+Venous Wounds,mirrored_22_0.jpg,22_0.jpg,g1327,train
+Venous Wounds,70_0.jpg,70_0.jpg,g1423,train
+Venous Wounds,139_0.jpg,139_0.jpg,g1288,test
+Venous Wounds,mirrored_136_0.jpg,136_0.jpg,g1283,val
+Venous Wounds,118_3.jpg,118_3.jpg,g1256,train
+Venous Wounds,6_1.jpg,6_1.jpg,g1420,train
+Venous Wounds,83_0.jpg,83_0.jpg,g1442,val
+Venous Wounds,92_0.jpg,92_0.jpg,g1458,train
+Venous Wounds,53_0.jpg,53_0.jpg,g1389,train
+Venous Wounds,25_2.jpg,25_2.jpg,g1333,train
+Venous Wounds,mirrored_25_3.jpg,25_3.jpg,g1334,train
+Venous Wounds,mirrored_126_0.jpg,126_0.jpg,g1273,val
+Venous Wounds,mirrored_88_0.jpg,88_0.jpg,g1451,test
+Venous Wounds,mirrored_115_0.jpg,115_0.jpg,g1248,train
+Venous Wounds,126_0.jpg,126_0.jpg,g1273,val
+Venous Wounds,18_0.jpg,18_0.jpg,g1322,train
+Venous Wounds,mirrored_87_2.jpg,87_2.jpg,g1448,train
+Venous Wounds,mirrored_62_0.jpg,62_0.jpg,g1407,train
+Venous Wounds,156_0.jpg,156_0.jpg,g1316,train
+Venous Wounds,61_0.jpg,61_0.jpg,g1406,train
+Venous Wounds,81_1.jpg,81_1.jpg,g1440,train
+Venous Wounds,mirrored_156_0.jpg,156_0.jpg,g1316,train
+Venous Wounds,mirrored_63_0.jpg,63_0.jpg,g1408,val
+Venous Wounds,mirrored_60_0.jpg,60_0.jpg,g1404,train
+Venous Wounds,mirrored_58_0.jpg,58_0.jpg,g1400,train
+Venous Wounds,mirrored_101_0.jpg,101_0.jpg,g1224,train
+Venous Wounds,41_2.jpg,41_2.jpg,g1366,train
+Venous Wounds,116_0.jpg,116_0.jpg,g1250,val
+Venous Wounds,51_1.jpg,51_1.jpg,g1386,test
+Venous Wounds,150_1.jpg,150_1.jpg,g1308,train
+Venous Wounds,mirrored_108_1.jpg,108_1.jpg,g1236,train
+Venous Wounds,144_2.jpg,144_2.jpg,g1298,val
+Venous Wounds,42_0.jpg,42_0.jpg,g1367,test
+Venous Wounds,44_0.jpg,44_0.jpg,g1372,test
+Venous Wounds,106_1.jpg,106_1.jpg,g1232,train
+Venous Wounds,78_1.jpg,78_1.jpg,g1433,train
+Venous Wounds,mirrored_86_0.jpg,86_0.jpg,g1445,test
+Venous Wounds,mirrored_140_0.jpg,140_0.jpg,g1290,train
+Venous Wounds,151_0.jpg,151_0.jpg,g1309,train
+Venous Wounds,69_0.jpg,69_0.jpg,g1418,train
+Venous Wounds,87_1.jpg,87_1.jpg,g1447,train
+Venous Wounds,104_0.jpg,104_0.jpg,g1229,train
+Venous Wounds,114_1.jpg,114_1.jpg,g1247,train
+Venous Wounds,mirrored_153_0.jpg,153_0.jpg,g1312,train
+Venous Wounds,155_0.jpg,155_0.jpg,g1315,train
+Venous Wounds,mirrored_39_0.jpg,39_0.jpg,g1353,train
+Venous Wounds,mirrored_106_1.jpg,106_1.jpg,g1232,train
+Venous Wounds,mirrored_40_5.jpg,40_5.jpg,g1361,train
+Venous Wounds,74_0.jpg,74_0.jpg,g1427,train
+Venous Wounds,65_0.jpg,65_0.jpg,g1412,train
+Venous Wounds,107_0.jpg,107_0.jpg,g1233,train
+Venous Wounds,50_0.jpg,50_0.jpg,g1384,train
+Venous Wounds,121_0.jpg,121_0.jpg,g1265,train
+Venous Wounds,mirrored_69_0.jpg,69_0.jpg,g1418,train
+Venous Wounds,80_0.jpg,80_0.jpg,g1438,train
+Venous Wounds,mirrored_121_0.jpg,121_0.jpg,g1265,train
+Venous Wounds,125_0.jpg,125_0.jpg,g1272,train
+Venous Wounds,mirrored_81_0.jpg,81_0.jpg,g1439,train
+Venous Wounds,mirrored_5_1.jpg,5_1.jpg,g1403,train
+Venous Wounds,mirrored_155_0.jpg,155_0.jpg,g1315,train
+Venous Wounds,41_0.jpg,41_0.jpg,g1364,train
+Venous Wounds,47_0.jpg,47_0.jpg,g1378,val
+Venous Wounds,53_4.jpg,53_4.jpg,g1393,test
+Venous Wounds,mirrored_51_1.jpg,51_1.jpg,g1386,test
+Venous Wounds,48_0.jpg,48_0.jpg,g1381,test
+Venous Wounds,5_0.jpg,5_0.jpg,g1402,val
+Venous Wounds,mirrored_41_0.jpg,41_0.jpg,g1364,train
+Venous Wounds,64_0.jpg,64_0.jpg,g1410,train
+Venous Wounds,34_0.jpg,34_0.jpg,g1344,train
+Venous Wounds,123_0.jpg,123_0.jpg,g1270,train
+Venous Wounds,8_0.jpg,8_0.jpg,g1453,train
+Venous Wounds,mirrored_37_1.jpg,37_1.jpg,g1348,train
+Venous Wounds,11_3.jpg,11_3.jpg,g1261,train
+Venous Wounds,mirrored_6_2.jpg,6_2.jpg,g1421,train
+Venous Wounds,mirrored_90_0.jpg,90_0.jpg,g1455,train
+Venous Wounds,97_0.jpg,97_0.jpg,g1463,train
+Venous Wounds,40_1.jpg,40_1.jpg,g1357,train
+Venous Wounds,mirrored_23_0.jpg,23_0.jpg,g1328,train
+Venous Wounds,6_2.jpg,6_2.jpg,g1421,train
+Venous Wounds,mirrored_87_3.jpg,87_3.jpg,g1449,train
+Venous Wounds,mirrored_53_3.jpg,53_3.jpg,g1392,train
+Venous Wounds,mirrored_20_0.jpg,20_0.jpg,g1325,train
+Venous Wounds,mirrored_6_1.jpg,6_1.jpg,g1420,train
+Venous Wounds,mirrored_16_0.jpg,16_0.jpg,g1319,train
+Venous Wounds,mirrored_97_1.jpg,97_1.jpg,g1464,train
+Venous Wounds,mirrored_40_4.jpg,40_4.jpg,g1360,train
+Venous Wounds,mirrored_130_0.jpg,130_0.jpg,g1277,train
+Venous Wounds,78_0.jpg,78_0.jpg,g1432,train
+Venous Wounds,mirrored_37_0.jpg,37_0.jpg,g1347,train
+Venous Wounds,132_0.jpg,132_0.jpg,g1279,val
+Venous Wounds,mirrored_144_4.jpg,144_4.jpg,g1300,val
+Venous Wounds,11_1.jpg,11_1.jpg,g1259,test
+Venous Wounds,144_4.jpg,144_4.jpg,g1300,val
+Venous Wounds,mirrored_13_0.jpg,13_0.jpg,g1289,train
+Venous Wounds,149_0.jpg,149_0.jpg,g1305,train
+Venous Wounds,5_1.jpg,5_1.jpg,g1403,train
+Venous Wounds,mirrored_143_0.jpg,143_0.jpg,g1295,train
+Venous Wounds,mirrored_141_1.jpg,141_1.jpg,g1293,val
+Venous Wounds,mirrored_47_1.jpg,47_1.jpg,g1379,test
+Venous Wounds,55_0.jpg,55_0.jpg,g1396,test
+Venous Wounds,mirrored_78_0.jpg,78_0.jpg,g1432,train
+Venous Wounds,38_0.jpg,38_0.jpg,g1351,train
+Venous Wounds,11_0.jpg,11_0.jpg,g1258,val
+Venous Wounds,109_0.jpg,109_0.jpg,g1237,train
+Venous Wounds,mirrored_64_1.jpg,64_1.jpg,g1411,train
+Venous Wounds,87_2.jpg,87_2.jpg,g1448,train
+Venous Wounds,mirrored_118_2.jpg,118_2.jpg,g1255,train
+Venous Wounds,mirrored_137_1.jpg,137_1.jpg,g1285,train
+Venous Wounds,mirrored_48_0.jpg,48_0.jpg,g1381,test
+Venous Wounds,mirrored_110_1.jpg,110_1.jpg,g1240,train
+Venous Wounds,mirrored_84_0.jpg,84_0.jpg,g1443,val
+Venous Wounds,108_0.jpg,108_0.jpg,g1235,val
+Venous Wounds,mirrored_141_0.jpg,141_0.jpg,g1292,train
+Venous Wounds,46_2.jpg,46_2.jpg,g1376,train
+Venous Wounds,mirrored_42_0.jpg,42_0.jpg,g1367,test
+Venous Wounds,67_1.jpg,67_1.jpg,g1415,val
+Venous Wounds,mirrored_63_1.jpg,63_1.jpg,g1409,train
+Venous Wounds,mirrored_60_1.jpg,60_1.jpg,g1405,train
+Venous Wounds,mirrored_118_0.jpg,118_0.jpg,g1253,train
+Venous Wounds,128_0.jpg,128_0.jpg,g1275,train
+Venous Wounds,137_0.jpg,137_0.jpg,g1284,test
+Venous Wounds,mirrored_40_0.jpg,40_0.jpg,g1356,train
+Venous Wounds,mirrored_110_2.jpg,110_2.jpg,g1241,test
+Venous Wounds,94_0.jpg,94_0.jpg,g1460,val
+Venous Wounds,87_4.jpg,87_4.jpg,g1450,test
+Venous Wounds,mirrored_99_0.jpg,99_0.jpg,g1468,test
+Venous Wounds,mirrored_46_0.jpg,46_0.jpg,g1374,train
+Venous Wounds,mirrored_59_0.jpg,59_0.jpg,g1401,train
+Venous Wounds,mirrored_156_1.jpg,156_1.jpg,g1317,train
+Venous Wounds,mirrored_53_1.jpg,53_1.jpg,g1390,train
+Venous Wounds,mirrored_122_2.jpg,122_2.jpg,g1268,train
+Venous Wounds,152_0.jpg,152_0.jpg,g1311,test
+Venous Wounds,30_1.jpg,30_1.jpg,g1340,test
+Venous Wounds,138_0.jpg,138_0.jpg,g1286,train
+Venous Wounds,134_0.jpg,134_0.jpg,g1281,val
+Venous Wounds,mirrored_8_0.jpg,8_0.jpg,g1453,train
+Venous Wounds,mirrored_46_2.jpg,46_2.jpg,g1376,train
+Venous Wounds,25_0.jpg,25_0.jpg,g1331,test
+Venous Wounds,mirrored_75_0.jpg,75_0.jpg,g1428,test
+Venous Wounds,mirrored_144_3.jpg,144_3.jpg,g1299,test
+Venous Wounds,mirrored_25_0.jpg,25_0.jpg,g1331,test
+Venous Wounds,mirrored_53_2.jpg,53_2.jpg,g1391,val
+Venous Wounds,mirrored_11_2.jpg,11_2.jpg,g1260,train
+Venous Wounds,mirrored_145_0.jpg,145_0.jpg,g1301,train
+Venous Wounds,68_0.jpg,68_0.jpg,g1416,train
+Venous Wounds,100_0.jpg,100_0.jpg,g1223,train
+Venous Wounds,mirrored_8_1.jpg,8_1.jpg,g1454,train
+Venous Wounds,mirrored_101_1.jpg,101_1.jpg,g1225,test
+Venous Wounds,mirrored_106_0.jpg,106_0.jpg,g1231,train
+Venous Wounds,40_2.jpg,40_2.jpg,g1358,train
+Venous Wounds,19_0.jpg,19_0.jpg,g1323,train
+Venous Wounds,40_4.jpg,40_4.jpg,g1360,train
+Venous Wounds,mirrored_45_0.jpg,45_0.jpg,g1373,test
+Venous Wounds,mirrored_46_1.jpg,46_1.jpg,g1375,train
+Venous Wounds,mirrored_21_0.jpg,21_0.jpg,g1326,train
+Venous Wounds,84_0.jpg,84_0.jpg,g1443,val
+Venous Wounds,mirrored_11_0.jpg,11_0.jpg,g1258,val
+Venous Wounds,97_2.jpg,97_2.jpg,g1465,train
+Venous Wounds,mirrored_105_0.jpg,105_0.jpg,g1230,train
+Venous Wounds,87_0.jpg,87_0.jpg,g1446,val
+Venous Wounds,mirrored_2_0.jpg,2_0.jpg,g1338,train
+Venous Wounds,56_0.jpg,56_0.jpg,g1397,test
+Venous Wounds,111_0.jpg,111_0.jpg,g1243,test
+Venous Wounds,8_1.jpg,8_1.jpg,g1454,train
+Venous Wounds,16_0.jpg,16_0.jpg,g1319,train
+Venous Wounds,86_0.jpg,86_0.jpg,g1445,test
+Venous Wounds,29_0.jpg,29_0.jpg,g1337,train
+Venous Wounds,17_0.jpg,17_0.jpg,g1320,test
+Venous Wounds,mirrored_103_0.jpg,103_0.jpg,g1227,train
+Venous Wounds,mirrored_25_2.jpg,25_2.jpg,g1333,train
+Venous Wounds,24_0.jpg,24_0.jpg,g1330,train
+Venous Wounds,mirrored_153_1.jpg,153_1.jpg,g1313,val
+Venous Wounds,63_1.jpg,63_1.jpg,g1409,train
+Venous Wounds,mirrored_47_0.jpg,47_0.jpg,g1378,val
+Venous Wounds,mirrored_50_0.jpg,50_0.jpg,g1384,train
+Venous Wounds,119_0.jpg,119_0.jpg,g1257,train
+Venous Wounds,mirrored_44_0.jpg,44_0.jpg,g1372,test
+Venous Wounds,mirrored_117_1.jpg,117_1.jpg,g1252,train
+Venous Wounds,22_0.jpg,22_0.jpg,g1327,train
+Venous Wounds,144_0.jpg,144_0.jpg,g1296,test
+Venous Wounds,106_0.jpg,106_0.jpg,g1231,train
+Venous Wounds,mirrored_144_2.jpg,144_2.jpg,g1298,val
+Venous Wounds,mirrored_87_0.jpg,87_0.jpg,g1446,val
+Venous Wounds,110_1.jpg,110_1.jpg,g1240,train
+Venous Wounds,mirrored_97_0.jpg,97_0.jpg,g1463,train
+Venous Wounds,mirrored_32_0.jpg,32_0.jpg,g1342,test
+Venous Wounds,10_0.jpg,10_0.jpg,g1238,train
+Venous Wounds,mirrored_68_0.jpg,68_0.jpg,g1416,train
+Venous Wounds,118_2.jpg,118_2.jpg,g1255,train
+Venous Wounds,mirrored_78_3.jpg,78_3.jpg,g1435,train
+Venous Wounds,81_0.jpg,81_0.jpg,g1439,train
+Venous Wounds,114_0.jpg,114_0.jpg,g1246,train
+Venous Wounds,11_2.jpg,11_2.jpg,g1260,train
+Venous Wounds,mirrored_128_0.jpg,128_0.jpg,g1275,train
+Venous Wounds,101_0.jpg,101_0.jpg,g1224,train
+Venous Wounds,39_0.jpg,39_0.jpg,g1353,train
+Venous Wounds,mirrored_7_0.jpg,7_0.jpg,g1437,train
+Venous Wounds,107_1.jpg,107_1.jpg,g1234,train
+Venous Wounds,mirrored_142_0.jpg,142_0.jpg,g1294,train
+Venous Wounds,93_0.jpg,93_0.jpg,g1459,val
+Venous Wounds,117_1.jpg,117_1.jpg,g1252,train
+Venous Wounds,91_0.jpg,91_0.jpg,g1456,val
+Venous Wounds,mirrored_132_0.jpg,132_0.jpg,g1279,val
+Venous Wounds,mirrored_10_0.jpg,10_0.jpg,g1238,train
+Venous Wounds,140_0.jpg,140_0.jpg,g1290,train
+Venous Wounds,mirrored_134_0.jpg,134_0.jpg,g1281,val
+Venous Wounds,117_0.jpg,117_0.jpg,g1251,train
+Venous Wounds,mirrored_124_0.jpg,124_0.jpg,g1271,val
+Venous Wounds,mirrored_109_0.jpg,109_0.jpg,g1237,train
+Venous Wounds,122_3.jpg,122_3.jpg,g1269,test
+Venous Wounds,mirrored_89_0.jpg,89_0.jpg,g1452,train
+Venous Wounds,23_0.jpg,23_0.jpg,g1328,train
+Venous Wounds,134_1.jpg,134_1.jpg,g1282,test
+Venous Wounds,mirrored_72_0.jpg,72_0.jpg,g1425,test
+Venous Wounds,mirrored_110_3.jpg,110_3.jpg,g1242,train
+Venous Wounds,mirrored_17_0.jpg,17_0.jpg,g1320,test
+Venous Wounds,150_0.jpg,150_0.jpg,g1307,train
+Venous Wounds,144_3.jpg,144_3.jpg,g1299,test
+Venous Wounds,mirrored_116_0.jpg,116_0.jpg,g1250,val
+Venous Wounds,mirrored_6_0.jpg,6_0.jpg,g1419,val
+Venous Wounds,mirrored_79_0.jpg,79_0.jpg,g1436,train
+Venous Wounds,mirrored_118_3.jpg,118_3.jpg,g1256,train
+Venous Wounds,mirrored_144_1.jpg,144_1.jpg,g1297,train
+Venous Wounds,mirrored_30_0.jpg,30_0.jpg,g1339,val
+Venous Wounds,mirrored_120_0.jpg,120_0.jpg,g1264,train
+Venous Wounds,11_4.jpg,11_4.jpg,g1262,train
+Venous Wounds,63_0.jpg,63_0.jpg,g1408,val
+Venous Wounds,mirrored_114_0.jpg,114_0.jpg,g1246,train
+Venous Wounds,mirrored_26_0.jpg,26_0.jpg,g1335,train
+Venous Wounds,mirrored_113_0.jpg,113_0.jpg,g1245,train
+Venous Wounds,120_0.jpg,120_0.jpg,g1264,train
+Venous Wounds,mirrored_97_2.jpg,97_2.jpg,g1465,train
+Venous Wounds,25_3.jpg,25_3.jpg,g1334,train
+Venous Wounds,mirrored_68_1.jpg,68_1.jpg,g1417,train
+Venous Wounds,mirrored_54_0.jpg,54_0.jpg,g1394,train
+Venous Wounds,mirrored_52_1.jpg,52_1.jpg,g1388,train
+Venous Wounds,78_3.jpg,78_3.jpg,g1435,train
+Venous Wounds,67_0.jpg,67_0.jpg,g1414,train
+Venous Wounds,mirrored_37_2.jpg,37_2.jpg,g1349,train
+Venous Wounds,145_0.jpg,145_0.jpg,g1301,train
+Venous Wounds,mirrored_154_0.jpg,154_0.jpg,g1314,val
+Venous Wounds,mirrored_34_0.jpg,34_0.jpg,g1344,train
+Venous Wounds,26_0.jpg,26_0.jpg,g1335,train
+Venous Wounds,27_0.jpg,27_0.jpg,g1336,test
+Venous Wounds,64_1.jpg,64_1.jpg,g1411,train
+Venous Wounds,mirrored_24_0.jpg,24_0.jpg,g1330,train
+Venous Wounds,mirrored_144_0.jpg,144_0.jpg,g1296,test
+Venous Wounds,49_0.jpg,49_0.jpg,g1382,train
+Venous Wounds,mirrored_107_0.jpg,107_0.jpg,g1233,train
+Venous Wounds,mirrored_19_0.jpg,19_0.jpg,g1323,train
+Venous Wounds,148_0.jpg,148_0.jpg,g1304,train
+Venous Wounds,47_2.jpg,47_2.jpg,g1380,train
+Venous Wounds,95_0.jpg,95_0.jpg,g1461,train
+Venous Wounds,136_0.jpg,136_0.jpg,g1283,val
+Venous Wounds,118_1.jpg,118_1.jpg,g1254,train
+Venous Wounds,mirrored_150_1.jpg,150_1.jpg,g1308,train
+Venous Wounds,62_0.jpg,62_0.jpg,g1407,train
+Venous Wounds,mirrored_51_0.jpg,51_0.jpg,g1385,val
+Venous Wounds,103_1.jpg,103_1.jpg,g1228,val
+Venous Wounds,mirrored_80_0.jpg,80_0.jpg,g1438,train
+Venous Wounds,mirrored_127_0.jpg,127_0.jpg,g1274,train
+Venous Wounds,46_3.jpg,46_3.jpg,g1377,train
+Venous Wounds,53_2.jpg,53_2.jpg,g1391,val
+Venous Wounds,40_3.jpg,40_3.jpg,g1359,train
+Venous Wounds,88_0.jpg,88_0.jpg,g1451,test
+Venous Wounds,33_0.jpg,33_0.jpg,g1343,train
+Venous Wounds,6_0.jpg,6_0.jpg,g1419,val
+Venous Wounds,40_0.jpg,40_0.jpg,g1356,train
+Venous Wounds,102_0.jpg,102_0.jpg,g1226,train
+Venous Wounds,37_3.jpg,37_3.jpg,g1350,test
+Venous Wounds,52_1.jpg,52_1.jpg,g1388,train
+Venous Wounds,mirrored_87_1.jpg,87_1.jpg,g1447,train
+Venous Wounds,142_0.jpg,142_0.jpg,g1294,train
+Venous Wounds,156_1.jpg,156_1.jpg,g1317,train
+Venous Wounds,124_0.jpg,124_0.jpg,g1271,val
+Venous Wounds,75_0.jpg,75_0.jpg,g1428,test
+Venous Wounds,122_1.jpg,122_1.jpg,g1267,test
+Venous Wounds,53_1.jpg,53_1.jpg,g1390,train
+Venous Wounds,mirrored_110_0.jpg,110_0.jpg,g1239,train
+Venous Wounds,82_0.jpg,82_0.jpg,g1441,train
+Venous Wounds,76_0.jpg,76_0.jpg,g1430,train
+Venous Wounds,mirrored_147_0.jpg,147_0.jpg,g1303,train
+Venous Wounds,mirrored_9_0.jpg,9_0.jpg,g1469,val
+Venous Wounds,mirrored_41_1.jpg,41_1.jpg,g1365,train
+Venous Wounds,mirrored_30_1.jpg,30_1.jpg,g1340,test
+Venous Wounds,mirrored_17_1.jpg,17_1.jpg,g1321,val
+Venous Wounds,mirrored_42_1.jpg,42_1.jpg,g1368,train
+Venous Wounds,46_0.jpg,46_0.jpg,g1374,train
+Venous Wounds,54_1.jpg,54_1.jpg,g1395,train
+Venous Wounds,105_0.jpg,105_0.jpg,g1230,train
+Venous Wounds,mirrored_40_3.jpg,40_3.jpg,g1359,train
+Venous Wounds,mirrored_70_0.jpg,70_0.jpg,g1423,train
+Venous Wounds,mirrored_150_0.jpg,150_0.jpg,g1307,train
+Venous Wounds,91_1.jpg,91_1.jpg,g1457,train
+Venous Wounds,14_0.jpg,14_0.jpg,g1306,train
+Venous Wounds,mirrored_55_0.jpg,55_0.jpg,g1396,test
+Venous Wounds,133_0.jpg,133_0.jpg,g1280,train
+Venous Wounds,mirrored_98_1.jpg,98_1.jpg,g1467,train
+Venous Wounds,mirrored_66_0.jpg,66_0.jpg,g1413,train
+Venous Wounds,96_0.jpg,96_0.jpg,g1462,train
+Venous Wounds,mirrored_107_1.jpg,107_1.jpg,g1234,train
+Venous Wounds,140_1.jpg,140_1.jpg,g1291,train
+Venous Wounds,mirrored_103_1.jpg,103_1.jpg,g1228,val
+Venous Wounds,mirrored_112_0.jpg,112_0.jpg,g1244,train
+Venous Wounds,mirrored_81_1.jpg,81_1.jpg,g1440,train
+Venous Wounds,mirrored_148_0.jpg,148_0.jpg,g1304,train
+Venous Wounds,90_0.jpg,90_0.jpg,g1455,train
+Venous Wounds,42_1.jpg,42_1.jpg,g1368,train
+Venous Wounds,54_0.jpg,54_0.jpg,g1394,train
+Venous Wounds,130_0.jpg,130_0.jpg,g1277,train
+Venous Wounds,mirrored_137_0.jpg,137_0.jpg,g1284,test
+Venous Wounds,mirrored_122_0.jpg,122_0.jpg,g1266,test
+Venous Wounds,mirrored_93_0.jpg,93_0.jpg,g1459,val
+Venous Wounds,103_0.jpg,103_0.jpg,g1227,train
+Venous Wounds,mirrored_41_2.jpg,41_2.jpg,g1366,train
+Venous Wounds,mirrored_77_0.jpg,77_0.jpg,g1431,val
+Venous Wounds,15_0.jpg,15_0.jpg,g1318,train
+Venous Wounds,mirrored_104_0.jpg,104_0.jpg,g1229,train
+Venous Wounds,73_0.jpg,73_0.jpg,g1426,train
+Venous Wounds,110_2.jpg,110_2.jpg,g1241,test
+Venous Wounds,153_1.jpg,153_1.jpg,g1313,val
+Venous Wounds,79_0.jpg,79_0.jpg,g1436,train
+Venous Wounds,153_0.jpg,153_0.jpg,g1312,train
+Venous Wounds,110_3.jpg,110_3.jpg,g1242,train
+Venous Wounds,mirrored_36_0.jpg,36_0.jpg,g1346,val
+Venous Wounds,mirrored_39_1.jpg,39_1.jpg,g1354,train
+Venous Wounds,mirrored_115_1.jpg,115_1.jpg,g1249,train
+Venous Wounds,31_0.jpg,31_0.jpg,g1341,test
+Venous Wounds,mirrored_83_0.jpg,83_0.jpg,g1442,val
+Venous Wounds,mirrored_49_0.jpg,49_0.jpg,g1382,train
+Venous Wounds,122_2.jpg,122_2.jpg,g1268,train
+Venous Wounds,mirrored_42_2.jpg,42_2.jpg,g1369,val
+Venous Wounds,118_0.jpg,118_0.jpg,g1253,train
+Venous Wounds,mirrored_14_0.jpg,14_0.jpg,g1306,train
+Venous Wounds,42_2.jpg,42_2.jpg,g1369,val
+Venous Wounds,52_0.jpg,52_0.jpg,g1387,train
+Venous Wounds,mirrored_75_1.jpg,75_1.jpg,g1429,train
+Venous Wounds,mirrored_40_7.jpg,40_7.jpg,g1363,train
+Venous Wounds,20_0.jpg,20_0.jpg,g1325,train
+Venous Wounds,mirrored_151_0.jpg,151_0.jpg,g1309,train
+Venous Wounds,98_1.jpg,98_1.jpg,g1467,train
+Venous Wounds,98_0.jpg,98_0.jpg,g1466,train
+Venous Wounds,mirrored_151_1.jpg,151_1.jpg,g1310,train
+Venous Wounds,77_0.jpg,77_0.jpg,g1431,val
+Venous Wounds,147_0.jpg,147_0.jpg,g1303,train
+Venous Wounds,mirrored_119_0.jpg,119_0.jpg,g1257,train
+Venous Wounds,101_1.jpg,101_1.jpg,g1225,test
+Venous Wounds,mirrored_65_0.jpg,65_0.jpg,g1412,train
+Venous Wounds,mirrored_94_0.jpg,94_0.jpg,g1460,val
+Venous Wounds,mirrored_1_0.jpg,1_0.jpg,g1324,val
+Venous Wounds,mirrored_56_1.jpg,56_1.jpg,g1398,val
+Venous Wounds,97_1.jpg,97_1.jpg,g1464,train
+Venous Wounds,mirrored_33_0.jpg,33_0.jpg,g1343,train
+Venous Wounds,53_3.jpg,53_3.jpg,g1392,train
+Venous Wounds,78_2.jpg,78_2.jpg,g1434,train
+Venous Wounds,127_0.jpg,127_0.jpg,g1274,train
+Venous Wounds,115_1.jpg,115_1.jpg,g1249,train
+Venous Wounds,32_0.jpg,32_0.jpg,g1342,test
+Venous Wounds,mirrored_146_0.jpg,146_0.jpg,g1302,train
+Venous Wounds,mirrored_95_0.jpg,95_0.jpg,g1461,train
+Venous Wounds,mirrored_114_1.jpg,114_1.jpg,g1247,train
+Venous Wounds,mirrored_15_0.jpg,15_0.jpg,g1318,train
+Venous Wounds,115_0.jpg,115_0.jpg,g1248,train
+Venous Wounds,37_0.jpg,37_0.jpg,g1347,train
+Venous Wounds,35_0.jpg,35_0.jpg,g1345,train
+Venous Wounds,mirrored_129_0.jpg,129_0.jpg,g1276,train
+Venous Wounds,mirrored_3_0.jpg,3_0.jpg,g1355,train
+Venous Wounds,mirrored_140_1.jpg,140_1.jpg,g1291,train
+Venous Wounds,131_0.jpg,131_0.jpg,g1278,train
+Venous Wounds,141_1.jpg,141_1.jpg,g1293,val
+Venous Wounds,40_6.jpg,40_6.jpg,g1362,test
+Venous Wounds,mirrored_25_1.jpg,25_1.jpg,g1332,train
+Venous Wounds,mirrored_11_5.jpg,11_5.jpg,g1263,test
+Venous Wounds,40_5.jpg,40_5.jpg,g1361,train
+Venous Wounds,mirrored_117_0.jpg,117_0.jpg,g1251,train
+Venous Wounds,mirrored_57_0.jpg,57_0.jpg,g1399,test
+Venous Wounds,21_0.jpg,21_0.jpg,g1326,train
+Venous Wounds,25_1.jpg,25_1.jpg,g1332,train
+Venous Wounds,mirrored_87_4.jpg,87_4.jpg,g1450,test
+Venous Wounds,mirrored_40_2.jpg,40_2.jpg,g1358,train
+Venous Wounds,39_1.jpg,39_1.jpg,g1354,train
+Venous Wounds,mirrored_152_0.jpg,152_0.jpg,g1311,test
+Venous Wounds,87_3.jpg,87_3.jpg,g1449,train
+Venous Wounds,58_0.jpg,58_0.jpg,g1400,train
+Venous Wounds,11_5.jpg,11_5.jpg,g1263,test
+Venous Wounds,mirrored_31_0.jpg,31_0.jpg,g1341,test
+Venous Wounds,mirrored_85_0.jpg,85_0.jpg,g1444,train
+Venous Wounds,112_0.jpg,112_0.jpg,g1244,train
+Venous Wounds,43_0.jpg,43_0.jpg,g1371,train
+Venous Wounds,144_1.jpg,144_1.jpg,g1297,train
+Venous Wounds,mirrored_52_0.jpg,52_0.jpg,g1387,train
+Venous Wounds,mirrored_43_0.jpg,43_0.jpg,g1371,train
+Venous Wounds,57_0.jpg,57_0.jpg,g1399,test
+Venous Wounds,mirrored_54_1.jpg,54_1.jpg,g1395,train
+Venous Wounds,72_0.jpg,72_0.jpg,g1425,test
+Venous Wounds,mirrored_78_2.jpg,78_2.jpg,g1434,train
+Venous Wounds,68_1.jpg,68_1.jpg,g1417,train
+Venous Wounds,mirrored_118_1.jpg,118_1.jpg,g1254,train
+Venous Wounds,mirrored_18_0.jpg,18_0.jpg,g1322,train
+Venous Wounds,mirrored_122_3.jpg,122_3.jpg,g1269,test
+Venous Wounds,137_1.jpg,137_1.jpg,g1285,train
+Venous Wounds,mirrored_91_1.jpg,91_1.jpg,g1457,train
+Venous Wounds,40_7.jpg,40_7.jpg,g1363,train
+Venous Wounds,mirrored_35_0.jpg,35_0.jpg,g1345,train
+Venous Wounds,mirrored_4_0.jpg,4_0.jpg,g1383,train
+Venous Wounds,mirrored_11_4.jpg,11_4.jpg,g1262,train
+Venous Wounds,59_0.jpg,59_0.jpg,g1401,train
+Venous Wounds,99_0.jpg,99_0.jpg,g1468,test
+Venous Wounds,51_0.jpg,51_0.jpg,g1385,val
+Venous Wounds,mirrored_102_0.jpg,102_0.jpg,g1226,train
+Venous Wounds,mirrored_91_0.jpg,91_0.jpg,g1456,val
+Venous Wounds,mirrored_23_1.jpg,23_1.jpg,g1329,train
+Venous Wounds,23_1.jpg,23_1.jpg,g1329,train
+Venous Wounds,mirrored_27_0.jpg,27_0.jpg,g1336,test
+Venous Wounds,42_3.jpg,42_3.jpg,g1370,val
+Venous Wounds,mirrored_42_3.jpg,42_3.jpg,g1370,val
+Venous Wounds,mirrored_96_0.jpg,96_0.jpg,g1462,train
+Venous Wounds,mirrored_92_0.jpg,92_0.jpg,g1458,train
+Venous Wounds,2_0.jpg,2_0.jpg,g1338,train
+Venous Wounds,46_1.jpg,46_1.jpg,g1375,train
+Venous Wounds,mirrored_11_3.jpg,11_3.jpg,g1261,train
+Venous Wounds,41_1.jpg,41_1.jpg,g1365,train
+Venous Wounds,37_2.jpg,37_2.jpg,g1349,train
+Venous Wounds,mirrored_98_0.jpg,98_0.jpg,g1466,train
+Venous Wounds,17_1.jpg,17_1.jpg,g1321,val
+Venous Wounds,mirrored_100_0.jpg,100_0.jpg,g1223,train
+Venous Wounds,mirrored_139_0.jpg,139_0.jpg,g1288,test

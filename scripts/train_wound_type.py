@@ -30,7 +30,7 @@ MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 
 
-def load_samples(cache_dir: str = "", extra_dir: str = ""):
+def load_samples(cache_dir: str = "", extra_dir: str = "", split_file: str = ""):
     root = None
     for d in BASE.rglob("*"):
         if d.is_dir() and len([x for x in d.iterdir() if x.is_dir()]) >= 10:
@@ -50,6 +50,21 @@ def load_samples(cache_dir: str = "", extra_dir: str = ""):
             split = "train" if i < n_train else ("val" if i < n_train + n_val else "test")
             path = Path(cache_dir) / c / f"{p.stem}.jpg" if cache_dir else p
             samples.append({"path": path, "label": ci, "split": split, "orig": p})
+    if split_file:
+        import csv as _csv
+        lookup = {}
+        with open(split_file, newline="", encoding="utf-8") as f:
+            for r in _csv.DictReader(f):
+                lookup[(r["class"], r["file_name"])] = (r["split"], r.get("group", ""))
+        missing = 0
+        for s in samples:
+            key = (classes[s["label"]], s["orig"].name)
+            if key in lookup:
+                s["split"], s["group"] = lookup[key]
+            else:
+                missing += 1
+        if missing:
+            raise RuntimeError(f"split file missing {missing} images")
     if extra_dir:
         eroot = Path(extra_dir)
         for split in ("train", "val", "test"):
@@ -132,11 +147,12 @@ def main() -> int:
     ap.add_argument("--eta-min", type=float, default=0.0)
     ap.add_argument("--cache-dir", default="", help="optional folder with class/<name>.jpg pre-resized images")
     ap.add_argument("--extra-cache-dir", default="", help="optional extra dataset folder: split/class/*.jpg")
+    ap.add_argument("--split-file", default="", help="optional CSV from make_wound_type_grouped_split.py")
     ap.add_argument("--init-ckpt", default="", help="optional checkpoint to start from")
     args = ap.parse_args()
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    samples, classes = load_samples(args.cache_dir, args.extra_cache_dir)
+    samples, classes = load_samples(args.cache_dir, args.extra_cache_dir, args.split_file)
     by_split_all = {sp: [s for s in samples if s["split"] == sp] for sp in ("train", "val", "test")}
     kag = {sp: [s for s in by_split_all[sp] if not s.get("extra")] for sp in ("val", "test")}
     ext = {sp: [s for s in by_split_all[sp] if s.get("extra")] for sp in ("val", "test")}
