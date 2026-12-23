@@ -124,3 +124,10 @@ All downloaded under `data/raw/` (gitignored, not redistributed). Status: **audi
 4. **Use rupeshsah/wound carefully** for wound-type/severity auxiliary + text-weak labels after manual spot-check.
 5. Still worth fetching later: FUSeg 2021 (1,210 foot ulcer masks), CO2Wounds-V2 (764 leprosy masks), WILLIE splits/weights, Kaggle 2760 wound-seg, AZH wound-type 400/730.
 6. All these are research-use; check licenses before redistribution/commercial deployment. WoundTiLS-MG (NC) and SurgWound (SA) have share-alike/non-commercial conditions.
+
+
+## 23 Dec 2026 follow-up: extra dataset experiments and leakage check
+- **rupeshsah/wound rejected (leakage):** all 1,564 images are near-duplicates of the Kaggle wound-classification images (mirrored-aware perceptual hash distance <= 2); 359/1,089 rupesh train images match Kaggle test images. Gate fine-tune reached 97.1% on Kaggle test only by leaking test copies. Current app gate unchanged.
+- **Kaggle wound-classification split has internal leakage:** 327/447 test images have mirrored/near duplicates in train (311 at hash distance <= 2). Duplicate-free subset (n=120): current gate 75.0% acc / 0.750 macro-F1; old gate 73.3% / 0.695. Needs grouped-split retraining before quoting accuracy.
+- **LowerLimb for wound mask rejected:** base binary mask checkpoint Dice 0.258 on LowerLimb validation wounds vs 0.806 on Kaggle val. Fine-tune on Kaggle+LowerLimb wound images: LowerLimb val Dice 0.258 -> 0.656, but Kaggle val Dice 0.806 -> 0.707; not shipped. Healthy LowerLimb images produced 0% predicted wound pixels with the base model.
+- **WoundTiLS-MG** remains in use in tissue training (60 train / 20 val / 21 test).

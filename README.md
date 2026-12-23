@@ -88,7 +88,7 @@ with parity checks against PyTorch. These are research results on small public d
 |---|---|---|
 | Tissue segmentation (DeepLabV3 + MobileNetV3-Large, 384x384) | Val mean Dice **0.5355** (LUTSeg val 0.5214); DFU test dominant-tissue **100%** (16/16); WoundTiLS test 14/21 with flip-TTA; DFU + WoundTiLS dominant **81.1%** (30/37) with TTA; val set with TTA mDice **0.5485**; no-TTA test mDice 0.4913 (val 0.5355) | Previous checkpoint: val mDice 0.528, test dominant 78.4% (29/37). Fine-tuned 2 epochs on cached 384 px images, low LR |
 | TWA attributes ensemble (EfficientNet-B0 + EfficientNet-B1, 224x224, 6 tasks) | Validation mean accuracy **0.6531**, mean macro-F1 **0.2953**; test mean accuracy **0.6294**, mean macro-F1 **0.2901** (n=152) | Previous single EfficientNet-B0: test 0.6042 / 0.2930. Probabilities averaged from the two models in Kotlin. Rare classes remain weak (noisy labels) |
-| Wound-type gate (10 classes, 224x224 MobileNetV3-Large) | Test accuracy **0.9329**, macro-F1 **0.9335** (n=447); group accuracy (normal / ulcer in scope / out of scope) **97.3%**, ulcer-type recall 97.9% | Previous 192 px model: 0.9128 / 0.9102. Image-level split; Kaggle licence unknown (research only) |
+| Wound-type gate (10 classes, 224x224 MobileNetV3-Large) | Original split: accuracy **0.9329**, macro-F1 **0.9335** (n=447) - but 327/447 test images have mirrored/near duplicates in train. Duplicate-free subset (n=120): **75.0% accuracy / 0.750 macro-F1** (old 192 px model: 73.3% / 0.695) | Group accuracy 97.3% and ulcer-type recall 97.9% on the original split. Kaggle licence unknown (research only); grouped-split retraining still needed |
 | Binary wound segmentation (256×256) | Val Dice **0.806**, IoU **0.675** (n=200) | Free-GPU retrain: Dice 0.796, IoU 0.661 (effectively tied) |
 | ONNX parity (PyTorch vs ONNX Runtime) | Max abs diff: tissue 8.6e-6, gate 3.3e-6, binseg 4.3e-6, attrs 2.9e-5 (test images), attrs B1 5.1e-6 | Float rounding only; argmax agreement 100% on attributes |
 
@@ -110,6 +110,15 @@ Trained and checked on the local RTX 4060 GPU, selecting models on validation (n
   probabilities averaged). Validation **0.6451/0.2881 -> 0.6531/0.2953**; test accuracy
   **0.6042 -> 0.6294**, macro-F1 0.2930 -> 0.2901. Focal/class-weighted loss and strong-aug single models were worse.
 - **Wound mask:** unchanged (val Dice 0.806), best result so far.
+
+### Dataset leakage check (23 Dec 2026)
+
+Tested the two extra datasets from the Ritesh branch (already merged into `main`):
+
+- **rupeshsah/wound -> gate:** all 1,564 images are near-duplicates of the Kaggle wound-type images (mirrored-aware perceptual hash distance <= 2); 359 of 1,089 train images match Kaggle test images. Fine-tuning on them gave 97.1% test accuracy, but that is leakage - rejected.
+- **Kaggle gate split itself has mirrored duplicates:** 327 of 447 test images match a train image (311 within hash distance <= 2). On the 120 genuinely unseen test images the current gate gets **75.0% accuracy / 0.750 macro-F1** (old gate: 73.3% / 0.695). Original-split numbers are kept for history but are optimistic.
+- **Lower Limb & Feet -> wound mask:** the base checkpoint gets only Dice 0.258 on LowerLimb validation wounds (vs 0.806 on Kaggle validation). Fine-tuning on LowerLimb improved LowerLimb Dice to 0.656 but dropped Kaggle validation Dice to 0.707 - rejected. Healthy images already give 0% predicted wound pixels with the base model.
+- **WoundTiLS-MG -> tissue:** already used in tissue training (60 train / 20 val / 21 test).
 
 ### APK size work (23 Dec 2026)
 

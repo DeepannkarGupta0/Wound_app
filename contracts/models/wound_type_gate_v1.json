@@ -71,5 +71,6 @@
   "metrics_note": "Test accuracy 0.9329 / macro-F1 0.9335 on 447 held-out images (original files, measured on the app float16 ONNX). Group accuracy (normal / ulcer in scope / out of scope) 0.9732; ulcer-type recall 0.9788. Image-level split; Kaggle licence unknown; research only. Previous 192px MobileNetV3-Small: acc 0.9128 / macro-F1 0.9102.",
   "onnx_float32_size_bytes": 16849378,
   "onnx_precision": "float32",
-  "arch": "mobilenet_v3_large"
+  "arch": "mobilenet_v3_large",
+  "leakage_caveat": "Kaggle wound-classification split has mirrored/near duplicates across train/test: 327/447 test images match a train image. On the 120 duplicate-free test images accuracy is 0.750 / macro-F1 0.750 (old 192px model: 0.733 / 0.695). rupeshsah/wound images are near-duplicates of this dataset and were rejected for training."
 }

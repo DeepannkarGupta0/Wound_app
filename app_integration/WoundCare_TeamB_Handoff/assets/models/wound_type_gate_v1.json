@@ -72,5 +72,6 @@
   "onnx_precision": "float16 weights, float32 input/output/compute",
   "onnx_float32_size_bytes": 16849378,
   "fp16_metrics_note": "Conversions checked on the same test split (n=447): float32 acc 0.913 / macro-F1 0.910; float16 acc 0.915 / macro-F1 0.913. Float16 cuts model size in half; CPU inference is slower for this small model (~25 ms more per photo on desktop CPU).",
-  "arch": "mobilenet_v3_large"
+  "arch": "mobilenet_v3_large",
+  "leakage_caveat": "Kaggle wound-classification split has mirrored/near duplicates across train/test: 327/447 test images match a train image. On the 120 duplicate-free test images accuracy is 0.750 / macro-F1 0.750 (old 192px model: 0.733 / 0.695). rupeshsah/wound images are near-duplicates of this dataset and were rejected for training."
 }

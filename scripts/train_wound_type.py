@@ -30,7 +30,7 @@ MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 
 
-def load_samples(cache_dir: str = ""):
+def load_samples(cache_dir: str = "", extra_dir: str = ""):
     root = None
     for d in BASE.rglob("*"):
         if d.is_dir() and len([x for x in d.iterdir() if x.is_dir()]) >= 10:
@@ -50,6 +50,18 @@ def load_samples(cache_dir: str = ""):
             split = "train" if i < n_train else ("val" if i < n_train + n_val else "test")
             path = Path(cache_dir) / c / f"{p.stem}.jpg" if cache_dir else p
             samples.append({"path": path, "label": ci, "split": split, "orig": p})
+    if extra_dir:
+        eroot = Path(extra_dir)
+        for split in ("train", "val", "test"):
+            sdir = eroot / split
+            if not sdir.exists():
+                continue
+            for cdir in sorted([d for d in sdir.iterdir() if d.is_dir()]):
+                if cdir.name not in classes:
+                    continue
+                ci = classes.index(cdir.name)
+                for p in sorted(cdir.glob("*.jpg")):
+                    samples.append({"path": p, "label": ci, "split": split, "orig": p, "extra": True})
     return samples, classes
 
 
@@ -115,26 +127,40 @@ def main() -> int:
     ap.add_argument("--weight-power", type=float, default=0.0, help="class weight = inverse freq^power (0 = off)")
     ap.add_argument("--focal-gamma", type=float, default=0.0)
     ap.add_argument("--label-smoothing", type=float, default=0.0)
-    ap.add_argument("--selection", default="score", choices=["acc", "score", "f1"])
+    ap.add_argument("--selection", default="score", choices=["acc", "score", "f1", "combined"])
     ap.add_argument("--warmup", type=int, default=0)
     ap.add_argument("--eta-min", type=float, default=0.0)
     ap.add_argument("--cache-dir", default="", help="optional folder with class/<name>.jpg pre-resized images")
+    ap.add_argument("--extra-cache-dir", default="", help="optional extra dataset folder: split/class/*.jpg")
+    ap.add_argument("--init-ckpt", default="", help="optional checkpoint to start from")
     args = ap.parse_args()
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    samples, classes = load_samples(args.cache_dir)
-    by_split = {sp: [s for s in samples if s["split"] == sp] for sp in ("train", "val", "test")}
+    samples, classes = load_samples(args.cache_dir, args.extra_cache_dir)
+    by_split_all = {sp: [s for s in samples if s["split"] == sp] for sp in ("train", "val", "test")}
+    kag = {sp: [s for s in by_split_all[sp] if not s.get("extra")] for sp in ("val", "test")}
+    ext = {sp: [s for s in by_split_all[sp] if s.get("extra")] for sp in ("val", "test")}
+    train_samples = by_split_all["train"]
+    by_split = {"train": train_samples, "val": kag["val"], "test": kag["test"]}
     print("classes:", classes)
-    print("samples:", {k: len(v) for k, v in by_split.items()}, "device:", device)
-    train_loader = DataLoader(WoundTypeDataset(by_split["train"], args.size, True, aug=args.aug), batch_size=args.batch,
+    print("samples:", {k: len(v) for k, v in by_split_all.items()},
+          "| kaggle val/test:", len(kag["val"]), len(kag["test"]),
+          "| extra val/test:", len(ext["val"]), len(ext["test"]), "device:", device)
+    train_loader = DataLoader(WoundTypeDataset(train_samples, args.size, True, aug=args.aug), batch_size=args.batch,
                               shuffle=True, num_workers=args.workers, drop_last=True)
     val_loader = DataLoader(WoundTypeDataset(by_split["val"], args.size), batch_size=args.batch, shuffle=False, num_workers=args.workers)
     test_loader = DataLoader(WoundTypeDataset(by_split["test"], args.size), batch_size=args.batch, shuffle=False, num_workers=args.workers)
+    ext_val_loader = DataLoader(WoundTypeDataset(ext["val"], args.size), batch_size=args.batch, shuffle=False, num_workers=args.workers) if ext["val"] else None
+    ext_test_loader = DataLoader(WoundTypeDataset(ext["test"], args.size), batch_size=args.batch, shuffle=False, num_workers=args.workers) if ext["test"] else None
     if args.arch == "mobilenet_v3_small":
         m = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT)
     else:
         m = models.mobilenet_v3_large(weights=models.MobileNet_V3_Large_Weights.DEFAULT)
     m.classifier[-1] = nn.Linear(m.classifier[-1].in_features, len(classes))
+    if args.init_ckpt:
+        ck0 = torch.load(args.init_ckpt, map_location="cpu", weights_only=False)
+        m.load_state_dict(ck0["model"])
+        print("init from", args.init_ckpt, "epoch", ck0.get("epoch"))
     model = m.to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     if args.warmup > 0:
@@ -186,6 +212,12 @@ def main() -> int:
             metric = vm["accuracy"]
         elif args.selection == "f1":
             metric = vm["macro_f1"]
+        elif args.selection == "combined" and ext_val_loader is not None:
+            ev = evaluate(model, ext_val_loader, device, len(classes))
+            kag_score = (vm["accuracy"] + vm["macro_f1"]) / 2
+            ext_score = (ev["accuracy"] + ev["macro_f1"]) / 2
+            metric = (kag_score + ext_score) / 2
+            print(f"  extra val acc={ev['accuracy']:.3f} f1={ev['macro_f1']:.3f}", flush=True)
         else:
             metric = (vm["accuracy"] + vm["macro_f1"]) / 2
         history.append({"epoch": epoch, "loss": loss_sum / nseen, "val_acc": vm["accuracy"],
@@ -204,8 +236,16 @@ def main() -> int:
         r = tm["per_class_recall"][str(c)]
         print(f"  TEST {classes[c]:16s} support={r['support']:3d} recall={r['recall'] if r['recall'] is None else round(r['recall'], 3)}")
     print("BEST epoch", ck["epoch"], "| TEST acc:", round(tm["accuracy"], 3), "macro F1:", round(tm["macro_f1"], 3))
+    extra_metrics = {}
+    if ext_val_loader is not None:
+        extra_metrics["val"] = evaluate(model, ext_val_loader, device, len(classes))
+        print("  EXTRA VAL acc:", round(extra_metrics["val"]["accuracy"], 3), "macro F1:", round(extra_metrics["val"]["macro_f1"], 3))
+    if ext_test_loader is not None:
+        extra_metrics["test"] = evaluate(model, ext_test_loader, device, len(classes))
+        print("  EXTRA TEST acc:", round(extra_metrics["test"]["accuracy"], 3), "macro F1:", round(extra_metrics["test"]["macro_f1"], 3))
     (run_dir / "metrics.json").write_text(json.dumps({"best_epoch": ck["epoch"], "classes": classes, "val_metric": best,
-                                                      "selection": args.selection, "history": history, "test": tm}, indent=2), encoding="utf-8")
+                                                      "selection": args.selection, "history": history, "test": tm,
+                                                      "extra": extra_metrics}, indent=2), encoding="utf-8")
     print("outputs ->", run_dir)
     return 0
 
