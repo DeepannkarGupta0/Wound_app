@@ -226,6 +226,8 @@ class HindiStrings extends AppStrings {
   @override
   String get addPhoto => 'फ़ोटो जोड़ें';
   @override
+  String get uploadFromGallery => 'गैलरी से फ़ोटो चुनें';
+  @override
   String get retake => 'दोबारा लें';
   @override
   String get removePhoto => 'हटाएँ';

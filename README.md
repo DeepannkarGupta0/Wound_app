@@ -97,6 +97,15 @@ augmentation) are kept in `TWA_PLAN.md` and `archive/tier_model_v1/` for history
 Negative results are documented too: pseudo-labelling 600 unlabeled DFU images and
 copy-paste augmentation did not beat the v2 tissue model.
 
+### APK size work (23 Dec 2026)
+
+Two models were converted to float16 weights (input/output stay float32) to cut the APK:
+
+- **Wound-type gate:** 5.8 MB → **2.9 MB**; same test split accuracy **0.915** / macro-F1 **0.913** (was 0.913 / 0.910).
+- **TWA attributes:** 15.4 MB → **7.8 MB**; test accuracy **0.604** / macro-F1 **0.293** (same), speed unchanged.
+- **Wound mask and tissue segmentation stay float32.** Float16 kept their scores but made CPU inference 6–7x slower (desktop check: wound mask 22 → 153 ms, tissue 52 → 348 ms per image).
+- **INT8 quantization was tested and dropped:** wound-type gate accuracy fell to 4.9% (static) / 9.2% (dynamic), attributes macro-F1 fell to 0.252 (static), tissue mDice fell to 0.442 (static), and inference was slower on CPU. Details are in `scripts/make_fp16_app_models.py` and the test notes in `app_integration/INTEGRATION_NOTES.md`.
+
 ---
 
 ## App integration and APK
@@ -110,11 +119,18 @@ The Flutter app source and model integration live in
   Kotlin ONNX pipeline; raw probabilities come back to Dart and `TwaRules` applies the
   draft rule table. Internal findings are saved in `model_result` JSON.
 - **History:** existing SQLCipher database is unchanged; old records still open.
-- **Tests:** `flutter analyze` — no issues; `flutter test` — **96 tests passed**
-  (including new `test/twa_rules_test.dart`).
-- **APK built (22 Dec 2026):** `app-release.apk`, **193.7 MB** (under the 200 MB budget),
-  arm64-v8a + armeabi-v7a, Android 9+ (minSdk 28). Local copy:
-  `dist/WoundCare_TWA_test_2.0.1.apk` (gitignored — GitHub blocks files over 100 MB).
+- **Photo sources:** camera (up to 4 photos) or **Upload from gallery** (1–4 photos,
+  or replace one photo). Gallery photos are rotated, shrunk to max 1600 px and saved as
+  JPEG before the same quality check. The gallery button also works when the camera
+  permission is denied or the camera cannot start.
+- **Tests:** `flutter analyze` — no issues; `flutter test` — **98 tests passed**
+  (including `test/twa_rules_test.dart` and 2 gallery photo tests).
+- **APKs built (23 Dec 2026, version 2.0.2, build 4):** one APK per phone type, under the
+  200 MB budget:
+  - 64-bit phones (`arm64-v8a`): **144.3 MB** (`dist/WoundCare_TWA_test_2.0.2_arm64.apk`, SHA-256 `287D071EC5FA0198A721D36D602CB6D556EC04D3C9A8B9D5010A895DC7B6AA0A`)
+  - 32-bit phones (`armeabi-v7a`): **131.9 MB** (`dist/WoundCare_TWA_test_2.0.2_arm32.apk`, SHA-256 `A00A9D7F5A0CC1A2DC18C0898212C67A65144E170EADD05A5C9CFB9DAF2F0210`)
+  - Earlier universal APK (v2.0.1): 193.7 MB. x86_64 libs removed; `dist/` is gitignored
+    because GitHub blocks files over 100 MB.
 - **Build type:** debug-signed test build with `ALLOW_DRAFT_CLINICAL=true`
   (draft question set + draft clinical rules). Normal release builds stay blocked until
   doctors approve the question file.
@@ -130,11 +146,12 @@ cd app_integration\WoundCare_TeamB_Handoff
 flutter pub get
 flutter analyze
 flutter test
-flutter build apk --release --target-platform android-arm,android-arm64 `
+flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 `
   --dart-define=ALLOW_DRAFT_CLINICAL=true
 ```
 
-Output: `build/app/outputs/flutter-apk/app-release.apk`.
+Outputs: `build/app/outputs/flutter-apk/app-arm64-v8a-release.apk` and
+`app-armeabi-v7a-release.apk`.
 Omit `--dart-define=ALLOW_DRAFT_CLINICAL=true` for the approval-gated release build.
 
 ---
@@ -196,7 +213,7 @@ de-identification.
 │       ├── android/.../WoundOnnxEngine.kt
 │       ├── lib/services/model/  # RealWoundModelService, TwaRules, interface
 │       ├── docs/MODEL_CONTRACT.md
-│       └── test/                # 96 Flutter tests
+│       └── test/                # 98 Flutter tests
 ├── contracts/
 │   ├── TWA_HANDOFF.md           # model/tensor contract and reproduce commands
 │   ├── TWA_TO_4_LABELS_DRAFT.md # draft rule table (now 2 patient labels)
@@ -206,6 +223,7 @@ de-identification.
 │   ├── predict_twa_pipeline.py  # reference ONNX pipeline
 │   ├── train_tissue_seg.py, train_twa_attributes.py, train_wound_type.py
 │   ├── train_wound_seg_binary.py, export_twa_onnx.py, export_gate_models_onnx.py
+│   ├── make_fp16_app_models.py  # float16 conversion for gate + attrs (smaller APK)
 │   └── ...                      # older classifier / manifest / evaluation scripts
 ├── data/                        # taxonomy, label map, manifests (raw data gitignored)
 ├── archive/tier_model_v1/       # old T0–T3 tier model (kept, not used)

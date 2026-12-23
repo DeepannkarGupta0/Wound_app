@@ -9,7 +9,7 @@ Rules and question wording remain drafts pending doctor sign-off.
   (opset 18 exports), CPU execution provider, called from Kotlin
   (`android/app/src/main/kotlin/in/woundcare/woundcare_app/WoundOnnxEngine.kt`)
   over the `woundcare/onnx_model` MethodChannel.
-- **Offline:** all 4 models are bundled in `assets/models/` (total ~105 MB uncompressed);
+- **Offline:** all 4 models are bundled in `assets/models/` (total ~95 MB uncompressed: float16 gate and attrs, float32 segmenters; ~87 MB compressed);
   no network calls, no uploads.
 - **Model version string:** `twa-onnx-v1.0+gpu20261222+2label` (saved with every result).
 - **Inputs per analysis:** 1–4 JPEG photos as produced by the camera (EXIF orientation applied
@@ -20,16 +20,18 @@ Rules and question wording remain drafts pending doctor sign-off.
 
 ## Models and preprocessing
 
+Camera photos and gallery uploads are both accepted (gallery photos are rotated, shrunk to max 1600 px and saved as JPEG in Dart before the quality check; EXIF is applied in Kotlin as well).
+
 All models use raw RGB, resized (bilinear) to a square (no crop, no CLAHE), value range `0..1`
 (`uint8 / 255`), ImageNet mean `[0.485, 0.456, 0.406]` / std `[0.229, 0.224, 0.225]`,
 layout `NCHW`, dtype `float32`, input tensor name `input`.
 
 | File | Task | Input | Output | Notes |
 |---|---|---|---|---|
-| `wound_type_gate_v1.onnx` | Wound-type gate, 10 classes | 3×192×192 | `logits` [1,10], softmax | Abrasions, Bruises, Burns, Cut, Diabetic Wounds, Laseration, Normal, Pressure Wounds, Surgical Wounds, Venous Wounds. Test acc 0.913 / macro-F1 0.910 (447 images). |
-| `wound_binseg_v1.onnx` | Binary wound mask | 3×256×256 | `logits` [1,2,256,256], softmax over channels | Wound class = channel 1; mask = prob ≥ 0.5; wound detected if area ≥ 1%. Val Dice 0.806 / IoU 0.675. |
-| `twa_tissue_seg_v1.onnx` | Wound-bed tissue segmentation | 3×384×384 | `logits` [1,5,384,384], softmax over channels | Classes: 0 background, 1 epithelial, 2 slough, 3 granulation, 4 necrotic. Probabilities masked to the wound mask; foreground classes normalised to percentages. Val mDice 0.528 (free-GPU checkpoint); flip-TTA used for a single photo only. |
-| `twa_attrs_v1.onnx` | 6 TWA wound-bed attributes (EfficientNet-B0) | 3×224×224 | `logits` [1,33], softmax per slice | Order/slices: wound_type (7), wound_thickness (6), tissue_color (6), drainage_amount (6), drainage_type (5), infection (3). Test mean acc 0.604 / macro-F1 0.293. |
+| `wound_type_gate_v1.onnx` | Wound-type gate, 10 classes | 3×192×192 | `logits` [1,10], softmax | Abrasions, Bruises, Burns, Cut, Diabetic Wounds, Laseration, Normal, Pressure Wounds, Surgical Wounds, Venous Wounds. Test acc 0.913 / macro-F1 0.910 (447 images). Weights stored as float16 (input/output float32) to cut APK size; after conversion the same test split gave acc 0.915 / macro-F1 0.913. |
+| `wound_binseg_v1.onnx` | Binary wound mask | 3×256×256 | `logits` [1,2,256,256], softmax over channels | Wound class = channel 1; mask = prob ≥ 0.5; wound detected if area ≥ 1%. Val Dice 0.806 / IoU 0.675. Kept float32: float16 made CPU inference ~7x slower, INT8 dynamic gave Dice 0.796 and was ~4x slower. |
+| `twa_tissue_seg_v1.onnx` | Wound-bed tissue segmentation | 3×384×384 | `logits` [1,5,384,384], softmax over channels | Classes: 0 background, 1 epithelial, 2 slough, 3 granulation, 4 necrotic. Probabilities masked to the wound mask; foreground classes normalised to percentages. Val mDice 0.528 (free-GPU checkpoint); flip-TTA used for a single photo only. Kept float32: float16 was ~6x slower on CPU and INT8 quantization lowered Dice. |
+| `twa_attrs_v1.onnx` | 6 TWA wound-bed attributes (EfficientNet-B0) | 3×224×224 | `logits` [1,33], softmax per slice | Order/slices: wound_type (7), wound_thickness (6), tissue_color (6), drainage_amount (6), drainage_type (5), infection (3). Test mean acc 0.604 / macro-F1 0.293. Weights stored as float16 (input/output float32); test results were identical after conversion and speed was unchanged. |
 
 Sidecar JSON files with the same names in `assets/models/` record shapes, vocabularies and export
 parity checks.

@@ -1,7 +1,7 @@
 {
   "kind": "twa_wound_bed_attributes",
   "onnx_file": "twa_attrs_v1.onnx",
-  "onnx_size_bytes": 16189291,
+  "onnx_size_bytes": 8131894,
   "checkpoint": "runs/twa_attrs_freegpu_effb0_20261222-162215/best.pt",
   "checkpoint_epoch": 24,
   "arch": "efficientnet_b0",
@@ -99,5 +99,8 @@
     "apply": "softmax per attribute slice; argmax gives predicted class"
   },
   "torch_vs_ort_max_abs_diff": 0.0012305378913879395,
-  "metrics_note": "baseline trained 21 Dec 2026 on WoundcareVQA (social-media wound images with expert labels); research only. Low macro-F1 on rare classes."
+  "metrics_note": "baseline trained 21 Dec 2026 on WoundcareVQA (social-media wound images with expert labels); research only. Low macro-F1 on rare classes.",
+  "onnx_precision": "float16 weights, float32 input/output/compute",
+  "onnx_float32_size_bytes": 16189291,
+  "fp16_metrics_note": "Conversions checked on the same test split (n=152): float32 and float16 both mean accuracy 0.604 / mean macro-F1 0.293; inference time unchanged in desktop check."
 }

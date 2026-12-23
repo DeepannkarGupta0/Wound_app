@@ -272,6 +272,17 @@ void main() {
     test('damaged file → unreadable, no crash', () {
       expect(ImageQuality.check(Uint8List.fromList([0xFF, 0xD8, 1, 2, 3])).issues, [QualityIssue.unreadable]);
     });
+    test('gallery photo → smaller JPEG that fits the photo limit', () {
+      final big = img.Image(width: 2000, height: 1000)..clear(img.ColorRgb8(120, 80, 60));
+      final out = preparePickedPhoto(Uint8List.fromList(img.encodePng(big)));
+      expect(out, isNotNull);
+      final decoded = img.decodeJpg(out!)!;
+      expect(decoded.width, 1600);
+      expect(decoded.height, 800);
+    });
+    test('gallery damaged file → null, no crash', () {
+      expect(preparePickedPhoto(Uint8List.fromList([1, 2, 3])), isNull);
+    });
   });
 
   group('Session expiry rule', () {

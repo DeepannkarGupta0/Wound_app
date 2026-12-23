@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/language_scope.dart';
@@ -44,6 +45,7 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
   CameraController? _controller;
   _Camera _camera = _Camera.starting;
   bool _capturing = false;
+  bool _picking = false;
 
   final List<_Shot> _shots = [];
   int _primary = 0;
@@ -125,7 +127,7 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
 
   Future<void> _capture() async {
     final controller = _controller;
-    if (controller == null || _capturing) return;
+    if (controller == null || _capturing || _picking) return;
     if (_replace == null && _shots.length >= _max) return;
     setState(() => _capturing = true);
     try {
@@ -161,6 +163,99 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
     } catch (_) {
       if (!mounted) return;
       setState(() => _capturing = false);
+      showMessage(context, context.strings.somethingWentWrong);
+    }
+  }
+
+  /// Lets the user pick one or more photos already on the phone (gallery).
+  /// Uses the same quality check and photo limit as the camera flow.
+  Future<void> _pickFromGallery({int? replace}) async {
+    if (_picking || _capturing) return;
+    final replaceSlot = replace;
+    if (replaceSlot == null && _shots.length >= _max) return;
+    setState(() => _picking = true);
+    try {
+      final picker = ImagePicker();
+      final List<XFile> picked;
+      if (replaceSlot != null) {
+        final one = await picker.pickImage(source: ImageSource.gallery, requestFullMetadata: false);
+        picked = one == null ? const [] : [one];
+      } else {
+        picked = await picker.pickMultiImage(requestFullMetadata: false);
+      }
+      if (!mounted) return;
+      if (picked.isEmpty) {
+        setState(() => _picking = false);
+        return;
+      }
+      final slots = replaceSlot != null ? 1 : (_max - _shots.length);
+      final chosen = picked.take(slots).toList();
+      var added = 0;
+      var firstIndex = -1;
+      var unreadable = false;
+      for (final file in chosen) {
+        if (!mounted) return;
+        Uint8List raw;
+        try {
+          raw = await file.readAsBytes();
+        } catch (_) {
+          unreadable = true;
+          continue;
+        }
+        // The picker makes a temporary copy in the app cache; remove it so
+        // the only copy ends up in the encrypted database. Never touch the
+        // original file in the phone's gallery.
+        final path = file.path.replaceAll('\\', '/');
+        if (path.contains('/cache/')) {
+          try {
+            await File(file.path).delete();
+          } catch (_) {}
+        }
+        final jpeg = await compute(preparePickedPhoto, raw);
+        if (jpeg == null) {
+          unreadable = true;
+          continue;
+        }
+        if (!mounted) return;
+        final shot = _Shot(jpeg);
+        final int index;
+        if (replaceSlot != null) {
+          index = replaceSlot;
+          setState(() {
+            _shots[index] = shot;
+            _replace = null;
+            _viewing = index;
+          });
+        } else {
+          if (_shots.length >= _max) break;
+          index = _shots.length;
+          setState(() {
+            _shots.add(shot);
+            if (firstIndex < 0) firstIndex = index;
+            _viewing = index;
+          });
+        }
+        added++;
+        // Pause the preview while a photo is shown (saves battery).
+        try {
+          await _controller?.pausePreview();
+        } catch (_) {}
+        final report = await compute(ImageQuality.check, jpeg);
+        if (!mounted || !identical(_shots.elementAtOrNull(index), shot)) return;
+        setState(() => shot.report = report);
+        if (replaceSlot != null) break;
+      }
+      if (!mounted) return;
+      setState(() {
+        _picking = false;
+        if (firstIndex >= 0 && replaceSlot == null) _viewing = firstIndex;
+      });
+      if (added == 0 && unreadable) {
+        showMessage(context, context.strings.qualityUnreadable);
+      }
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _picking = false);
       showMessage(context, context.strings.somethingWentWrong);
     }
   }
@@ -310,7 +405,7 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
             ),
           ),
           const _FramingGuide(),
-          if (_capturing) const Center(child: CircularProgressIndicator(color: AppColors.white)),
+          if (_capturing || _picking) const Center(child: CircularProgressIndicator(color: AppColors.white)),
         ],
       ),
       _Camera.permissionDenied => _message(Icons.no_photography_outlined, s.cameraPermissionDenied),
@@ -439,7 +534,15 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
 
     // Camera problem: one way forward.
     if (viewing == null && (_camera == _Camera.permissionDenied || _camera == _Camera.unavailable)) {
-      return [PrimaryButton(label: s.tryAgain, icon: Icons.refresh_rounded, onPressed: _startCamera)];
+      return [
+        PrimaryButton(label: s.tryAgain, icon: Icons.refresh_rounded, onPressed: _startCamera),
+        const SizedBox(height: AppSpacing.sm),
+        SecondaryButton(
+          label: s.uploadFromGallery,
+          icon: Icons.photo_library_outlined,
+          onPressed: _picking || _capturing ? null : () => _pickFromGallery(replace: _replace),
+        ),
+      ];
     }
 
     if (viewing == null) {
@@ -448,7 +551,13 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
         PrimaryButton(
           label: _replace != null ? s.retake : (_shots.isEmpty ? s.takePhoto : s.addPhoto),
           icon: Icons.camera_alt_rounded,
-          onPressed: _camera == _Camera.live && !_capturing && !full ? _capture : null,
+          onPressed: _camera == _Camera.live && !_capturing && !_picking && !full ? _capture : null,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        SecondaryButton(
+          label: s.uploadFromGallery,
+          icon: Icons.photo_library_outlined,
+          onPressed: !_capturing && !_picking && !full ? () => _pickFromGallery(replace: _replace) : null,
         ),
         if (_shots.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -470,7 +579,13 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
         PrimaryButton(
           label: s.retake,
           icon: Icons.refresh_rounded,
-          onPressed: () => _goLive(replace: viewing),
+          onPressed: _picking ? null : () => _goLive(replace: viewing),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        SecondaryButton(
+          label: s.uploadFromGallery,
+          icon: Icons.photo_library_outlined,
+          onPressed: _picking ? null : () => _pickFromGallery(replace: viewing),
         ),
         const SizedBox(height: AppSpacing.xs),
         Center(
@@ -491,12 +606,17 @@ class _PhotoCaptureScreenState extends State<PhotoCaptureScreen> with WidgetsBin
         children: [
           if (_shots.length < _max)
             TextButton.icon(
-              onPressed: () => _goLive(),
+              onPressed: _picking ? null : () => _goLive(),
               icon: const Icon(Icons.add_a_photo_outlined),
               label: Text(s.addPhoto),
             ),
           TextButton.icon(
-            onPressed: () => _goLive(replace: viewing),
+            onPressed: _picking ? null : () => _pickFromGallery(replace: viewing),
+            icon: const Icon(Icons.photo_library_outlined),
+            label: Text(s.uploadFromGallery),
+          ),
+          TextButton.icon(
+            onPressed: _picking ? null : () => _goLive(replace: viewing),
             icon: const Icon(Icons.refresh_rounded),
             label: Text(s.retake),
           ),

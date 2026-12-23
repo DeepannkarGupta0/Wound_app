@@ -234,6 +234,8 @@ class HinglishStrings extends AppStrings {
   @override
   String get addPhoto => 'Photo jodein';
   @override
+  String get uploadFromGallery => 'Gallery se photo chunein';
+  @override
   String get retake => 'Dobaara lein';
   @override
   String get removePhoto => 'Hataayein';

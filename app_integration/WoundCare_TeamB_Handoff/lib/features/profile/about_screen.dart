@@ -11,8 +11,8 @@ class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
   /// Must match `version:` in pubspec.yaml (name+build). A test enforces it.
-  static const appVersion = '2.0.1';
-  static const appBuild = 3;
+  static const appVersion = '2.0.2';
+  static const appBuild = 4;
 
   /// People who designed and developed this application.
   /// (Dataset acknowledgements are added only after names, authors and

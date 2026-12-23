@@ -23,6 +23,32 @@ class QualityReport {
   String get statusKey => passed ? 'passed' : issues.map((i) => i.name).join(',');
 }
 
+/// Prepares a photo picked from the phone's gallery for the same flow as a
+/// camera photo: fixes rotation from EXIF, shrinks very large images and
+/// re-saves as a smaller JPEG so it fits the quality check and encrypted
+/// history without using too much memory.
+///
+/// Runs in a background isolate (`compute`). Returns null if the file cannot
+/// be read as an image.
+Uint8List? preparePickedPhoto(Uint8List bytes) {
+  img.Image? decoded;
+  try {
+    decoded = img.decodeImage(bytes);
+    if (decoded != null) decoded = img.bakeOrientation(decoded);
+  } catch (_) {
+    decoded = null;
+  }
+  if (decoded == null) return null;
+  const maxSide = 1600;
+  final longest = decoded.width > decoded.height ? decoded.width : decoded.height;
+  if (longest > maxSide) {
+    decoded = decoded.width >= decoded.height
+        ? img.copyResize(decoded, width: maxSide, interpolation: img.Interpolation.average)
+        : img.copyResize(decoded, height: maxSide, interpolation: img.Interpolation.average);
+  }
+  return img.encodeJpg(decoded, quality: 88);
+}
+
 /// Checks brightness and blur of a JPEG photo.
 ///
 /// Runs in a background isolate (see `compute` in the camera screen) so the

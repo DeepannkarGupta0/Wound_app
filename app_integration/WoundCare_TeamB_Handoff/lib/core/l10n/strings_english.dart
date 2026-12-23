@@ -225,6 +225,8 @@ class EnglishStrings extends AppStrings {
   @override
   String get addPhoto => 'Add photo';
   @override
+  String get uploadFromGallery => 'Upload from gallery';
+  @override
   String get retake => 'Retake';
   @override
   String get removePhoto => 'Remove';

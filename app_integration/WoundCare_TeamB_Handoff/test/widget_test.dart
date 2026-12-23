@@ -487,7 +487,7 @@ void main() {
     expect(find.text('Aradhy Dwivedi'), findsOneWidget);
     expect(find.text('Sakshi Patel'), findsOneWidget);
     expect(find.text('DEMO — not connected to the real AI model yet'), findsOneWidget);
-    expect(find.text('2.0.1 (3)'), findsOneWidget); // same as pubspec.yaml
+    expect(find.text('2.0.2 (4)'), findsOneWidget); // same as pubspec.yaml
     await scrollTo(tester, find.textContaining('not a medical diagnosis'));
   });
 

@@ -154,6 +154,7 @@ abstract class AppStrings {
   String get photosHelp;
   String get takePhoto;
   String get addPhoto;
+  String get uploadFromGallery;
   String get retake;
   String get removePhoto;
   String get makePrimary;

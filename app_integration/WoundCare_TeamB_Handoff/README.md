@@ -9,9 +9,11 @@ wounds at home, answer three questions, and see when to seek care.
 > analysed**. Medical wording, questions and rules are provisional until
 > approved by the project doctors. **Not for clinical use.**
 
-Version **2.0.1 (build 3)** · application ID `in.woundcare.woundcare_app`.
+Version **2.0.2 (build 4)** · application ID `in.woundcare.woundcare_app`.
 Designed & developed by **Aradhy Dwivedi** and **Sakshi Patel**.
 The AI model is prepared separately by the project's model team (Team B).
+
+Photos can be taken with the camera or uploaded from the phone gallery (up to 4).
 
 ## Status at a glance
 

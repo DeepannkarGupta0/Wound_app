@@ -1,7 +1,7 @@
 {
   "kind": "wound_type_gate_classifier",
   "onnx_file": "wound_type_gate_v1.onnx",
-  "onnx_size_bytes": 6122047,
+  "onnx_size_bytes": 3078168,
   "checkpoint": "runs\\kaggle_woundtype_small_20261222-125557\\best.pt",
   "checkpoint_epoch": 5,
   "classes": [
@@ -68,5 +68,8 @@
     "apply": "softmax; argmax -> classes[i]"
   },
   "torch_vs_ort_max_abs_diff": 1.3113021850585938e-06,
-  "metrics_note": "test accuracy 0.913 / macro-F1 0.910 on 447 held-out images (image-level split; Kaggle license Unknown)."
+  "metrics_note": "test accuracy 0.913 / macro-F1 0.910 on 447 held-out images (image-level split; Kaggle license Unknown).",
+  "onnx_precision": "float16 weights, float32 input/output/compute",
+  "onnx_float32_size_bytes": 6122047,
+  "fp16_metrics_note": "Conversions checked on the same test split (n=447): float32 acc 0.913 / macro-F1 0.910; float16 acc 0.915 / macro-F1 0.913. Float16 cuts model size in half; CPU inference is slower for this small model (~25 ms more per photo on desktop CPU)."
 }

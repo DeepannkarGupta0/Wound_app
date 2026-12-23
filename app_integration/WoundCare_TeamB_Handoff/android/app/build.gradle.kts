@@ -28,12 +28,11 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-        // Keep the APK under the 200 MB budget: bundle ONNX Runtime only for
-        // phone ABIs (64-bit and 32-bit ARM), not desktop/emulator x86_64.
-        ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
-        }
     }
+
+    // APK size: build one smaller APK per phone ABI with
+    // `flutter build apk --split-per-abi --target-platform android-arm,android-arm64`.
+    // Flutter configures the ABI splits; emulator x86/x86_64 are left out.
 
     buildTypes {
         release {
@@ -45,7 +44,8 @@ android {
 
     packaging {
         jniLibs {
-            // Drop x86_64 native libs (emulator/desktop only) to stay under 200 MB.
+            // Drop x86_64 native libs (emulator/desktop only) to keep the
+            // package small even if a universal APK is built.
             excludes += setOf("lib/x86_64/**")
         }
     }

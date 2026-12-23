@@ -224,6 +224,8 @@ class ChhattisgarhiStrings extends AppStrings {
   @override
   String get addPhoto => 'फोटो जोड़व';
   @override
+  String get uploadFromGallery => 'गैलरी ले फोटो चुनव';
+  @override
   String get retake => 'फेर खींचव';
   @override
   String get removePhoto => 'हटावव';
