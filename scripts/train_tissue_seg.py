@@ -51,7 +51,7 @@ def wilson_ci(k: int, n: int, z: float = 1.96):
     return (max(0.0, c - h), min(1.0, c + h))
 
 
-def load_samples(include_pseudo: bool = False) -> list[dict]:
+def load_samples(include_pseudo: bool = False, cache_dir: str = "") -> list[dict]:
     samples = []
     # --- LUTSeg from WoundAI_Refined_Dataset metadata
     wroot = ROOT / "data" / "raw" / "woundai_refined"
@@ -114,6 +114,12 @@ def load_samples(include_pseudo: bool = False) -> list[dict]:
                             "id": r["image_id"], "source": "DFUTissueSegNet-pseudo", "split": "train",
                             "image": img, "mask": msk, "map": {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 255: IGNORE},
                         })
+    if cache_dir:
+        croot = Path(cache_dir)
+        for s in samples:
+            safe_id = str(s["id"]).replace("/", "_").replace("\\", "_")
+            s["image"] = croot / s["split"] / f"{safe_id}.jpg"
+            s["mask"] = croot / s["split"] / f"{safe_id}_mask.png"
     return samples
 
 
@@ -121,10 +127,11 @@ HEALTHY_DIR = ROOT / "data" / "raw" / "lowerlimb_wound_clean" / "healthy" / "ima
 
 
 class SegDataset(Dataset):
-    def __init__(self, samples: list[dict], train: bool = False, copy_paste: bool = False):
+    def __init__(self, samples: list[dict], train: bool = False, copy_paste: bool = False, aug: str = "basic"):
         self.samples = samples
         self.train = train
         self.copy_paste = copy_paste
+        self.aug = aug
         self.healthy = sorted(HEALTHY_DIR.glob("*.jpg")) if (copy_paste and HEALTHY_DIR.exists()) else []
 
     def __len__(self):
@@ -193,16 +200,33 @@ class SegDataset(Dataset):
             if random.random() < 0.5:
                 img_arr = img_arr[::-1].copy(); m_arr = m_arr[::-1].copy()
             # mild brightness/contrast jitter
-            if random.random() < 0.5:
+            if self.aug == "strong":
+                if random.random() < 0.7:
+                    alpha = random.uniform(0.85, 1.15); beta = random.uniform(-0.08, 0.08)
+                    img_arr = np.clip(img_arr * alpha + beta, 0, 1)
+                if random.random() < 0.3:
+                    gain = np.array([random.uniform(0.95, 1.05) for _ in range(3)], dtype=np.float32)
+                    img_arr = np.clip(img_arr * gain, 0, 1)
+            elif random.random() < 0.5:
                 alpha = random.uniform(0.9, 1.1); beta = random.uniform(-0.05, 0.05)
                 img_arr = np.clip(img_arr * alpha + beta, 0, 1)
         x = torch.from_numpy(img_arr.transpose(2, 0, 1)).float()
         y = torch.from_numpy(m_arr).long()
-        if self.train and random.random() < 0.5:
-            angle = random.uniform(-15, 15)
-            x = TF.rotate(x, angle, interpolation=TF.InterpolationMode.BILINEAR)
-            y = TF.rotate(y.unsqueeze(0).float(), angle, interpolation=TF.InterpolationMode.NEAREST,
-                          fill=float(IGNORE)).squeeze(0).round().long()
+        if self.train:
+            if self.aug == "strong":
+                angle = random.uniform(-20, 20)
+                scale = random.uniform(0.9, 1.1)
+                max_dx = int(SIZE * 0.06); max_dy = int(SIZE * 0.06)
+                tx = random.randint(-max_dx, max_dx); ty = random.randint(-max_dy, max_dy)
+                x = TF.affine(x, angle, translate=[tx, ty], scale=scale, shear=[0.0, 0.0],
+                              interpolation=TF.InterpolationMode.BILINEAR, fill=0.0)
+                y = TF.affine(y.unsqueeze(0).float(), angle, translate=[tx, ty], scale=scale, shear=[0.0, 0.0],
+                              interpolation=TF.InterpolationMode.NEAREST, fill=float(IGNORE)).squeeze(0).round().long()
+            elif random.random() < 0.5:
+                angle = random.uniform(-15, 15)
+                x = TF.rotate(x, angle, interpolation=TF.InterpolationMode.BILINEAR)
+                y = TF.rotate(y.unsqueeze(0).float(), angle, interpolation=TF.InterpolationMode.NEAREST,
+                              fill=float(IGNORE)).squeeze(0).round().long()
         x = TF.normalize(x, MEAN, STD)
         return x, y
 
@@ -229,7 +253,7 @@ def metrics_from_cm(cm: np.ndarray) -> dict:
 
 
 @torch.no_grad()
-def evaluate(model, loader, device, tta: bool = False):
+def evaluate(model, loader, device, tta: bool = False, amp: bool = False):
     model.eval()
     cm_all = np.zeros((NUM_CLASSES, NUM_CLASSES), dtype=np.int64)
     cm_by_source = defaultdict(lambda: np.zeros((NUM_CLASSES, NUM_CLASSES), dtype=np.int64))
@@ -237,16 +261,17 @@ def evaluate(model, loader, device, tta: bool = False):
     comp_abs_err = []
     for x, y in loader:
         x = x.to(device, non_blocking=True)
-        if tta:
-            probs = F.softmax(model(x)["out"], dim=1)
-            for dims in ((2,), (3,), (2, 3)):
-                out = model(torch.flip(x, dims))["out"]
-                out = torch.flip(out, dims)  # un-flip output before averaging
-                probs = probs + F.softmax(out, dim=1)
-            pred = (probs / 4.0).argmax(1).cpu().numpy()
-        else:
-            logits = model(x)["out"]
-            pred = logits.argmax(1).cpu().numpy()
+        with torch.amp.autocast(device_type=device.type, enabled=amp):
+            if tta:
+                probs = F.softmax(model(x)["out"], dim=1).float()
+                for dims in ((2,), (3,), (2, 3)):
+                    out = model(torch.flip(x, dims))["out"]
+                    out = torch.flip(out, dims)  # un-flip output before averaging
+                    probs = probs + F.softmax(out, dim=1).float()
+                pred = (probs / 4.0).argmax(1).cpu().numpy()
+            else:
+                logits = model(x)["out"]
+                pred = logits.argmax(1).cpu().numpy()
         tgt = y.numpy()
         for i in range(len(tgt)):
             update_confusion(cm_all, pred[i], tgt[i])
@@ -292,6 +317,13 @@ def main() -> int:
     ap.add_argument("--tta", action="store_true", help="test-time flip augmentation for val/test")
     ap.add_argument("--use-pseudo", action="store_true", help="include pseudo-labelled unlabeled DFU images in train")
     ap.add_argument("--copy-paste", action="store_true", help="copy-paste augmentation on healthy feet backgrounds")
+    ap.add_argument("--aug", default="basic", choices=["basic", "strong"])
+    ap.add_argument("--label-smoothing", type=float, default=0.0)
+    ap.add_argument("--warmup", type=int, default=0)
+    ap.add_argument("--eta-min", type=float, default=0.0)
+    ap.add_argument("--cache-dir", default="", help="optional folder with pre-resized split/<id>.jpg + <id>_mask.png")
+    ap.add_argument("--amp", action="store_true", help="mixed precision (less GPU memory)")
+    ap.add_argument("--dropout", type=float, default=0.1, help="dropout in DeepLab classifier head")
     args = ap.parse_args()
     global SIZE
     SIZE = args.size
@@ -299,14 +331,14 @@ def main() -> int:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print("device:", device, "| preprocess version: TWA-v1")
 
-    all_samples = load_samples(include_pseudo=args.use_pseudo)
+    all_samples = load_samples(include_pseudo=args.use_pseudo, cache_dir=args.cache_dir)
     by_split = defaultdict(list)
     for s in all_samples:
         by_split[s["split"]].append(s)
     print("samples:", {k: len(v) for k, v in by_split.items()},
           "by source:", Counter((s["source"], s["split"]) for s in all_samples))
 
-    train_ds = SegDataset(by_split["train"], train=True, copy_paste=args.copy_paste)
+    train_ds = SegDataset(by_split["train"], train=True, copy_paste=args.copy_paste, aug=args.aug)
     val_ds = SegDataset(by_split["val"], train=False)
     test_ds = SegDataset(by_split["test"], train=False)
     dl_kw = dict(batch_size=args.batch, num_workers=args.workers, pin_memory=False,
@@ -339,14 +371,21 @@ def main() -> int:
     # torchvision's MobileNetV3 DeepLab head can use different aux channel dims; disable aux head for simplicity
     model.aux_classifier = None
     model.classifier[4] = nn.Conv2d(256, NUM_CLASSES, kernel_size=1)
+    if len(model.classifier) > 3 and isinstance(model.classifier[3], nn.Dropout):
+        model.classifier[3].p = args.dropout
     if args.resume:
         ck = torch.load(args.resume, map_location="cpu", weights_only=False)
         model.load_state_dict(ck["model"])
         print("resumed weights from", args.resume, "epoch", ck.get("epoch"))
     model = model.to(device)
-    criterion = nn.CrossEntropyLoss(weight=weights, ignore_index=IGNORE)
+    criterion = nn.CrossEntropyLoss(weight=weights, ignore_index=IGNORE, label_smoothing=args.label_smoothing)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
+    if args.warmup > 0:
+        warm = torch.optim.lr_scheduler.LinearLR(opt, start_factor=0.1, total_iters=args.warmup)
+        cos = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, args.epochs - args.warmup), eta_min=args.eta_min)
+        sched = torch.optim.lr_scheduler.SequentialLR(opt, schedulers=[warm, cos], milestones=[args.warmup])
+    else:
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs, eta_min=args.eta_min)
 
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = ROOT / "runs" / f"tissue_seg_{args.tag}_{ts}"
@@ -354,8 +393,9 @@ def main() -> int:
     (run_dir / "config.json").write_text(json.dumps(vars(args) | {"classes": CLASSES, "size": SIZE}, indent=2), encoding="utf-8")
 
     best_dice = -1.0; history = []
+    scaler = torch.amp.GradScaler("cuda", enabled=args.amp and device.type == "cuda")
     if args.resume:
-        m0, dc0, dt0, _ = evaluate(model, val_loader, device, tta=args.tta)
+        m0, dc0, dt0, _ = evaluate(model, val_loader, device, tta=args.tta, amp=args.amp)
         best_dice = m0["mean_foreground_dice"] or -1.0
         torch.save({"model": model.state_dict(), "classes": CLASSES, "size": SIZE, "epoch": 0,
                     "args": vars(args), "history": []}, run_dir / "best.pt")
@@ -365,18 +405,21 @@ def main() -> int:
         for x, y in train_loader:
             x, y = x.to(device), y.to(device)
             opt.zero_grad(set_to_none=True)
-            out = model(x)
-            logits = out["out"]
-            loss = criterion(logits, y) + args.dice_weight * dice_loss(logits, y)
-            if "aux" in out and out["aux"] is not None:
-                aux = out["aux"]
-                if aux.shape[-2:] != y.shape[-2:]:
-                    aux = F.interpolate(aux, size=y.shape[-2:], mode="bilinear", align_corners=False)
-                loss = loss + 0.4 * criterion(aux, y)
-            loss.backward(); opt.step()
+            with torch.amp.autocast(device_type=device.type, enabled=args.amp):
+                out = model(x)
+                logits = out["out"]
+                loss = criterion(logits, y) + args.dice_weight * dice_loss(logits.float(), y)
+                if "aux" in out and out["aux"] is not None:
+                    aux = out["aux"]
+                    if aux.shape[-2:] != y.shape[-2:]:
+                        aux = F.interpolate(aux, size=y.shape[-2:], mode="bilinear", align_corners=False)
+                    loss = loss + 0.4 * criterion(aux, y)
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
             loss_sum += loss.item() * x.size(0); nseen += x.size(0)
         sched.step()
-        val_m, dc, dt, errs = evaluate(model, val_loader, device, tta=args.tta)
+        val_m, dc, dt, errs = evaluate(model, val_loader, device, tta=args.tta, amp=args.amp)
         md = val_m["mean_foreground_dice"]
         history.append({"epoch": epoch, "loss": loss_sum / nseen, "val_mdice": md})
         print(f"epoch {epoch:2d}/{args.epochs} loss={loss_sum / nseen:.4f} val_mDice={md:.4f} "
@@ -395,13 +438,13 @@ def main() -> int:
     # final test
     ckpt = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(ckpt["model"])
-    test_m, dc, dt, errs = evaluate(model, test_loader, device, tta=args.tta)
+    test_m, dc, dt, errs = evaluate(model, test_loader, device, tta=args.tta, amp=args.amp)
     # per-source val/test eval quickly
     def eval_subset(samples):
         if not samples: return None
         ds = SegDataset(samples, train=False)
         dl = DataLoader(ds, batch_size=args.batch, num_workers=0)
-        m, c_, t_, e_ = evaluate(model, dl, device, tta=args.tta)
+        m, c_, t_, e_ = evaluate(model, dl, device, tta=args.tta, amp=args.amp)
         return {"mdice": m["mean_foreground_dice"], "per_class_dice": {k: v["dice"] for k, v in m["per_class"].items()},
                 "dominant_tissue_acc": c_ / t_ if t_ else None, "n": len(samples)}
     subset = {}

@@ -18,9 +18,9 @@ import kotlin.math.min
 
 /**
  * On-device TWA ONNX pipeline (offline, CPU):
- *  1. wound_type_gate_v1  -> wound type / normal / out-of-scope gate (192x192)
+ *  1. wound_type_gate_v1  -> wound type / normal / out-of-scope gate (224x224, MobileNetV3-Large)
  *  2. wound_binseg_v1     -> binary wound mask + area % (256x256)
- *  3. twa_attrs_v1        -> TWA wound-bed attributes (224x224)
+ *  3. twa_attrs_v1 (+ twa_attrs_v1_b1) -> TWA wound-bed attributes (224x224, two models averaged)
  *  4. twa_tissue_seg_v1   -> tissue percentages over wound mask (384x384)
  *
  * One ONNX session is loaded at a time to keep peak memory low.
@@ -30,12 +30,12 @@ class WoundOnnxEngine(private val context: Context) {
     private val env: OrtEnvironment by lazy { OrtEnvironment.getEnvironment() }
 
     companion object {
-        const val MODEL_VERSION = "twa-onnx-v1.0+gpu20261222+2label"
+        const val MODEL_VERSION = "twa-onnx-v1.1+retrained20261223+2label"
 
         private val MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
         private val STD = floatArrayOf(0.229f, 0.224f, 0.225f)
 
-        private const val GATE_SIZE = 192
+        private const val GATE_SIZE = 224
         private const val BINSEG_SIZE = 256
         private const val ATTRS_SIZE = 224
         private const val TISSUE_SIZE = 384
@@ -72,9 +72,13 @@ class WoundOnnxEngine(private val context: Context) {
             val binsegAndMasks = runStage("wound_binseg_v1.onnx") { session ->
                 bitmaps.map { runBinseg(session, it) }
             }
-            val attrsResults = runStage("twa_attrs_v1.onnx") { session ->
-                bitmaps.map { runAttrs(session, it) }
+            val attrsA = runStage("twa_attrs_v1.onnx") { session ->
+                bitmaps.map { runAttrsLogits(session, it) }
             }
+            val attrsB = runStage("twa_attrs_v1_b1.onnx") { session ->
+                bitmaps.map { runAttrsLogits(session, it) }
+            }
+            val attrsResults = bitmaps.indices.map { combineAttrs(attrsA[it], attrsB[it]) }
             val tissueResults = runStage("twa_tissue_seg_v1.onnx") { session ->
                 bitmaps.mapIndexed { i, bmp ->
                     runTissue(session, bmp, binsegAndMasks[i].second, tta)
@@ -318,18 +322,30 @@ class WoundOnnxEngine(private val context: Context) {
         return Pair(result, mask)
     }
 
-    private fun runAttrs(session: OrtSession, bitmap: Bitmap): Map<String, Any> {
+    private fun runAttrsLogits(session: OrtSession, bitmap: Bitmap): FloatArray {
         val input = preprocess(bitmap, ATTRS_SIZE)
-        val logits = runFlatLogits(session, input, ATTRS_SIZE)
+        return runFlatLogits(session, input, ATTRS_SIZE)
+    }
+
+    /** Averages the softmax probabilities of the two TWA attribute models. */
+    private fun combineAttrs(logitsA: FloatArray, logitsB: FloatArray): Map<String, Any> {
         val attrs = mutableMapOf<String, Any>()
         var start = 0
         for ((idx, name) in ATTR_ORDER.withIndex()) {
             val n = ATTR_SPLITS[idx]
-            val slice = logits.copyOfRange(start, start + n)
-            start += n
-            val probs = softmax(slice)
+            val pa = softmax(logitsA.copyOfRange(start, start + n))
+            val pb = softmax(logitsB.copyOfRange(start, start + n))
+            val probs = FloatArray(n) { (pa[it] + pb[it]) / 2f }
+            var total = 0f
+            for (v in probs) total += v
             var best = 0
+            if (total > 0f) {
+                for (i in probs.indices) {
+                    probs[i] = probs[i] / total
+                }
+            }
             for (i in probs.indices) if (probs[i] > probs[best]) best = i
+            start += n
             val vocab = ATTR_VOCABS.getValue(name)
             attrs[name] = mapOf(
                 "label" to vocab[best],

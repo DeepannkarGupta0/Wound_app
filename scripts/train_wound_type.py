@@ -30,7 +30,7 @@ MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 
 
-def load_samples():
+def load_samples(cache_dir: str = ""):
     root = None
     for d in BASE.rglob("*"):
         if d.is_dir() and len([x for x in d.iterdir() if x.is_dir()]) >= 10:
@@ -48,17 +48,26 @@ def load_samples():
         n_train = int(0.70 * n); n_val = int(0.15 * n)
         for i, p in enumerate(files):
             split = "train" if i < n_train else ("val" if i < n_train + n_val else "test")
-            samples.append({"path": p, "label": ci, "split": split})
+            path = Path(cache_dir) / c / f"{p.stem}.jpg" if cache_dir else p
+            samples.append({"path": path, "label": ci, "split": split, "orig": p})
     return samples, classes
 
 
 class WoundTypeDataset(Dataset):
-    def __init__(self, samples, size, train=False):
+    def __init__(self, samples, size, train=False, aug: str = "basic"):
         self.samples = samples
-        tf = [transforms.Resize((size, size))]
-        if train:
-            tf += [transforms.RandomHorizontalFlip(), transforms.RandomRotation(10),
-                   transforms.ColorJitter(0.1, 0.1, 0.06, 0.02)]
+        if train and aug == "strong":
+            tf = [
+                transforms.RandomResizedCrop(size, scale=(0.8, 1.0), ratio=(0.85, 1.15)),
+                transforms.RandomHorizontalFlip(), transforms.RandomVerticalFlip(),
+                transforms.RandomRotation(15),
+                transforms.ColorJitter(0.2, 0.2, 0.1, 0.03),
+            ]
+        else:
+            tf = [transforms.Resize((size, size))]
+            if train:
+                tf += [transforms.RandomHorizontalFlip(), transforms.RandomRotation(10),
+                       transforms.ColorJitter(0.1, 0.1, 0.06, 0.02)]
         tf += [transforms.ToTensor(), transforms.Normalize(MEAN, STD)]
         self.tf = transforms.Compose(tf)
 
@@ -101,28 +110,68 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tag", default="kaggle_woundtype_small")
+    ap.add_argument("--arch", default="mobilenet_v3_small", choices=["mobilenet_v3_small", "mobilenet_v3_large"])
+    ap.add_argument("--aug", default="basic", choices=["basic", "strong"])
+    ap.add_argument("--weight-power", type=float, default=0.0, help="class weight = inverse freq^power (0 = off)")
+    ap.add_argument("--focal-gamma", type=float, default=0.0)
+    ap.add_argument("--label-smoothing", type=float, default=0.0)
+    ap.add_argument("--selection", default="score", choices=["acc", "score", "f1"])
+    ap.add_argument("--warmup", type=int, default=0)
+    ap.add_argument("--eta-min", type=float, default=0.0)
+    ap.add_argument("--cache-dir", default="", help="optional folder with class/<name>.jpg pre-resized images")
     args = ap.parse_args()
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    samples, classes = load_samples()
+    samples, classes = load_samples(args.cache_dir)
     by_split = {sp: [s for s in samples if s["split"] == sp] for sp in ("train", "val", "test")}
     print("classes:", classes)
     print("samples:", {k: len(v) for k, v in by_split.items()}, "device:", device)
-    train_loader = DataLoader(WoundTypeDataset(by_split["train"], args.size, True), batch_size=args.batch, shuffle=True,
-                              num_workers=args.workers, drop_last=True)
+    train_loader = DataLoader(WoundTypeDataset(by_split["train"], args.size, True, aug=args.aug), batch_size=args.batch,
+                              shuffle=True, num_workers=args.workers, drop_last=True)
     val_loader = DataLoader(WoundTypeDataset(by_split["val"], args.size), batch_size=args.batch, shuffle=False, num_workers=args.workers)
     test_loader = DataLoader(WoundTypeDataset(by_split["test"], args.size), batch_size=args.batch, shuffle=False, num_workers=args.workers)
-    m = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT)
+    if args.arch == "mobilenet_v3_small":
+        m = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT)
+    else:
+        m = models.mobilenet_v3_large(weights=models.MobileNet_V3_Large_Weights.DEFAULT)
     m.classifier[-1] = nn.Linear(m.classifier[-1].in_features, len(classes))
     model = m.to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs)
-    ce = nn.CrossEntropyLoss()
+    if args.warmup > 0:
+        warm = torch.optim.lr_scheduler.LinearLR(opt, start_factor=0.1, total_iters=args.warmup)
+        cos = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(1, args.epochs - args.warmup), eta_min=args.eta_min)
+        sched = torch.optim.lr_scheduler.SequentialLR(opt, schedulers=[warm, cos], milestones=[args.warmup])
+    else:
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs, eta_min=args.eta_min)
+
+    w = None
+    if args.weight_power > 0:
+        cnt = np.bincount([s["label"] for s in by_split["train"]], minlength=len(classes)).astype(np.float64)
+        freq = cnt / max(cnt.sum(), 1)
+        ww = np.power(1.0 / np.maximum(freq, 1e-8), args.weight_power)
+        ww = np.clip(ww, 0.2, 5.0); ww = ww / ww.mean()
+        w = torch.tensor(ww, dtype=torch.float32, device=device)
+
+    def make_loss():
+        if args.focal_gamma <= 0:
+            return nn.CrossEntropyLoss(weight=w, label_smoothing=args.label_smoothing)
+        gamma = args.focal_gamma
+        def focal_loss(logits, target):
+            logp = torch.log_softmax(logits, dim=1)
+            ce = -logp.gather(1, target.unsqueeze(1)).squeeze(1)
+            pt = torch.exp(-ce)
+            loss = (1.0 - pt) ** gamma * ce
+            if w is not None:
+                loss = loss * w[target]
+            return loss.mean()
+        return focal_loss
+
+    ce = make_loss()
     ts = datetime.now().strftime("%Y%m%d-%H%M%S")
     run_dir = ROOT / "runs" / f"{args.tag}_{ts}"
     run_dir.mkdir(parents=True, exist_ok=True)
     (run_dir / "config.json").write_text(json.dumps(vars(args) | {"classes": classes}, indent=2), encoding="utf-8")
-    best = -1.0
+    best = -1.0; history = []
     for epoch in range(1, args.epochs + 1):
         model.train(); t0 = time.time(); loss_sum = 0.0; nseen = 0
         for x, y in train_loader:
@@ -133,10 +182,20 @@ def main() -> int:
             loss_sum += loss.item() * x.size(0); nseen += x.size(0)
         sched.step()
         vm = evaluate(model, val_loader, device, len(classes))
-        print(f"epoch {epoch}/{args.epochs} loss={loss_sum / nseen:.3f} val_acc={vm['accuracy']:.3f} val_macroF1={vm['macro_f1']:.3f} ({time.time() - t0:.1f}s)", flush=True)
-        if vm["accuracy"] > best:
-            best = vm["accuracy"]
-            torch.save({"model": model.state_dict(), "classes": classes, "size": args.size, "epoch": epoch}, run_dir / "best.pt")
+        if args.selection == "acc":
+            metric = vm["accuracy"]
+        elif args.selection == "f1":
+            metric = vm["macro_f1"]
+        else:
+            metric = (vm["accuracy"] + vm["macro_f1"]) / 2
+        history.append({"epoch": epoch, "loss": loss_sum / nseen, "val_acc": vm["accuracy"],
+                        "val_macro_f1": vm["macro_f1"], "metric": metric})
+        print(f"epoch {epoch}/{args.epochs} loss={loss_sum / nseen:.3f} val_acc={vm['accuracy']:.3f} "
+              f"val_macroF1={vm['macro_f1']:.3f} ({time.time() - t0:.1f}s)", flush=True)
+        if metric > best:
+            best = metric
+            torch.save({"model": model.state_dict(), "classes": classes, "size": args.size, "arch": args.arch,
+                        "epoch": epoch, "history": history}, run_dir / "best.pt")
         gc.collect(); torch.cuda.empty_cache()
     ck = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(ck["model"])
@@ -145,7 +204,8 @@ def main() -> int:
         r = tm["per_class_recall"][str(c)]
         print(f"  TEST {classes[c]:16s} support={r['support']:3d} recall={r['recall'] if r['recall'] is None else round(r['recall'], 3)}")
     print("BEST epoch", ck["epoch"], "| TEST acc:", round(tm["accuracy"], 3), "macro F1:", round(tm["macro_f1"], 3))
-    (run_dir / "metrics.json").write_text(json.dumps({"best_epoch": ck["epoch"], "classes": classes, "val_acc": best, "test": tm}, indent=2), encoding="utf-8")
+    (run_dir / "metrics.json").write_text(json.dumps({"best_epoch": ck["epoch"], "classes": classes, "val_metric": best,
+                                                      "selection": args.selection, "history": history, "test": tm}, indent=2), encoding="utf-8")
     print("outputs ->", run_dir)
     return 0
 

@@ -24,7 +24,7 @@ SRC = ROOT / "contracts" / "models"
 DST = ROOT / "app_integration" / "WoundCare_TeamB_Handoff" / "assets" / "models"
 
 # Only models where float16 kept the same test results and speed.
-FP16_MODELS = ["wound_type_gate_v1", "twa_attrs_v1"]
+FP16_MODELS = ["wound_type_gate_v1", "twa_attrs_v1", "twa_attrs_v1_b1"]
 FLOAT_MODELS = ["wound_binseg_v1", "twa_tissue_seg_v1"]
 
 
@@ -47,9 +47,8 @@ def main() -> int:
     for name in FLOAT_MODELS:
         src = SRC / f"{name}.onnx"
         dst = DST / f"{name}.onnx"
-        if not dst.exists() or dst.stat().st_size != src.stat().st_size:
-            import shutil
-            shutil.copyfile(src, dst)
+        import shutil
+        shutil.copyfile(src, dst)
         print(f"{name}: kept float32 ({dst.stat().st_size / 1048576:.2f} MB)")
     return 0
 

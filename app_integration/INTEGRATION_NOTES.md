@@ -95,3 +95,40 @@ For a normal release build (blocked until doctors approve the question file), om
   - tissue: static mDice 0.442, dynamic 0.539 (vs 0.554) and slower
   - binseg: dynamic Dice 0.796 (vs 0.806) and ~4x slower
 - `flutter analyze` clean; **98 tests passed** (2 new tests for gallery photo preparation).
+
+
+## Update 23 Dec 2026 (v2.0.3, build 5) - retrained accuracy models
+
+### Models changed
+- `wound_type_gate_v1.onnx`: MobileNetV3-Large, 224x224 (was 192x192 Small). Test acc **0.9329** /
+  macro-F1 **0.9335** on 447 original test images (was 0.9128 / 0.9102). Group accuracy 0.9732,
+  ulcer-type recall 0.9788. Float16 (`onnx_size_bytes` 8,444,327).
+- `twa_tissue_seg_v1.onnx`: low-LR fine-tune of previous checkpoint (`runs/tissue_seg_v6_ft25_...`).
+  Validation mDice **0.5355** (0.5485 with flip-TTA) vs 0.5280; validation dominant 44/64
+  (45/64 TTA) vs 40/64; test DFU + WoundTiLS dominant **30/37** with TTA (was 29/37); test mDice
+  0.4961 TTA (was 0.4954). Float32, 44,077,052 bytes.
+- `twa_attrs_v1.onnx`: EfficientNet-B0 retrained 60 epochs (epoch 14), float16 8,131,894 bytes.
+- `twa_attrs_v1_b1.onnx`: new EfficientNet-B1 (epoch 11), float16 13,154,914 bytes.
+  Two models are averaged per attribute (softmax probabilities) in `WoundOnnxEngine.combineAttrs`.
+  Ensemble on original files: validation 0.6531 acc / 0.2953 F1; test **0.6294 acc / 0.2901 F1**
+  (was 0.6042 / 0.2930 single B0).
+- `wound_binseg_v1.onnx`: unchanged (val Dice 0.806).
+
+### Code changes
+- `WoundOnnxEngine.kt`: `GATE_SIZE = 224`; adds second attribute model stage; new `runAttrsLogits`
+  + `combineAttrs` average the two models; `MODEL_VERSION = "twa-onnx-v1.1+retrained20261223+2label"`.
+- `real_wound_model_service.dart`: model version updated.
+- `assets/models/twa_attrs_v1_b1.onnx` + `.json` added; all sidecar JSONs updated.
+- `scripts/export_twa_onnx.py`: `--attrs-name`, `--skip-tissue`; supports EfficientNet-B1.
+- `scripts/export_gate_models_onnx.py`: supports MobileNetV3-Large, `--skip-binseg`.
+- `scripts/make_fp16_app_models.py`: converts gate + both attribute models; always refreshes float32 copies.
+- `scripts/train_twa_attributes.py`, `train_tissue_seg.py`, `train_wound_type.py`: added cache/strong-aug/
+  loss/schedule options (defaults unchanged). Note: do not use label smoothing with weighted CE + ignore index
+  in segmentation (it collapsed background/necrotic classes in local tests).
+- App version 2.0.3+5; About screen/test updated.
+
+### Resulting APKs (`--split-per-abi --target-platform android-arm,android-arm64 --dart-define=ALLOW_DRAFT_CLINICAL=true`)
+- arm64-v8a: **160.6 MB** (versionCode 2005, SHA-256 `C2058774F3214B2F50B3642AC9EC8DA1C4B4E895E8CE7B73A572D37266009145`)
+- armeabi-v7a: **148.2 MB** (versionCode 1005, SHA-256 `BCEB2FCFDF2249EF96744AA4AA534C7809FC0DA18F51A1C29A27F83F675AF7F3`)
+- Copied to `dist/WoundCare_TWA_test_2.0.3_arm64.apk` and `dist/WoundCare_TWA_test_2.0.3_arm32.apk`.
+- `flutter analyze` clean; `flutter test` **98 passed**. Still not tested on a physical phone.

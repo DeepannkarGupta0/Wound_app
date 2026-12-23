@@ -43,7 +43,7 @@ The patient sees only **Recovering** or **Not Recovering**, plus one advice line
 Up to 4 wound photos (JPEG)
         │
         ▼
-1. Wound-type gate (192×192, 10 classes)
+1. Wound-type gate (224x224, MobileNetV3-Large, 10 classes)
    Normal / diabetic / pressure / venous / burns / cut / surgical / ...
         │
         ▼
@@ -51,12 +51,12 @@ Up to 4 wound photos (JPEG)
    wound area %, bounding box, wound detected if area ≥ 1%
         │
         ▼
-3. TWA attributes (224×224, EfficientNet-B0)
+3. TWA attributes (224x224, EfficientNet-B0 + EfficientNet-B1, averaged)
    wound type, thickness/stage, tissue colour,
    drainage amount, drainage type, infection
         │
         ▼
-4. Tissue segmentation (384×384, DeepLabV3 + MobileNetV3-Large)
+4. Tissue segmentation (384x384, DeepLabV3 + MobileNetV3-Large)
    epithelial / slough / granulation / necrotic % inside the wound mask
         │
         ▼
@@ -72,7 +72,7 @@ Saved locally (SQLCipher database) + shown on result screen
 - A single-photo check uses flip TTA (averaging predictions over flipped copies). Multi-photo
   checks skip TTA to keep analysis faster and the phone cooler.
 - The models are bundled inside the APK: `wound_type_gate_v1.onnx`,
-  `wound_binseg_v1.onnx`, `twa_attrs_v1.onnx`, `twa_tissue_seg_v1.onnx` (~105 MB total).
+  `wound_binseg_v1.onnx`, `twa_attrs_v1.onnx`, `twa_attrs_v1_b1.onnx`, `twa_tissue_seg_v1.onnx` (~112 MB total).
 - Runtime: ONNX Runtime Android 1.29.0 (CPU), called from Kotlin
   (`WoundOnnxEngine.kt`) over the `woundcare/onnx_model` MethodChannel.
 - Inference runs offline on the phone. The app makes no network calls; photos and records stay on the device.
@@ -81,30 +81,44 @@ Saved locally (SQLCipher database) + shown on result screen
 
 ## Current models and measured results
 
-Trained on a free Kaggle GPU (22 Dec 2026) and exported to ONNX with parity checks against
-PyTorch. These are research results on small public datasets — **not clinical results**.
+Trained on a free Kaggle GPU (22 Dec 2026), then retrained locally on 23 Dec 2026 and exported to ONNX
+with parity checks against PyTorch. These are research results on small public datasets - **not clinical results**.
 
 | Model / task | Test or validation result | Notes |
 |---|---|---|
-| Tissue segmentation (DeepLabV3 + MobileNetV3-Large, 384×384) | Val mean Dice **0.528** (LUTSeg val **0.525**); DFU test dominant-tissue **100%** (16/16); WoundTiLS test mean Dice **0.423**; DFU + WoundTiLS dominant **78.4%** (29/37); composition MAE **0.153** | Rare classes improved a lot on GPU: necrotic Dice 0.63 (LUTSeg val), epithelial 0.39–0.49 |
-| TWA attributes (EfficientNet-B0, 224×224, 6 tasks) | Test mean accuracy **0.604**, mean macro-F1 **0.293** (n=152) | Infection F1 0.514; per-task accuracy: wound type 0.829, infection 0.750, drainage type 0.572, thickness 0.520, drainage amount 0.480, tissue colour 0.474 |
-| Wound-type gate (10 classes, 192×192) | Test accuracy **0.913**, macro-F1 **0.918** (n=447) | Image-level split; Kaggle licence unknown (research only) |
+| Tissue segmentation (DeepLabV3 + MobileNetV3-Large, 384x384) | Val mean Dice **0.5355** (LUTSeg val 0.5214); DFU test dominant-tissue **100%** (16/16); WoundTiLS test 14/21 with flip-TTA; DFU + WoundTiLS dominant **81.1%** (30/37) with TTA; val set with TTA mDice **0.5485**; no-TTA test mDice 0.4913 (val 0.5355) | Previous checkpoint: val mDice 0.528, test dominant 78.4% (29/37). Fine-tuned 2 epochs on cached 384 px images, low LR |
+| TWA attributes ensemble (EfficientNet-B0 + EfficientNet-B1, 224x224, 6 tasks) | Validation mean accuracy **0.6531**, mean macro-F1 **0.2953**; test mean accuracy **0.6294**, mean macro-F1 **0.2901** (n=152) | Previous single EfficientNet-B0: test 0.6042 / 0.2930. Probabilities averaged from the two models in Kotlin. Rare classes remain weak (noisy labels) |
+| Wound-type gate (10 classes, 224x224 MobileNetV3-Large) | Test accuracy **0.9329**, macro-F1 **0.9335** (n=447); group accuracy (normal / ulcer in scope / out of scope) **97.3%**, ulcer-type recall 97.9% | Previous 192 px model: 0.9128 / 0.9102. Image-level split; Kaggle licence unknown (research only) |
 | Binary wound segmentation (256×256) | Val Dice **0.806**, IoU **0.675** (n=200) | Free-GPU retrain: Dice 0.796, IoU 0.661 (effectively tied) |
-| ONNX parity (PyTorch vs ONNX Runtime) | Max abs diff: tissue 8.1e-6, gate 1.3e-6, binseg 4.3e-6, attrs 1.2e-3 | Float rounding only |
+| ONNX parity (PyTorch vs ONNX Runtime) | Max abs diff: tissue 8.6e-6, gate 3.3e-6, binseg 4.3e-6, attrs 2.9e-5 (test images), attrs B1 5.1e-6 | Float rounding only; argmax agreement 100% on attributes |
 
 Earlier baselines (tier model on 2,837-row manifest, pseudo-labelling, copy-paste
 augmentation) are kept in `TWA_PLAN.md` and `archive/tier_model_v1/` for history.
 Negative results are documented too: pseudo-labelling 600 unlabeled DFU images and
 copy-paste augmentation did not beat the v2 tissue model.
 
+### Accuracy retraining (23 Dec 2026)
+
+Trained and checked on the local RTX 4060 GPU, selecting models on validation (not test):
+
+- **Wound-type gate:** MobileNetV3-Large at 224 px with stronger augmentation and label smoothing.
+  Test accuracy **0.9128 -> 0.9329**, macro-F1 **0.9102 -> 0.9335**; group accuracy 97.3% and ulcer-type recall 97.9%.
+- **Tissue segmentation:** low-LR fine-tune (dropout 0.2) of the previous checkpoint. Validation mDice
+  **0.5280 -> 0.5355** (0.5485 with flip-TTA); test dominant tissue **29/37 -> 30/37** with TTA.
+  Strong augmentation from scratch overfit (val 0.503) and was rejected.
+- **TWA attributes:** 2-model ensemble (EfficientNet-B0 trained 60 epochs + EfficientNet-B1 trained 50 epochs,
+  probabilities averaged). Validation **0.6451/0.2881 -> 0.6531/0.2953**; test accuracy
+  **0.6042 -> 0.6294**, macro-F1 0.2930 -> 0.2901. Focal/class-weighted loss and strong-aug single models were worse.
+- **Wound mask:** unchanged (val Dice 0.806), best result so far.
+
 ### APK size work (23 Dec 2026)
 
-Two models were converted to float16 weights (input/output stay float32) to cut the APK:
+Gate and the two attribute models are stored as float16 weights (input/output stay float32):
 
-- **Wound-type gate:** 5.8 MB → **2.9 MB**; same test split accuracy **0.915** / macro-F1 **0.913** (was 0.913 / 0.910).
-- **TWA attributes:** 15.4 MB → **7.8 MB**; test accuracy **0.604** / macro-F1 **0.293** (same), speed unchanged.
-- **Wound mask and tissue segmentation stay float32.** Float16 kept their scores but made CPU inference 6–7x slower (desktop check: wound mask 22 → 153 ms, tissue 52 → 348 ms per image).
-- **INT8 quantization was tested and dropped:** wound-type gate accuracy fell to 4.9% (static) / 9.2% (dynamic), attributes macro-F1 fell to 0.252 (static), tissue mDice fell to 0.442 (static), and inference was slower on CPU. Details are in `scripts/make_fp16_app_models.py` and the test notes in `app_integration/INTEGRATION_NOTES.md`.
+- **Wound-type gate:** float32 16.1 MB -> float16 **8.1 MB** (224 px MobileNetV3-Large).
+- **TWA attributes:** float16 **7.8 MB** (B0) + **12.6 MB** (B1).
+- **Wound mask and tissue segmentation stay float32.** Float16 kept their scores but made CPU inference 6-7x slower (desktop check: wound mask 22 -> 153 ms, tissue 52 -> 348 ms per image).
+- **INT8 quantization was tested and dropped:** wound-type gate accuracy fell to 4.9% (static) / 9.2% (dynamic), attributes macro-F1 fell to 0.252 (static), tissue mDice fell to 0.442 (static), and inference was slower on CPU. Details are in `scripts/make_fp16_app_models.py` and `app_integration/INTEGRATION_NOTES.md`.
 
 ---
 
@@ -125,11 +139,11 @@ The Flutter app source and model integration live in
   permission is denied or the camera cannot start.
 - **Tests:** `flutter analyze` — no issues; `flutter test` — **98 tests passed**
   (including `test/twa_rules_test.dart` and 2 gallery photo tests).
-- **APKs built (23 Dec 2026, version 2.0.2, build 4):** one APK per phone type, under the
+- **APKs built (23 Dec 2026, version 2.0.3, build 5):** one APK per phone type, under the
   200 MB budget:
-  - 64-bit phones (`arm64-v8a`): **144.3 MB** (`dist/WoundCare_TWA_test_2.0.2_arm64.apk`, SHA-256 `287D071EC5FA0198A721D36D602CB6D556EC04D3C9A8B9D5010A895DC7B6AA0A`)
-  - 32-bit phones (`armeabi-v7a`): **131.9 MB** (`dist/WoundCare_TWA_test_2.0.2_arm32.apk`, SHA-256 `A00A9D7F5A0CC1A2DC18C0898212C67A65144E170EADD05A5C9CFB9DAF2F0210`)
-  - Earlier universal APK (v2.0.1): 193.7 MB. x86_64 libs removed; `dist/` is gitignored
+  - 64-bit phones (`arm64-v8a`): **160.6 MB** (`dist/WoundCare_TWA_test_2.0.3_arm64.apk`, SHA-256 `C2058774F3214B2F50B3642AC9EC8DA1C4B4E895E8CE7B73A572D37266009145`)
+  - 32-bit phones (`armeabi-v7a`): **148.2 MB** (`dist/WoundCare_TWA_test_2.0.3_arm32.apk`, SHA-256 `BCEB2FCFDF2249EF96744AA4AA534C7809FC0DA18F51A1C29A27F83F675AF7F3`)
+  - Size went up from v2.0.2 (144.3 MB arm64) because of the larger gate model and second attribute model; earlier universal v2.0.1 was 193.7 MB. x86_64 libs removed; `dist/` is gitignored
     because GitHub blocks files over 100 MB.
 - **Build type:** debug-signed test build with `ALLOW_DRAFT_CLINICAL=true`
   (draft question set + draft clinical rules). Normal release builds stay blocked until
@@ -174,7 +188,7 @@ normalisation, class orders and threshold notes are in `docs/MODEL_CONTRACT.md`
 ## Datasets
 
 Raw images and model weights are not committed to git (`data/raw/`, `runs/`, `*.onnx`,
-`*.pt` are ignored except the four app models bundled in `app_integration/.../assets/models/`).
+`*.pt` are ignored except the five app models bundled in `app_integration/.../assets/models/`).
 Dataset links, counts and licence notes are in `DATASETS.md` and `TWA_DATASETS_AUDIT.md`.
 
 | Dataset | What it gave us | Licence / note |
@@ -209,7 +223,7 @@ de-identification.
 ├── app_integration/
 │   ├── INTEGRATION_NOTES.md     # what changed in the app and how to build
 │   └── WoundCare_TeamB_Handoff/ # Flutter + Kotlin app with bundled ONNX models
-│       ├── assets/models/       # 4 ONNX models + sidecar JSON contracts
+│       ├── assets/models/       # 5 ONNX models + sidecar JSON contracts
 │       ├── android/.../WoundOnnxEngine.kt
 │       ├── lib/services/model/  # RealWoundModelService, TwaRules, interface
 │       ├── docs/MODEL_CONTRACT.md
@@ -223,7 +237,7 @@ de-identification.
 │   ├── predict_twa_pipeline.py  # reference ONNX pipeline
 │   ├── train_tissue_seg.py, train_twa_attributes.py, train_wound_type.py
 │   ├── train_wound_seg_binary.py, export_twa_onnx.py, export_gate_models_onnx.py
-│   ├── make_fp16_app_models.py  # float16 conversion for gate + attrs (smaller APK)
+│   ├── make_fp16_app_models.py  # float16 conversion for gate + attrs models
 │   └── ...                      # older classifier / manifest / evaluation scripts
 ├── data/                        # taxonomy, label map, manifests (raw data gitignored)
 ├── archive/tier_model_v1/       # old T0–T3 tier model (kept, not used)

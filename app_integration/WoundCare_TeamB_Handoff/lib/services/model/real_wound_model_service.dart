@@ -8,10 +8,11 @@ import 'wound_model_service.dart';
 /// `android/.../WoundOnnxEngine.kt` called over the `woundcare/onnx_model`
 /// MethodChannel.
 ///
-/// Models bundled in `assets/models/` (total ~110 MB, fully offline):
-///  * wound_type_gate_v1.onnx  (192x192, 10 wound types)
+/// Models bundled in `assets/models/` (fully offline):
+///  * wound_type_gate_v1.onnx  (224x224, MobileNetV3-Large, 10 wound types, float16)
 ///  * wound_binseg_v1.onnx     (256x256, binary wound mask)
-///  * twa_attrs_v1.onnx        (224x224, 6 TWA wound-bed attributes)
+///  * twa_attrs_v1.onnx        (224x224, EfficientNet-B0, 6 TWA attributes, float16)
+///  * twa_attrs_v1_b1.onnx     (224x224, EfficientNet-B1, averaged with twa_attrs_v1, float16)
 ///  * twa_tissue_seg_v1.onnx   (384x384, 4 tissue classes)
 ///
 /// All captured photos (up to 4) are sent to the engine and combined.
@@ -22,7 +23,7 @@ class RealWoundModelService implements WoundModelService {
 
   final MethodChannel _channel;
 
-  static const String version = 'twa-onnx-v1.0+gpu20261222+2label';
+  static const String version = 'twa-onnx-v1.1+retrained20261223+2label';
 
   @override
   String get modelVersion => version;

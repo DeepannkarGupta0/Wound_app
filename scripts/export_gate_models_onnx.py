@@ -26,7 +26,11 @@ STD = [0.229, 0.224, 0.225]
 def export_wound_type(ckpt_path: Path, out_dir: Path):
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     classes = ck["classes"]; size = int(ck.get("size", 192))
-    m = models.mobilenet_v3_small(weights=None)
+    arch = ck.get("arch", "mobilenet_v3_small")
+    if arch == "mobilenet_v3_large":
+        m = models.mobilenet_v3_large(weights=None)
+    else:
+        m = models.mobilenet_v3_small(weights=None)
     m.classifier[-1] = nn.Linear(m.classifier[-1].in_features, len(classes))
     m.load_state_dict(ck["model"]); m.eval()
     out = out_dir / "wound_type_gate_v1.onnx"
@@ -104,12 +108,14 @@ def export_binseg(ckpt_path: Path, out_dir: Path):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--wound-type-ckpt", required=True)
-    ap.add_argument("--binseg-ckpt", required=True)
+    ap.add_argument("--binseg-ckpt", default="")
+    ap.add_argument("--skip-binseg", action="store_true")
     ap.add_argument("--out-dir", default=str(ROOT / "contracts" / "models"))
     args = ap.parse_args()
     out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     export_wound_type(Path(args.wound_type_ckpt), out_dir)
-    export_binseg(Path(args.binseg_ckpt), out_dir)
+    if not args.skip_binseg:
+        export_binseg(Path(args.binseg_ckpt), out_dir)
     return 0
 
 

@@ -7,7 +7,7 @@ Designed and developed by **Aradhy Dwivedi** and **Sakshi Patel**.
 | | |
 |---|---|
 | Source snapshot | Git branch `chore/comment-cleanup`, commit `dfaad5f0b8124751d985323ba07f21123e423e76` (2026-12-21) |
-| App version | 2.0.2 (build 4) — `pubspec.yaml` `version: 2.0.2+4` |
+| App version | 2.0.3 (build 5) — `pubspec.yaml` `version: 2.0.3+5` |
 | Application ID | `in.woundcare.woundcare_app` |
 | Platform in scope | **Android only** (minSdk 28 / Android 9, targetSdk 36) |
 | Package prepared | 2026-12-22 |

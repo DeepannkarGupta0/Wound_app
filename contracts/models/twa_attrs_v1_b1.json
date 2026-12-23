@@ -1,0 +1,105 @@
+{
+  "kind": "twa_wound_bed_attributes",
+  "onnx_file": "twa_attrs_v1_b1.onnx",
+  "onnx_size_bytes": 26203563,
+  "checkpoint": "runs/twa_attrs_v2_b1_basic50_20261223-130916/best.pt",
+  "checkpoint_epoch": 11,
+  "arch": "efficientnet_b1",
+  "input": {
+    "name": "input",
+    "shape": [
+      "batch",
+      3,
+      224,
+      224
+    ],
+    "dtype": "float32",
+    "layout": "NCHW",
+    "color": "RGB",
+    "value_range": "0..1 (uint8/255)",
+    "normalization_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "normalization_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "resize": "bilinear resize to 224x224 (raw image; no CLAHE)"
+  },
+  "output": {
+    "name": "logits",
+    "dtype": "float32",
+    "layout": "concatenated attribute logits",
+    "attribute_order": [
+      "wound_type",
+      "wound_thickness",
+      "tissue_color",
+      "drainage_amount",
+      "drainage_type",
+      "infection"
+    ],
+    "logit_slice_lengths": [
+      7,
+      6,
+      6,
+      6,
+      5,
+      3
+    ],
+    "vocabularies": {
+      "wound_type": [
+        "arterial",
+        "atypical",
+        "pressure",
+        "surgical",
+        "traumatic",
+        "unknown",
+        "venous"
+      ],
+      "wound_thickness": [
+        "not_applicable",
+        "stage_I",
+        "stage_II",
+        "stage_III",
+        "stage_IV",
+        "unstageable"
+      ],
+      "tissue_color": [
+        "hard_dry_black",
+        "other",
+        "pink_white",
+        "red_granular",
+        "red_moist",
+        "yellow_brown_grey"
+      ],
+      "drainage_amount": [
+        "copious",
+        "minimal",
+        "moderate",
+        "no_exudate",
+        "not_applicable",
+        "scant"
+      ],
+      "drainage_type": [
+        "not_applicable",
+        "purulent",
+        "sanguineous",
+        "serosanguinous",
+        "serous"
+      ],
+      "infection": [
+        "infected",
+        "not_infected",
+        "unclear"
+      ]
+    },
+    "apply": "softmax per attribute slice; argmax gives predicted class"
+  },
+  "torch_vs_ort_max_abs_diff": 5.125999450683594e-06,
+  "metrics_note": "Second model of the TWA attribute ensemble (softmax probabilities averaged with twa_attrs_v1.onnx in WoundOnnxEngine.kt). Ensemble on original files: validation 0.6531 / 0.2953; test 0.6294 / 0.2901 (n=152). Single B1 on cache test: 0.6228 / 0.2573. Research only; noisy labels.",
+  "onnx_float32_size_bytes": 26203563,
+  "onnx_precision": "float32"
+}

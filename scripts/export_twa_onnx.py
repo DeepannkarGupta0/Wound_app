@@ -91,6 +91,8 @@ def build_attrs_model(arch: str, splits: list[int]):
         m = models.mobilenet_v3_large(weights=None)
     elif arch == "efficientnet_b0":
         m = models.efficientnet_b0(weights=None)
+    elif arch == "efficientnet_b1":
+        m = models.efficientnet_b1(weights=None)
     else:
         raise ValueError(arch)
     if arch.startswith("mobilenet"):
@@ -102,20 +104,21 @@ def build_attrs_model(arch: str, splits: list[int]):
     return m
 
 
-def export_attrs(ckpt_path: Path, out_dir: Path) -> dict:
+def export_attrs(ckpt_path: Path, out_dir: Path, name: str = "twa_attrs_v1") -> dict:
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     arch = ck["arch"]; splits = ck["splits"]; vocabs = ck["vocabs"]
+    size = int(ck.get("size", 224))
     m = build_attrs_model(arch, splits)
     m.load_state_dict(ck["model"])
     m.eval()
-    out = out_dir / "twa_attrs_v1.onnx"
-    dummy = torch.randn(1, 3, 224, 224)
+    out = out_dir / f"{name}.onnx"
+    dummy = torch.randn(1, 3, size, size)
     torch.onnx.export(m, dummy, str(out), input_names=["input"], output_names=["logits"],
                       dynamic_axes={"input": {0: "batch"}, "logits": {0: "batch"}},
                       opset_version=18, do_constant_folding=True, dynamo=False)
     import onnxruntime as ort
     sess = ort.InferenceSession(str(out), providers=["CPUExecutionProvider"])
-    x = np.random.RandomState(0).randn(2, 3, 224, 224).astype(np.float32)
+    x = np.random.RandomState(0).randn(2, 3, size, size).astype(np.float32)
     with torch.no_grad():
         t_out = m(torch.from_numpy(x)).numpy()
     diff = verify(sess, x, t_out, "input", "logits")
@@ -125,10 +128,10 @@ def export_attrs(ckpt_path: Path, out_dir: Path) -> dict:
         "onnx_file": out.name, "onnx_size_bytes": out.stat().st_size,
         "checkpoint": str(ckpt_path), "checkpoint_epoch": ck.get("epoch"), "arch": arch,
         "input": {
-            "name": "input", "shape": ["batch", 3, 224, 224], "dtype": "float32", "layout": "NCHW",
+            "name": "input", "shape": ["batch", 3, size, size], "dtype": "float32", "layout": "NCHW",
             "color": "RGB", "value_range": "0..1 (uint8/255)",
             "normalization_mean": MEAN, "normalization_std": STD,
-            "resize": "bilinear resize to 224x224 (raw image; no CLAHE)",
+            "resize": f"bilinear resize to {size}x{size} (raw image; no CLAHE)",
         },
         "output": {
             "name": "logits", "dtype": "float32", "layout": "concatenated attribute logits",
@@ -140,23 +143,26 @@ def export_attrs(ckpt_path: Path, out_dir: Path) -> dict:
         "torch_vs_ort_max_abs_diff": diff,
         "metrics_note": "baseline trained 21 Dec 2026 on WoundcareVQA (social-media wound images with expert labels); research only. Low macro-F1 on rare classes.",
     }
-    (out_dir / "twa_attrs_v1.json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
+    (out_dir / f"{name}.json").write_text(json.dumps(sidecar, indent=2), encoding="utf-8")
     print(f"exported attrs: {out} ({out.stat().st_size / 1e6:.2f} MB) diff={diff:.2e}")
     return sidecar
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tissue-ckpt", required=True)
-    ap.add_argument("--attrs-ckpt", required=True)
+    ap.add_argument("--tissue-ckpt", default="")
+    ap.add_argument("--attrs-ckpt", default="")
     ap.add_argument("--out-dir", default=str(ROOT / "contracts" / "models"))
     ap.add_argument("--tissue-name", default="twa_tissue_seg_v1")
+    ap.add_argument("--attrs-name", default="twa_attrs_v1")
+    ap.add_argument("--skip-tissue", action="store_true")
     ap.add_argument("--skip-attrs", action="store_true")
     args = ap.parse_args()
     out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
-    export_tissue(Path(args.tissue_ckpt), out_dir, args.tissue_name)
+    if not args.skip_tissue:
+        export_tissue(Path(args.tissue_ckpt), out_dir, args.tissue_name)
     if not args.skip_attrs:
-        export_attrs(Path(args.attrs_ckpt), out_dir)
+        export_attrs(Path(args.attrs_ckpt), out_dir, args.attrs_name)
     return 0
 
 
