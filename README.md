@@ -71,8 +71,8 @@ Saved locally (SQLCipher database) + shown on result screen
   the photos that show a wound.
 - A single-photo check uses flip TTA (averaging predictions over flipped copies). Multi-photo
   checks skip TTA to keep analysis faster and the phone cooler.
-- The models are bundled inside the APK: `wound_type_gate_v1.onnx`,
-  `wound_binseg_v1.onnx`, `twa_attrs_v1.onnx`, `twa_attrs_v1_b1.onnx`, `twa_tissue_seg_v1.onnx` (~112 MB total).
+- The models are bundled inside the APK (all float16): `wound_type_gate_v1.onnx`,
+  `wound_binseg_v1.onnx`, `twa_attrs_v1.onnx`, `twa_attrs_v1_b1.onnx`, `twa_tissue_seg_v1.onnx` (~70 MB total uncompressed).
 - Runtime: ONNX Runtime Android 1.29.0 (CPU), called from Kotlin
   (`WoundOnnxEngine.kt`) over the `woundcare/onnx_model` MethodChannel.
 - Inference runs offline on the phone. The app makes no network calls; photos and records stay on the device.
@@ -88,7 +88,7 @@ with parity checks against PyTorch. These are research results on small public d
 |---|---|---|
 | Tissue segmentation (DeepLabV3 + MobileNetV3-Large, 384x384) | Val mean Dice **0.5355** (LUTSeg val 0.5214); DFU test dominant-tissue **100%** (16/16); WoundTiLS test 14/21 with flip-TTA; DFU + WoundTiLS dominant **81.1%** (30/37) with TTA; val set with TTA mDice **0.5485**; no-TTA test mDice 0.4913 (val 0.5355) | Previous checkpoint: val mDice 0.528, test dominant 78.4% (29/37). Fine-tuned 2 epochs on cached 384 px images, low LR |
 | TWA attributes ensemble (EfficientNet-B0 + EfficientNet-B1, 224x224, 6 tasks) | Validation mean accuracy **0.6531**, mean macro-F1 **0.2953**; test mean accuracy **0.6294**, mean macro-F1 **0.2901** (n=152) | Previous single EfficientNet-B0: test 0.6042 / 0.2930. Probabilities averaged from the two models in Kotlin. Rare classes remain weak (noisy labels) |
-| Wound-type gate (10 classes, 224x224 MobileNetV3-Large, grouped split) | Duplicate-free grouped test (458 unseen images): accuracy **78.6%**, macro-F1 **0.836**; group accuracy (normal / ulcer in scope / out of scope) **90.2%**, ulcer-type recall 92.9% | Trained on a grouped split (mirrored/near duplicates kept together; 2,048 train / 434 val / 458 test). Earlier 93.3% was inflated by duplicates across train/test and is not used. Kaggle licence unknown (research only) |
+| Wound-type gate (10 classes, 224x224 MobileNetV3-Large, grouped split) | Duplicate-free grouped test (458 unseen images, app-style original-file preprocessing): accuracy **77.9%**, macro-F1 **0.820**; group accuracy **90.2%**, ulcer-type recall 92.1%; validation 88.7% acc / 0.888 macro-F1 | Trained on a lossless PNG cache; earlier 93.3% was leaked and is not used. Seed ensembles peaked at 78.6% clean test; 80% not reached honestly on this 458-image set. Kaggle licence unknown (research only) |
 | Binary wound segmentation (256×256) | Val Dice **0.806**, IoU **0.675** (n=200) | Free-GPU retrain: Dice 0.796, IoU 0.661 (effectively tied) |
 | ONNX parity (PyTorch vs ONNX Runtime) | Max abs diff: tissue 8.6e-6, gate 3.3e-6, binseg 4.3e-6, attrs 2.9e-5 (test images), attrs B1 5.1e-6 | Float rounding only; argmax agreement 100% on attributes |
 
@@ -101,8 +101,7 @@ copy-paste augmentation did not beat the v2 tissue model.
 
 Trained and checked on the local RTX 4060 GPU, selecting models on validation (not test):
 
-- **Wound-type gate:** MobileNetV3-Large at 224 px with stronger augmentation and label smoothing.
-  Test accuracy **0.9128 -> 0.9329**, macro-F1 **0.9102 -> 0.9335**; group accuracy 97.3% and ulcer-type recall 97.9%.
+- **Wound-type gate (first attempt, leaked split):** MobileNetV3-Large 224 px reached 93.3% on the old random split - later found to be inflated by mirrored duplicates across train/test, so it was replaced by the grouped-split model below.
 - **Tissue segmentation:** low-LR fine-tune (dropout 0.2) of the previous checkpoint. Validation mDice
   **0.5280 -> 0.5355** (0.5485 with flip-TTA); test dominant tissue **29/37 -> 30/37** with TTA.
   Strong augmentation from scratch overfit (val 0.503) and was rejected.
@@ -123,17 +122,17 @@ Tested the two extra datasets from the Ritesh branch (already merged into `main`
 ### Grouped-split gate retrain (23 Dec 2026)
 
 - Rebuilt the gate split with 1,455 duplicate groups (original + mirrored copy + near-identical images kept together): 2,048 train / 434 val / 458 test, zero group overlap.
-- Retrained MobileNetV3-Large 224 px (25 epochs, strong augmentation, label smoothing). Best epoch 12: **test accuracy 78.6%, macro-F1 0.836** on 458 unseen images; group accuracy 90.2%, ulcer-type recall 92.9%.
-- This model is now bundled in the app (v2.0.4). It replaces the leaked-split model; true clean accuracy is lower than the old 93.3% claim but it is honest and slightly better than the old model's 75.0% / 0.750 on its 120-image clean subset.
+- Trained MobileNetV3-Large 224 px on a lossless PNG cache (best epoch 12): original-file app-style check **77.9% acc / 0.820 macro-F1** on 458 unseen images; validation 88.7% acc / 0.888 F1; group accuracy 90.2%, ulcer-type recall 92.1%.
+- Also tried 3 extra seeds, EfficientNet-B0, 256 px input and 2-3 model ensembles: best clean test reached 78.6% (ensemble), still under the 80% target. 80% likely needs more independent labelled photos. This model is bundled in app v2.0.5 (121.2 MB arm64, all models float16).
 
 ### APK size work (23 Dec 2026)
 
-Gate and the two attribute models are stored as float16 weights (input/output stay float32):
+**All 5 models are stored as float16 weights** (input/output stay float32) to cut the APK to ~121 MB:
 
 - **Wound-type gate:** float32 16.1 MB -> float16 **8.1 MB** (224 px MobileNetV3-Large).
 - **TWA attributes:** float16 **7.8 MB** (B0) + **12.6 MB** (B1).
-- **Wound mask and tissue segmentation stay float32.** Float16 kept their scores but made CPU inference 6-7x slower (desktop check: wound mask 22 -> 153 ms, tissue 52 -> 348 ms per image).
-- **INT8 quantization was tested and dropped:** wound-type gate accuracy fell to 4.9% (static) / 9.2% (dynamic), attributes macro-F1 fell to 0.252 (static), tissue mDice fell to 0.442 (static), and inference was slower on CPU. Details are in `scripts/make_fp16_app_models.py` and `app_integration/INTEGRATION_NOTES.md`.
+- **Wound mask + tissue segmentation now float16 too:** 42.0 -> **21.0 MB** each. Original-file checks identical: wound mask val Dice 0.8059 / IoU 0.6749; tissue val mDice 0.5356 (0.5485 with TTA), test dominant 30/37. Cost: these two models are 6-7x slower on CPU; accepted to get ~121 MB.
+- **INT8 quantization was tested and dropped:** wound-type gate accuracy fell to 4.9% (static) / 9.2% (dynamic), attributes macro-F1 fell to 0.252 (static), tissue mDice fell to 0.442 (static), and inference was slower on CPU.
 
 ---
 
@@ -154,11 +153,10 @@ The Flutter app source and model integration live in
   permission is denied or the camera cannot start.
 - **Tests:** `flutter analyze` — no issues; `flutter test` — **98 tests passed**
   (including `test/twa_rules_test.dart` and 2 gallery photo tests).
-- **APKs built (23 Dec 2026, version 2.0.4, build 6):** one APK per phone type, under the
-  200 MB budget:
-  - 64-bit phones (`arm64-v8a`): **160.6 MB** (`dist/WoundCare_TWA_test_2.0.3_arm64.apk`, SHA-256 `C2058774F3214B2F50B3642AC9EC8DA1C4B4E895E8CE7B73A572D37266009145`)
-  - 32-bit phones (`armeabi-v7a`): **148.2 MB** (`dist/WoundCare_TWA_test_2.0.4_arm32.apk`, SHA-256 `7B76D62C7FC73F509ED2524B9633EB08DDD61FBEDB746A7BCE5770E9112C576A`)
-  - Size went up from v2.0.2 (144.3 MB arm64) because of the larger gate model and second attribute model; earlier universal v2.0.1 was 193.7 MB. x86_64 libs removed; `dist/` is gitignored
+- **APKs built (23 Dec 2026, version 2.0.5, build 7):** one APK per phone type, under the 200 MB budget:
+  - 64-bit phones (`arm64-v8a`): **121.2 MB** (`dist/WoundCare_TWA_test_2.0.5_arm64.apk`, SHA-256 `BF34DC31708E1275349FC4BB92C28CCD087580CC42259D6D731386102AB43FC7`)
+  - 32-bit phones (`armeabi-v7a`): **108.8 MB** (`dist/WoundCare_TWA_test_2.0.5_arm32.apk`, SHA-256 `D9B2C789F42C41F6D1B0DDCBF25AE089D81D19C410A461ECEBD64684E877EFD5`)
+  - Size history: v2.0.1 universal 193.7 MB -> v2.0.2 144.3 MB -> v2.0.3/4 160.6 MB (accuracy models) -> **v2.0.5 121.2 MB** (all float16). x86_64 libs removed; `dist/` is gitignored
     because GitHub blocks files over 100 MB.
 - **Build type:** debug-signed test build with `ALLOW_DRAFT_CLINICAL=true`
   (draft question set + draft clinical rules). Normal release builds stay blocked until

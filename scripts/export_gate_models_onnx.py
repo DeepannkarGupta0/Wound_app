@@ -29,6 +29,8 @@ def export_wound_type(ckpt_path: Path, out_dir: Path):
     arch = ck.get("arch", "mobilenet_v3_small")
     if arch == "mobilenet_v3_large":
         m = models.mobilenet_v3_large(weights=None)
+    elif arch == "efficientnet_b0":
+        m = models.efficientnet_b0(weights=None)
     else:
         m = models.mobilenet_v3_small(weights=None)
     m.classifier[-1] = nn.Linear(m.classifier[-1].in_features, len(classes))

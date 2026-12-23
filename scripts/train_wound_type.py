@@ -48,7 +48,12 @@ def load_samples(cache_dir: str = "", extra_dir: str = "", split_file: str = "")
         n_train = int(0.70 * n); n_val = int(0.15 * n)
         for i, p in enumerate(files):
             split = "train" if i < n_train else ("val" if i < n_train + n_val else "test")
-            path = Path(cache_dir) / c / f"{p.stem}.jpg" if cache_dir else p
+            if cache_dir:
+                stem = Path(cache_dir) / c / p.stem
+                png = stem.with_suffix(".png")
+                path = png if png.exists() else stem.with_suffix(".jpg")
+            else:
+                path = p
             samples.append({"path": path, "label": ci, "split": split, "orig": p})
     if split_file:
         import csv as _csv
@@ -137,7 +142,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--tag", default="kaggle_woundtype_small")
-    ap.add_argument("--arch", default="mobilenet_v3_small", choices=["mobilenet_v3_small", "mobilenet_v3_large"])
+    ap.add_argument("--arch", default="mobilenet_v3_small", choices=["mobilenet_v3_small", "mobilenet_v3_large", "efficientnet_b0"])
     ap.add_argument("--aug", default="basic", choices=["basic", "strong"])
     ap.add_argument("--weight-power", type=float, default=0.0, help="class weight = inverse freq^power (0 = off)")
     ap.add_argument("--focal-gamma", type=float, default=0.0)
@@ -170,8 +175,10 @@ def main() -> int:
     ext_test_loader = DataLoader(WoundTypeDataset(ext["test"], args.size), batch_size=args.batch, shuffle=False, num_workers=args.workers) if ext["test"] else None
     if args.arch == "mobilenet_v3_small":
         m = models.mobilenet_v3_small(weights=models.MobileNet_V3_Small_Weights.DEFAULT)
-    else:
+    elif args.arch == "mobilenet_v3_large":
         m = models.mobilenet_v3_large(weights=models.MobileNet_V3_Large_Weights.DEFAULT)
+    else:
+        m = models.efficientnet_b0(weights=models.EfficientNet_B0_Weights.DEFAULT)
     m.classifier[-1] = nn.Linear(m.classifier[-1].in_features, len(classes))
     if args.init_ckpt:
         ck0 = torch.load(args.init_ckpt, map_location="cpu", weights_only=False)

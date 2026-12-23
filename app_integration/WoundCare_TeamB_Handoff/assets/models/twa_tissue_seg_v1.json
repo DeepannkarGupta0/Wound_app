@@ -1,7 +1,7 @@
 {
   "kind": "twa_tissue_segmentation",
   "onnx_file": "twa_tissue_seg_v1.onnx",
-  "onnx_size_bytes": 44077052,
+  "onnx_size_bytes": 22062625,
   "checkpoint": "runs/tissue_seg_v6_ft25_20261223-123143/best.pt",
   "checkpoint_epoch": 2,
   "classes": [
@@ -58,5 +58,7 @@
   },
   "torch_vs_ort_max_abs_diff": 8.106231689453125e-06,
   "metrics_note": "Original-file checks: validation (66 images) mean Dice 0.5355 / dominant tissue 44/64 without flip-TTA, 0.5485 / 45/64 with flip-TTA. Test DFU + WoundTiLS (37 images) mean Dice 0.4913 / dominant 27/37 without TTA, 0.4961 / 30/37 with TTA (DFU 16/16, WoundTiLS-MG 14/21). Previous checkpoint: val mDice 0.5280 / dominant 40/64; test with TTA 0.4954 / 29/37. Research/decision-support only, not diagnosis.",
-  "onnx_precision": "float32"
+  "onnx_precision": "float16 weights, float32 input/output/compute",
+  "onnx_float32_size_bytes": 44077052,
+  "float16_check": "Original-file check: float16 matches float32 (val mDice 0.5356 no-TTA / 0.5485 with TTA, dominant 44/64 and 45/64; test dominant 30/37 with TTA, mDice 0.4959 vs 0.4960). Float16 is ~6x slower on CPU; accepted to cut APK size."
 }

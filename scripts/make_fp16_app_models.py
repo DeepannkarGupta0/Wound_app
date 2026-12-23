@@ -1,13 +1,12 @@
-"""Convert selected app ONNX models to float16 to shrink the APK.
+"""Convert all app ONNX models to float16 to shrink the APK.
 
-The gate and TWA-attributes classifiers are small and lose nothing measurable
-in float16 (same accuracy/speed in our checks), while halving their size.
-The two large segmentation models stay float32 because float16 makes them
-much slower on CPU (ONNX Runtime inserts casts around every layer).
+All five bundled models now use float16 weights (I/O stays float32, so the
+Kotlin engine needs no changes). Float16 accuracy checks matched float32 for
+gate, attributes, tissue and wound mask. The two segmentation models are much
+slower in float16 on CPU, which was accepted to get the APK near 120 MB.
 
 Source float32 ONNX files are read from `contracts/models/` (gitignored) and
 the float16 files are written into the Flutter app's bundled `assets/models/`.
-I/O stays float32, so the Kotlin engine needs no changes.
 
 Usage:
     .venv\\Scripts\\python.exe scripts\\make_fp16_app_models.py
@@ -23,9 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "contracts" / "models"
 DST = ROOT / "app_integration" / "WoundCare_TeamB_Handoff" / "assets" / "models"
 
-# Only models where float16 kept the same test results and speed.
-FP16_MODELS = ["wound_type_gate_v1", "twa_attrs_v1", "twa_attrs_v1_b1"]
-FLOAT_MODELS = ["wound_binseg_v1", "twa_tissue_seg_v1"]
+# All bundled models use float16 to keep the APK near 120 MB.
+FP16_MODELS = ["wound_type_gate_v1", "twa_attrs_v1", "twa_attrs_v1_b1", "wound_binseg_v1", "twa_tissue_seg_v1"]
+FLOAT_MODELS: list[str] = []
 
 
 def main() -> int:

@@ -30,7 +30,7 @@ class WoundOnnxEngine(private val context: Context) {
     private val env: OrtEnvironment by lazy { OrtEnvironment.getEnvironment() }
 
     companion object {
-        const val MODEL_VERSION = "twa-onnx-v1.2+groupedgate20261223+2label"
+        const val MODEL_VERSION = "twa-onnx-v1.3+fp16all20261223+2label"
 
         private val MEAN = floatArrayOf(0.485f, 0.456f, 0.406f)
         private val STD = floatArrayOf(0.229f, 0.224f, 0.225f)

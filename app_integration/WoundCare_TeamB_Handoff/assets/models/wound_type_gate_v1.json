@@ -2,7 +2,7 @@
   "kind": "wound_type_gate_classifier",
   "onnx_file": "wound_type_gate_v1.onnx",
   "onnx_size_bytes": 8444327,
-  "checkpoint": "runs/v4_large_grouped_20261223-144805/best.pt",
+  "checkpoint": "runs/v5_large_grouped_png_20261223-175127/best.pt",
   "checkpoint_epoch": 12,
   "classes": [
     "Abrasions",
@@ -67,8 +67,8 @@
     "dtype": "float32",
     "apply": "softmax; argmax -> classes[i]"
   },
-  "torch_vs_ort_max_abs_diff": 4.77e-06,
-  "metrics_note": "Duplicate-free grouped split (1,455 groups, 70/15/15: 2,048 train / 434 val / 458 test; mirrored and near-duplicate copies kept together). Grouped test (458 unseen images, app float16 ONNX): accuracy 0.7860, macro-F1 0.8359, group accuracy (normal / ulcer in scope / out of scope) 0.9017, ulcer-type recall 0.9292. Earlier models trained/tested on the random split were inflated by mirrored copies across train/test (327/447 test images had a duplicate in train) and are not comparable. Image-level groups only (no patient IDs); Kaggle licence unknown; research only.",
+  "torch_vs_ort_max_abs_diff": 2.86e-06,
+  "metrics_note": "Duplicate-free grouped split (1,455 groups: 2,048 train / 434 val / 458 test). Original-file check (same as app preprocessing, float16 ONNX): test accuracy 0.7795, macro-F1 0.8198, group accuracy (normal / ulcer in scope / out of scope) 0.9017, ulcer-type recall 0.9208 (458 unseen images); validation 0.8871 accuracy / 0.8876 macro-F1. Trained on lossless PNG 224 px cache. Attempts to reach 80% clean test with additional seeds/EfficientNet-B0/256 px/ensembles did not beat this on validation-selected checks (max ~78.6% with an ensemble). Image-level groups only (no patient IDs); Kaggle licence unknown; research only.",
   "onnx_precision": "float16 weights, float32 input/output/compute",
   "onnx_float32_size_bytes": 16849378,
   "fp16_metrics_note": "Conversions checked on the same test split (n=447): float32 acc 0.913 / macro-F1 0.910; float16 acc 0.915 / macro-F1 0.913. Float16 cuts model size in half; CPU inference is slower for this small model (~25 ms more per photo on desktop CPU).",

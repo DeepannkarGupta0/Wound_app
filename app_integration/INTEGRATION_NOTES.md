@@ -147,3 +147,20 @@ For a normal release build (blocked until doctors approve the question file), om
   armeabi-v7a **148.2 MB** (versionCode 1006, SHA-256 `7B76D62C7FC73F509ED2524B9633EB08DDD61FBEDB746A7BCE5770E9112C576A`).
   Copied to `dist/WoundCare_TWA_test_2.0.4_arm64.apk` and `dist/WoundCare_TWA_test_2.0.4_arm32.apk`.
 - `flutter analyze` clean; `flutter test` 98 passed.
+
+
+## Update 23 Dec 2026 (v2.0.5, build 7) - all-float16 small APK + gate refresh
+
+- Converted all 5 ONNX models to float16 (`scripts/make_fp16_app_models.py`):
+  gate 8.1 MB, attrs 7.8 MB, attrs_b1 12.6 MB, binseg 21.0 MB, tissue 21.0 MB (~70 MB total).
+  Float32 checks matched: binseg val Dice 0.8059 / IoU 0.6749; tissue val mDice 0.5356 (0.5485 TTA),
+  test dominant 30/37; speed cost 6-7x slower CPU for the two segmentation models.
+- Gate replaced with PNG-cache grouped-split model (`runs/v5_large_grouped_png_20261223-175127/best.pt`, epoch 12):
+  app-style original-file check acc **0.7795** / macro-F1 **0.8198** on 458 unseen grouped test images;
+  validation 0.8871 / 0.8876; group accuracy 0.9017, ulcer recall 0.9208. Extra seeds / EfficientNet-B0 /
+  256 px / ensembles were tried; best clean test 78.6% (ensemble), not kept because <80% and bigger.
+- `MODEL_VERSION` `twa-onnx-v1.3+fp16all20261223+2label`; app version 2.0.5+7.
+- APKs: arm64-v8a **121.2 MB** (versionCode 2007, SHA-256 `BF34DC31708E1275349FC4BB92C28CCD087580CC42259D6D731386102AB43FC7`);
+  armeabi-v7a **108.8 MB** (versionCode 1007, SHA-256 `D9B2C789F42C41F6D1B0DDCBF25AE089D81D19C410A461ECEBD64684E877EFD5`).
+  Copied to `dist/WoundCare_TWA_test_2.0.5_arm64.apk` and `dist/WoundCare_TWA_test_2.0.5_arm32.apk`.
+- `flutter analyze` clean; `flutter test` 98 passed.

@@ -1,7 +1,7 @@
 {
   "kind": "binary_wound_region_segmentation",
   "onnx_file": "wound_binseg_v1.onnx",
-  "onnx_size_bytes": 44073968,
+  "onnx_size_bytes": 22061083,
   "checkpoint": "runs\\footulcer_binseg_20261222-130044\\best.pt",
   "checkpoint_epoch": 3,
   "classes": [
@@ -45,5 +45,8 @@
     "use": "wound_area_percent = mean(prob_wound >= 0.5) * 100; bounding box from mask; resize mask nearest for crops"
   },
   "torch_vs_ort_max_abs_diff": 4.291534423828125e-06,
-  "metrics_note": "validation wound Dice 0.806 / IoU 0.675 on 200 foot-ulcer images; test labels not provided."
+  "metrics_note": "validation wound Dice 0.806 / IoU 0.675 on 200 foot-ulcer images; test labels not provided.",
+  "onnx_float32_size_bytes": 44073968,
+  "onnx_precision": "float16 weights, float32 input/output/compute",
+  "float16_check": "Original-file check: float16 val Dice 0.8059 / IoU 0.6749, identical to float32. Float16 is ~7x slower on CPU; accepted to cut APK size."
 }

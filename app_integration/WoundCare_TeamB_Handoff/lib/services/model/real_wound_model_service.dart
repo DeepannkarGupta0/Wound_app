@@ -23,7 +23,7 @@ class RealWoundModelService implements WoundModelService {
 
   final MethodChannel _channel;
 
-  static const String version = 'twa-onnx-v1.2+groupedgate20261223+2label';
+  static const String version = 'twa-onnx-v1.3+fp16all20261223+2label';
 
   @override
   String get modelVersion => version;
